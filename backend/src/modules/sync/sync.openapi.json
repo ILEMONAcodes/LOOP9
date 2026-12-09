@@ -1,0 +1,428 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Counted Tech — Offline Batch Sync API",
+    "version": "1.0.0",
+    "description": "C6 contract for the mobile offline client (ARCHITECTURE.md §7).\n\nDelivery model: at-least-once from the client; idempotent processing by `op_id`; exactly-once business effects.\n\nRules (v1):\n1. Operations are processed sequentially in `device_seq` order; duplicate `device_seq` values in one batch are rejected `SYNC_SEQ_INVALID`.\n2. Each operation is its own transaction — there is no batch atomicity. The transaction covers the `sync_ledger` insert, the domain command, audit and outbox rows.\n3. A permanent failure skips later operations on the same `entity_key` and all later `time.*` operations of this user: they return `skipped_dependency` and stay untouched.\n4. Retryable failures (timeouts, deadlocks, handler unavailable) are not recorded; permanent failures (validation, forbidden, invalid transition, domain rule) are recorded as `rejected`/`conflict`.\n5. Client queue management: remove an operation on `applied`/`duplicate`/`rejected`/`conflict`; keep it on `error`/`skipped_dependency` and resend with exponential backoff + jitter (5 s → 15 min). Resend an identical batch when the response was lost.\n6. `clock_offset_ms = server_received_at − sent_at`; `effective_ts = client_ts + clock_offset_ms` (no adjustment when |offset| < 5 s). Client timestamps more than 2 minutes in the future or older than `max_offline_age` (14 days) are rejected `SYNC_TIMESTAMP_INVALID`.\n7. Protocol N and N−1 are supported; unknown `op_type` ⇒ `SYNC_OP_TYPE_UNSUPPORTED` (permanent)."
+  },
+  "paths": {
+    "/api/v1/sync/batch": {
+      "post": {
+        "operationId": "submitSyncBatch",
+        "summary": "Submit an offline operation batch",
+        "description": "Authenticated with the normal bearer token; each operation is authorized as the token's user. Operations referencing another user's data are rejected. Limit: ≤ 100 operations, ≤ 1 MB.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/SyncBatchRequest" },
+              "examples": {
+                "technician-day": {
+                  "summary": "A short offline technician day (clock-in with location, out-of-range task op, clock-out)",
+                  "value": {
+                    "protocol_version": 1,
+                    "device_id": "9f0f4d52-7c6e-4b3d-8dd9-9c2f2c52d381",
+                    "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d011",
+                    "sent_at": "2026-03-02T16:45:30.000Z",
+                    "operations": [
+                      {
+                        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000001",
+                        "device_seq": 1041,
+                        "op_type": "time.transition",
+                        "entity_key": "shift:local-7c1",
+                        "client_ts": "2026-03-02T07:15:30.000Z",
+                        "payload": {
+                          "to_state": "working",
+                          "project_id": "22222222-2222-4222-8222-222222222222",
+                          "location": { "lat": 48.1, "lng": 11.5, "accuracy_m": 18, "captured_at": "2026-03-02T07:15:12.000Z" }
+                        }
+                      },
+                      {
+                        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000002",
+                        "device_seq": 1042,
+                        "op_type": "chat.message_send",
+                        "client_ts": "2026-03-02T08:02:10.000Z",
+                        "payload": {
+                          "room_id": "33333333-3333-4333-8333-333333333333",
+                          "client_message_id": "018f1c2e-9a01-7cc0-8a10-000000000003",
+                          "body": "Material arrived, starting on the DM."
+                        }
+                      },
+                      {
+                        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000004",
+                        "device_seq": 1043,
+                        "op_type": "time.transition",
+                        "entity_key": "shift:local-7c1",
+                        "client_ts": "2026-03-02T16:30:00.000Z",
+                        "payload": {
+                          "to_state": "stopped",
+                          "location": { "lat": 48.1, "lng": 11.5, "accuracy_m": 22, "captured_at": "2026-03-02T16:29:44.000Z" }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "clock-skew-fast": {
+                  "summary": "Client clock 2 hours fast: the response reports the offset; effective instants are corrected server-side",
+                  "value": {
+                    "protocol_version": 1,
+                    "device_id": "9f0f4d52-7c6e-4b3d-8dd9-9c2f2c52d381",
+                    "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d022",
+                    "sent_at": "2026-03-02T18:45:30.000Z",
+                    "operations": [
+                      {
+                        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005",
+                        "device_seq": 1,
+                        "op_type": "time.transition",
+                        "entity_key": "shift:local-8d4",
+                        "client_ts": "2026-03-02T20:44:30.000Z",
+                        "payload": { "to_state": "working", "project_id": "22222222-2222-4222-8222-222222222222" }
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Batch acknowledged with per-operation results",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/SyncBatchResponse" },
+                "examples": {
+                  "mixed-result": {
+                    "summary": "Applied, rejected stale-task op with dependency-skipped follow-up, applied clock-out",
+                    "value": {
+                      "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d011",
+                      "server_time": "2026-03-02T16:45:30.120Z",
+                      "clock_offset_ms": 120,
+                      "results": [
+                        { "op_id": "018f1c2e-9a01-7cc0-8a10-000000000001", "device_seq": 1041, "op_type": "time.transition", "status": "applied", "result": { "shiftId": "4c4a...", "state": "working", "verified": true, "verificationOutcome": "inside" } },
+                        { "op_id": "018f1c2e-9a01-7cc0-8a10-000000000002", "device_seq": 1042, "op_type": "chat.message_send", "status": "applied", "result": { "message_id": "6666...", "room_id": "3333...", "seq": 12 } },
+                        { "op_id": "018f1c2e-9a01-7cc0-8a10-000000000004", "device_seq": 1043, "op_type": "time.transition", "status": "applied", "result": { "state": "stopped" } }
+                      ]
+                    }
+                  },
+                  "clock-skew-corrected": {
+                    "summary": "The 2-h-fast client: clock_offset_ms −7200000, effective_ts corrected into server time",
+                    "value": {
+                      "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d022",
+                      "server_time": "2026-03-02T16:45:30.500Z",
+                      "clock_offset_ms": -7200000,
+                      "results": [
+                        { "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005", "device_seq": 1, "op_type": "time.transition", "status": "applied", "result": { "state": "working", "transitionedAt": "2026-03-02T13:44:30.000Z" } }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/ValidationError" },
+          "401": {
+            "description": "Missing/invalid bearer token",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          },
+          "409": {
+            "description": "Unsupported protocol version (`SYNC_PROTOCOL_UNSUPPORTED`)",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" },
+                "example": { "error": { "code": "SYNC_PROTOCOL_UNSUPPORTED", "message": "Supported sync protocol versions: 1" } }
+              }
+            }
+          },
+          "413": {
+            "description": "Batch too large (`SYNC_BATCH_TOO_LARGE`): more than 100 operations or more than 1 MB",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          },
+          "429": {
+            "description": "Too many batches for this device (limit 30/min/device) — throttling infrastructure pending",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/sync/ops/{op_id}": {
+      "get": {
+        "operationId": "getSyncOperation",
+        "summary": "Fetch the recorded ledger state of one own operation",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "op_id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Ledger row of the caller's operation",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SyncLedgerEntry" } } }
+          },
+          "404": {
+            "description": "Unknown op_id or another user's op (no leak)",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    },
+    "/api/v1/sync/conflicts": {
+      "get": {
+        "operationId": "listSyncConflicts",
+        "summary": "List sync conflicts (manager/owner)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "status", "in": "query", "required": false, "schema": { "type": "string", "enum": ["open", "resolved", "dismissed"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Conflicts newest first",
+            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/SyncConflict" } } } }
+          },
+          "403": { "description": "Role denied" }
+        }
+      }
+    },
+    "/api/v1/sync/conflicts/{id}/resolve": {
+      "post": {
+        "operationId": "resolveSyncConflict",
+        "summary": "Resolve or dismiss a sync conflict (manager/owner)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "status": { "type": "string", "enum": ["resolved", "dismissed"], "default": "resolved" },
+                  "note": { "type": "string", "maxLength": 1000 }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Updated conflict",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/SyncConflict" } } }
+          },
+          "404": { "description": "Unknown or already-decided conflict" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": { "type": "http", "scheme": "bearer", "bearerFormat": "JWT" }
+    },
+    "responses": {
+      "ValidationError": {
+        "description": "Envelope validation failed",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    },
+    "schemas": {
+      "SyncBatchRequest": {
+        "type": "object",
+        "required": ["protocol_version", "device_id", "batch_id", "sent_at", "operations"],
+        "properties": {
+          "protocol_version": { "type": "integer", "example": 1 },
+          "device_id": { "type": "string", "maxLength": 200 },
+          "batch_id": { "type": "string", "format": "uuid" },
+          "sent_at": { "type": "string", "format": "date-time" },
+          "operations": {
+            "type": "array",
+            "maxItems": 100,
+            "items": { "$ref": "#/components/schemas/SyncOperation" }
+          }
+        }
+      },
+      "SyncOperation": {
+        "type": "object",
+        "required": ["op_id", "device_seq", "op_type", "client_ts", "payload"],
+        "properties": {
+          "op_id": { "type": "string", "format": "uuid", "description": "Client-generated uuid-v7; the idempotency key" },
+          "device_seq": { "type": "integer", "description": "Monotonic per device; defines processing order" },
+          "op_type": {
+            "type": "string",
+            "enum": [
+              "time.transition",
+              "task.status_change",
+              "task.checklist_toggle",
+              "leave.request_create",
+              "leave.request_cancel",
+              "material.log_create",
+              "chat.message_send"
+            ]
+          },
+          "entity_key": { "type": "string", "maxLength": 200, "nullable": true, "description": "Optional client entity reference; dependency skipping keys on it" },
+          "client_ts": { "type": "string", "format": "date-time", "description": "Claimed action time (kept as claimed_started_at)" },
+          "payload": {
+            "oneOf": [
+              { "$ref": "#/components/schemas/TimeTransitionPayload" },
+              { "$ref": "#/components/schemas/TaskStatusChangePayload" },
+              { "$ref": "#/components/schemas/TaskChecklistTogglePayload" },
+              { "$ref": "#/components/schemas/LeaveRequestCreatePayload" },
+              { "$ref": "#/components/schemas/LeaveRequestCancelPayload" },
+              { "$ref": "#/components/schemas/ChatMessageSendPayload" },
+              { "$ref": "#/components/schemas/MaterialLogCreatePayload" }
+            ]
+          }
+        }
+      },
+      "TimeTransitionPayload": {
+        "type": "object",
+        "required": ["to_state"],
+        "properties": {
+          "to_state": { "type": "string", "enum": ["working", "driving", "break", "stopped"] },
+          "project_id": { "type": "string", "format": "uuid" },
+          "location": {
+            "type": "object",
+            "required": ["lat", "lng", "accuracy_m", "captured_at"],
+            "properties": {
+              "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+              "lng": { "type": "number", "minimum": -180, "maximum": 180 },
+              "accuracy_m": { "type": "number", "exclusiveMinimum": 0 },
+              "captured_at": { "type": "string", "format": "date-time" }
+            }
+          }
+        }
+      },
+      "TaskStatusChangePayload": {
+        "type": "object",
+        "required": ["task_id", "to_status"],
+        "properties": {
+          "task_id": { "type": "string", "format": "uuid" },
+          "to_status": { "type": "string", "enum": ["open", "in_progress", "done", "cancelled"] },
+          "expected_version": { "type": "integer", "minimum": 1, "description": "Optimistic lock (409 VERSION_CONFLICT when stale)" }
+        }
+      },
+      "TaskChecklistTogglePayload": {
+        "type": "object",
+        "required": ["task_id", "item_id", "is_done"],
+        "properties": {
+          "task_id": { "type": "string", "format": "uuid" },
+          "item_id": { "type": "string", "format": "uuid" },
+          "is_done": { "type": "boolean" }
+        }
+      },
+      "LeaveRequestCreatePayload": {
+        "type": "object",
+        "required": ["type", "start_date", "end_date", "first_day_part", "last_day_part"],
+        "properties": {
+          "type": { "type": "string", "enum": ["vacation", "overtime_compensation", "sick"] },
+          "start_date": { "type": "string", "format": "date", "description": "YYYY-MM-DD (company-local)" },
+          "end_date": { "type": "string", "format": "date" },
+          "first_day_part": { "type": "string", "enum": ["full", "am", "pm"] },
+          "last_day_part": { "type": "string", "enum": ["full", "am", "pm"] },
+          "reason": { "type": "string", "maxLength": 1000 },
+          "idempotency": { "type": "string", "description": "Duplicate-safe by client_request_id = op_id (server-managed); duplicates replay the stored result" }
+        }
+      },
+      "LeaveRequestCancelPayload": {
+        "type": "object",
+        "required": ["request_id"],
+        "properties": {
+          "request_id": { "type": "string", "format": "uuid", "description": "Server-assigned id from the create result" }
+        }
+      },
+      "ChatMessageSendPayload": {
+        "type": "object",
+        "required": ["room_id", "client_message_id", "body"],
+        "properties": {
+          "room_id": { "type": "string", "format": "uuid" },
+          "client_message_id": { "type": "string", "format": "uuid", "description": "Dedupe key (room_id, sender_id, client_message_id)" },
+          "body": { "type": "string", "maxLength": 4000 },
+          "attachment_ids": { "type": "array", "maxItems": 5, "items": { "type": "string", "format": "uuid" } }
+        }
+      },
+      "MaterialLogCreatePayload": {
+        "type": "object",
+        "description": "Handler slot only: Materials has no owner (PRD Q2). Applying the op fails retryable SYNC_HANDLER_NOT_AVAILABLE and it stays queued on the device — never silently dropped.",
+        "additionalProperties": true
+      },
+      "SyncBatchResponse": {
+        "type": "object",
+        "required": ["batch_id", "server_time", "clock_offset_ms", "results"],
+        "properties": {
+          "batch_id": { "type": "string", "format": "uuid" },
+          "server_time": { "type": "string", "format": "date-time" },
+          "clock_offset_ms": { "type": "integer", "description": "server_received_at − sent_at" },
+          "results": { "type": "array", "items": { "$ref": "#/components/schemas/SyncOperationResult" } }
+        }
+      },
+      "SyncOperationResult": {
+        "type": "object",
+        "required": ["op_id", "device_seq", "op_type", "status"],
+        "properties": {
+          "op_id": { "type": "string", "format": "uuid" },
+          "device_seq": { "type": "integer" },
+          "op_type": { "type": "string" },
+          "status": {
+            "type": "string",
+            "enum": ["applied", "duplicate", "rejected", "conflict", "skipped_dependency", "error"]
+          },
+          "result": { "description": "Domain result on `applied`; echoes the stored ledger result on replay" },
+          "original_status": { "type": "string", "description": "Set for `duplicate`" },
+          "code": { "type": "string", "description": "Set for `rejected`/`error`" },
+          "retryable": { "type": "boolean", "description": "Only `error` results are retryable" },
+          "conflict_id": { "type": "string", "format": "uuid", "description": "Set for `conflict`" },
+          "depends_on": { "type": "string", "format": "uuid", "description": "Set for `skipped_dependency`" }
+        }
+      },
+      "SyncLedgerEntry": {
+        "type": "object",
+        "properties": {
+          "op_id": { "type": "string", "format": "uuid" },
+          "device_id": { "type": "string" },
+          "batch_id": { "type": "string", "format": "uuid" },
+          "device_seq": { "type": "integer" },
+          "op_type": { "type": "string" },
+          "entity_key": { "type": "string", "nullable": true },
+          "payload": { "type": "object", "nullable": true, "description": "Scrubbed 30 days after processing" },
+          "client_ts": { "type": "string", "format": "date-time" },
+          "effective_ts": { "type": "string", "format": "date-time" },
+          "clock_offset_ms": { "type": "integer" },
+          "status": { "type": "string", "enum": ["applied", "rejected", "conflict"] },
+          "error_code": { "type": "string", "nullable": true },
+          "result": { "nullable": true },
+          "processed_at": { "type": "string", "format": "date-time", "nullable": true },
+          "protocol_version": { "type": "integer" }
+        }
+      },
+      "SyncConflict": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "user_id": { "type": "string", "format": "uuid" },
+          "entity_type": { "type": "string" },
+          "entity_id": { "type": "string", "format": "uuid", "nullable": true },
+          "conflict_type": { "type": "string" },
+          "details": { "type": "object" },
+          "status": { "type": "string", "enum": ["open", "resolved", "dismissed"] },
+          "resolved_by": { "type": "string", "format": "uuid", "nullable": true },
+          "resolved_at": { "type": "string", "format": "date-time", "nullable": true },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "object",
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "details": { "type": "array", "items": {} },
+              "request_id": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

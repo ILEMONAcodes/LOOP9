@@ -1,0 +1,39 @@
+{
+  "$comment": "Clock-skew fixture (AC-S4). Client clock runs 2 h fast: sent_at and all client_ts values are 2 h ahead of true time. The response corrects every effective instant via clock_offset_ms = −7 200 000 ms; no entry is ever future-dated.",
+  "request": {
+    "protocol_version": 1,
+    "device_id": "9f0f4d52-7c6e-4b3d-8dd9-9c2f2c52d381",
+    "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d022",
+    "sent_at": "2026-03-02T18:45:30.000Z",
+    "operations": [
+      {
+        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005",
+        "device_seq": 1,
+        "op_type": "time.transition",
+        "entity_key": "shift:local-8d4",
+        "client_ts": "2026-03-02T20:44:30.000Z",
+        "payload": {
+          "to_state": "working",
+          "project_id": "22222222-2222-4222-8222-222222222222"
+        }
+      }
+    ]
+  },
+  "expected_response": {
+    "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d022",
+    "server_time": "2026-03-02T16:45:30.500Z",
+    "clock_offset_ms": -7200000,
+    "results": [
+      {
+        "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005",
+        "device_seq": 1,
+        "op_type": "time.transition",
+        "status": "applied",
+        "result": {
+          "state": "working",
+          "transitionedAt": "2026-03-02T13:44:30.000Z"
+        }
+      }
+    ]
+  }
+}

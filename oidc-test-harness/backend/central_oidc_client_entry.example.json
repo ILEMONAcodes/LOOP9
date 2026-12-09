@@ -1,0 +1,14 @@
+{
+  "oidc-test": {
+    "client_secret_sha256": "<GENERATED_SHA256_DIGEST>",
+    "redirect_uris": [
+      "http://localhost:8000/auth/callback"
+    ],
+    "scopes": [
+      "openid",
+      "profile",
+      "email"
+    ],
+    "backchannel_logout_uri": "http://localhost:8000/auth/backchannel-logout"
+  }
+}

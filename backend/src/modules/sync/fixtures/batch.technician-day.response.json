@@ -1,0 +1,46 @@
+{
+  "$comment": "Expected response shape for batch.technician-day.json. The chat.message_send and leave.request_create handlers require Tasks 10/9 (Dev3) — operations fail retryable SYNC_HANDLER_NOT_AVAILABLE and stay queued on the device. The clock_out succeeds because no time op failed permanently.",
+  "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d011",
+  "server_time": "2026-03-02T16:45:30.120Z",
+  "clock_offset_ms": 120,
+  "results": [
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000001",
+      "device_seq": 1041,
+      "op_type": "time.transition",
+      "status": "applied",
+      "result": {
+        "shiftId": "5a5b6c7d-0000-4000-8000-00000000e001",
+        "state": "working",
+        "fromState": "idle",
+        "verified": true,
+        "verificationOutcome": "inside"
+      }
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000002",
+      "device_seq": 1042,
+      "op_type": "chat.message_send",
+      "status": "error",
+      "code": "SYNC_HANDLER_NOT_AVAILABLE",
+      "retryable": true
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000004",
+      "device_seq": 1043,
+      "op_type": "leave.request_create",
+      "status": "error",
+      "code": "SYNC_HANDLER_NOT_AVAILABLE",
+      "retryable": true
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005",
+      "device_seq": 1044,
+      "op_type": "time.transition",
+      "status": "applied",
+      "result": {
+        "state": "stopped"
+      }
+    }
+  ]
+}

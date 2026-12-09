@@ -1,0 +1,56 @@
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: timetracking-backend
+    restart: unless-stopped
+    env_file:
+      - ./backend/.env.production
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    # Bind to 127.0.0.1 on the VPS host so it is NOT directly exposed to the internet.
+    # The host reverse proxy (Nginx / Caddy / Traefik) routes public domain traffic to this port.
+    ports:
+      - "127.0.0.1:${APP_PORT:-3005}:3000"
+    extra_hosts:
+      # Allows the backend container to connect to PostgreSQL running on the VPS host at host.docker.internal:5432
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      redis:
+        condition: service_healthy
+    networks:
+      - timetracking-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  redis:
+    image: redis:7-alpine
+    container_name: timetracking-redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+    networks:
+      - timetracking-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+networks:
+  timetracking-net:
+    driver: bridge
+
+volumes:
+  redis_data:

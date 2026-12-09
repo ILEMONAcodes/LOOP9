@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+:root {
+  --background: #212529;
+  --foreground: #f8fafc;
+  --admin-bg: #212529;
+  --admin-bg-raised: #2b3036;
+  --admin-surface: #ffffff;
+  --admin-surface-muted: #f4f6f8;
+  --admin-primary: #3c6ee6;
+  --admin-primary-hover: #4d7ef2;
+  --admin-success: #0ead69;
+  --admin-warning: #d68936;
+  --admin-danger: #a30b0b;
+  --admin-border: rgba(255, 255, 255, 0.1);
+  --admin-content-max: 1440px;
+}
+
+body {
+  background-color: #212529;
+  color: #f8fafc;
+  font-family: "Urbanist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+}
+
+::selection {
+  background: rgba(60, 110, 230, 0.35);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+/* Shared dashboard foundations. The visual language stays charcoal/blue/white,
+ * while the PIA system supplies the spacing, radius and interaction rhythm. */
+.admin-content {
+  width: min(100%, var(--admin-content-max));
+  margin-inline: auto;
+}
+
+.admin-surface {
+  background: var(--admin-surface);
+  border: 1px solid #e8ebef;
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(11, 18, 28, 0.1);
+}
+
+.admin-focus:focus-visible {
+  outline: 3px solid rgba(77, 126, 242, 0.45);
+  outline-offset: 2px;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 200ms ease-out backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-in {
+    animation: none;
+  }
+}
+
+/* Scrollable without a visible scrollbar (touch, wheel and keyboard still work). */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Mobile form ergonomics. Unlayered, so it wins over Tailwind's text-sm on small screens:
+ * - iOS Safari zooms the page when a focused field's font is under 16px.
+ * - 44px is the minimum comfortable touch target.
+ */
+@media (max-width: 639px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select {
+    min-height: 44px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .dashboard-main-padding {
+    padding-inline: clamp(24px, 4vw, 56px);
+  }
+}
+
+/* iOS renders date/time inputs centred and collapsed when empty; keep them aligned like text inputs. */
+/* -webkit-touch-callout is only supported by iOS Safari, so desktop pickers keep their icons. */
+@supports (-webkit-touch-callout: none) {
+  input[type="date"],
+  input[type="time"] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+    min-width: 0;
+  }
+}
+
+input[type="date"]::-webkit-date-and-time-value,
+input[type="time"]::-webkit-date-and-time-value {
+  text-align: left;
+  min-height: 1.5em;
+}
+
+/* Removes the grey flash on tap and the 300ms delay heuristics on mobile browsers. */
+a,
+button,
+label,
+select,
+summary {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}

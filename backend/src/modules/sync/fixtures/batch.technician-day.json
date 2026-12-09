@@ -1,0 +1,66 @@
+{
+  "$comment": "Sample mobile batch fixture (C6, ARCHITECTURE.md §7). A technician worked offline: clock-in with location, a chat message, a leave request, and the evening clock-out. Retry scenarios: see batch.replay.json.",
+  "protocol_version": 1,
+  "device_id": "9f0f4d52-7c6e-4b3d-8dd9-9c2f2c52d381",
+  "batch_id": "1bbf6bd8-5c05-4a58-8fe2-0f37dda0d011",
+  "sent_at": "2026-03-02T16:45:30.000Z",
+  "operations": [
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000001",
+      "device_seq": 1041,
+      "op_type": "time.transition",
+      "entity_key": "shift:local-7c1",
+      "client_ts": "2026-03-02T07:15:30.000Z",
+      "payload": {
+        "to_state": "working",
+        "project_id": "22222222-2222-4222-8222-222222222222",
+        "location": {
+          "lat": 48.1,
+          "lng": 11.5,
+          "accuracy_m": 18,
+          "captured_at": "2026-03-02T07:15:12.000Z"
+        }
+      }
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000002",
+      "device_seq": 1042,
+      "op_type": "chat.message_send",
+      "client_ts": "2026-03-02T08:02:10.000Z",
+      "payload": {
+        "room_id": "33333333-3333-4333-8333-333333333333",
+        "client_message_id": "018f1c2e-9a01-7cc0-8a10-000000000003",
+        "body": "Material arrived, starting on the dm."
+      }
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000004",
+      "device_seq": 1043,
+      "op_type": "leave.request_create",
+      "client_ts": "2026-03-02T09:10:00.000Z",
+      "payload": {
+        "type": "vacation",
+        "start_date": "2026-03-16",
+        "end_date": "2026-03-17",
+        "first_day_part": "full",
+        "last_day_part": "full"
+      }
+    },
+    {
+      "op_id": "018f1c2e-9a01-7cc0-8a10-000000000005",
+      "device_seq": 1044,
+      "op_type": "time.transition",
+      "entity_key": "shift:local-7c1",
+      "client_ts": "2026-03-02T16:30:00.000Z",
+      "payload": {
+        "to_state": "stopped",
+        "location": {
+          "lat": 48.1,
+          "lng": 11.5,
+          "accuracy_m": 22,
+          "captured_at": "2026-03-02T16:29:44.000Z"
+        }
+      }
+    }
+  ]
+}

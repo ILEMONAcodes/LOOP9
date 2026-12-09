@@ -1,0 +1,369 @@
+"use client";
+
+import React, { useEffect, useRef, useState, useCallback } from "react";
+
+export interface ProjectLeafletMapProps {
+  latitude?: number | string | null;
+  longitude?: number | string | null;
+  radius?: number | string;
+  readOnly?: boolean;
+  height?: number | string;
+  className?: string;
+  onChange?: (latitude: number, longitude: number, address?: string) => void;
+  onAddressResolved?: (address: string) => void;
+  searchPlaceholder?: string;
+}
+
+export function ProjectLeafletMap({
+  latitude,
+  longitude,
+  radius = 100,
+  readOnly = false,
+  height = 320,
+  className = "",
+  onChange,
+  onAddressResolved,
+  searchPlaceholder = "Search address or city on map...",
+}: ProjectLeafletMapProps) {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState<string | null>(null);
+  const [locating, setLocating] = useState(false);
+
+  const numLat = latitude !== "" && latitude != null ? Number(latitude) : null;
+  const numLng = longitude !== "" && longitude != null ? Number(longitude) : null;
+  const numRadius = Number(radius) || 100;
+  const hasCoords = numLat !== null && numLng !== null && !Number.isNaN(numLat) && !Number.isNaN(numLng);
+
+  // Default fallback center: Berlin (52.5200, 13.4050) if no coords
+  const centerLat = hasCoords ? numLat! : 52.52;
+  const centerLng = hasCoords ? numLng! : 13.405;
+  const zoom = hasCoords ? 16 : 11;
+
+  // Listen for coords messages from the iframe
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (event.data?.type === "leaflet_coords_changed" && !readOnly) {
+        const lat = Number(Number(event.data.lat).toFixed(7));
+        const lng = Number(Number(event.data.lng).toFixed(7));
+        onChange?.(lat, lng);
+      }
+    };
+    window.addEventListener("message", handleMessage);
+    return () => window.removeEventListener("message", handleMessage);
+  }, [onChange, readOnly]);
+
+  // Push updates to iframe when props change
+  useEffect(() => {
+    if (iframeRef.current?.contentWindow) {
+      iframeRef.current.contentWindow.postMessage(
+        {
+          type: "update_map",
+          hasCoords,
+          lat: hasCoords ? numLat : centerLat,
+          lng: hasCoords ? numLng : centerLng,
+          radius: numRadius,
+          readOnly,
+          zoom: hasCoords ? 16 : 11,
+        },
+        "*"
+      );
+    }
+  }, [numLat, numLng, numRadius, hasCoords, readOnly, centerLat, centerLng]);
+
+  // Address search via OpenStreetMap Nominatim
+  const handleSearch = useCallback(
+    async (e?: React.FormEvent) => {
+      if (e) e.preventDefault();
+      const q = searchQuery.trim();
+      if (!q) return;
+
+      setSearching(true);
+      setSearchError(null);
+      try {
+        const res = await fetch(
+          `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(
+            q
+          )}&limit=1`,
+          {
+            headers: {
+              Accept: "application/json",
+            },
+          }
+        );
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          const item = data[0];
+          const newLat = Number(Number(item.lat).toFixed(7));
+          const newLng = Number(Number(item.lon).toFixed(7));
+          onChange?.(newLat, newLng, item.display_name);
+          if (onAddressResolved && item.display_name) {
+            onAddressResolved(item.display_name);
+          }
+        } else {
+          setSearchError("No location found for this address.");
+        }
+      } catch {
+        setSearchError("Address search failed. Please check network.");
+      } finally {
+        setSearching(false);
+      }
+    },
+    [searchQuery, onChange, onAddressResolved]
+  );
+
+  // Quick Locate Me
+  const handleLocateMe = useCallback(() => {
+    if (!("geolocation" in navigator)) return;
+    setLocating(true);
+    setSearchError(null);
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        setLocating(false);
+        const lat = Number(pos.coords.latitude.toFixed(7));
+        const lng = Number(pos.coords.longitude.toFixed(7));
+        onChange?.(lat, lng);
+      },
+      () => {
+        setLocating(false);
+        setSearchError("Could not retrieve current location.");
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }, [onChange]);
+
+  const leafletHtml = `<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #f1f5f9; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .pulse-pin-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: grab;
+    }
+    .pulse-dot {
+      width: 16px;
+      height: 16px;
+      background: #3c6ee6;
+      border: 3px solid #ffffff;
+      border-radius: 50%;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.35);
+      position: relative;
+      z-index: 2;
+    }
+    .pulse-ring {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(60, 110, 230, 0.3);
+      animation: pulsate 2s infinite ease-out;
+      z-index: 1;
+    }
+    @keyframes pulsate {
+      0% { transform: scale(0.5); opacity: 1; }
+      100% { transform: scale(1.6); opacity: 0; }
+    }
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      background: rgba(255, 255, 255, 0.7) !important;
+      padding: 0 4px !important;
+    }
+    .geofence-popup {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1e293b;
+      padding: 2px 4px;
+    }
+  </style>
+</head>
+<body>
+  <div id="map"></div>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    var map = L.map('map', {
+      zoomControl: true,
+      attributionControl: true
+    }).setView([${centerLat}, ${centerLng}], ${zoom});
+
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=cb1_4wc4_1_2a10eb15615bb9a9534da9f9', {
+      subdomains: 'abcd',
+      maxZoom: 20,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright" target="_blank">OpenStreetMap</a> © <a href="https://carto.com/attributions" target="_blank">CARTO</a>'
+    }).addTo(map);
+
+    var marker = null;
+    var circle = null;
+    var isReadOnly = ${readOnly};
+
+    var pinIcon = L.divIcon({
+      className: 'pulse-pin-wrap',
+      html: '<div class="pulse-ring"></div><div class="pulse-dot"></div>',
+      iconSize: [34, 34],
+      iconAnchor: [17, 17]
+    });
+
+    function setLocation(lat, lng, radius, pan) {
+      if (!marker) {
+        marker = L.marker([lat, lng], {
+          icon: pinIcon,
+          draggable: !isReadOnly
+        }).addTo(map);
+
+        marker.on('dragend', function(e) {
+          var pos = e.target.getLatLng();
+          if (circle) circle.setLatLng(pos);
+          window.parent.postMessage({ type: 'leaflet_coords_changed', lat: pos.lat, lng: pos.lng }, '*');
+        });
+      } else {
+        marker.setLatLng([lat, lng]);
+        marker.dragging[isReadOnly ? 'disable' : 'enable']();
+      }
+
+      if (!circle) {
+        circle = L.circle([lat, lng], {
+          radius: radius,
+          color: '#3c6ee6',
+          fillColor: '#3c6ee6',
+          fillOpacity: 0.18,
+          weight: 2
+        }).addTo(map);
+      } else {
+        circle.setLatLng([lat, lng]);
+        circle.setRadius(radius);
+      }
+
+      if (pan) {
+        map.setView([lat, lng], Math.max(map.getZoom(), 15));
+      }
+    }
+
+    ${hasCoords ? `setLocation(${numLat}, ${numLng}, ${numRadius}, false);` : ""}
+
+    if (!isReadOnly) {
+      map.on('click', function(e) {
+        setLocation(e.latlng.lat, e.latlng.lng, ${numRadius}, false);
+        window.parent.postMessage({ type: 'leaflet_coords_changed', lat: e.latlng.lat, lng: e.latlng.lng }, '*');
+      });
+    }
+
+    window.addEventListener('message', function(event) {
+      var d = event.data;
+      if (!d || d.type !== 'update_map') return;
+      isReadOnly = !!d.readOnly;
+      if (d.hasCoords) {
+        setLocation(d.lat, d.lng, d.radius, true);
+      } else if (marker) {
+        map.removeLayer(marker);
+        marker = null;
+        if (circle) {
+          map.removeLayer(circle);
+          circle = null;
+        }
+        map.setView([d.lat, d.lng], d.zoom);
+      }
+    });
+  </script>
+</body>
+</html>`;
+
+  return (
+    <div className={`space-y-2 w-full ${className}`}>
+      {/* Interactive Controls Bar when not readOnly */}
+      {!readOnly && (
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+          <form onSubmit={handleSearch} className="flex-1 flex items-center gap-1.5">
+            <div className="relative flex-1">
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder={searchPlaceholder}
+                className="w-full text-xs sm:text-sm h-9 px-3 rounded-lg border border-gray-300 bg-white shadow-xs focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30 focus:border-[#3c6ee6]"
+              />
+              {searchQuery && (
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
+                >
+                  ✕
+                </button>
+              )}
+            </div>
+            <button
+              type="submit"
+              disabled={searching || !searchQuery.trim()}
+              className="h-9 px-3 text-xs font-semibold rounded-lg bg-[#3c6ee6] text-white hover:bg-[#3460cc] transition-colors disabled:opacity-50 cursor-pointer shrink-0 flex items-center gap-1"
+            >
+              {searching ? (
+                <span className="animate-spin text-sm">⟳</span>
+              ) : (
+                <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+                </svg>
+              )}
+              <span>Search</span>
+            </button>
+          </form>
+
+          <button
+            type="button"
+            onClick={handleLocateMe}
+            disabled={locating}
+            className="h-9 px-3 text-xs font-semibold rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 transition-colors shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
+            title="Use current GPS position"
+          >
+            <svg className="w-3.5 h-3.5 text-[#3c6ee6]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-5.444-7-11a7 7 0 1114 0c0 5.556-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
+            </svg>
+            <span>{locating ? "Locating…" : "Current GPS"}</span>
+          </button>
+        </div>
+      )}
+
+      {searchError && (
+        <p className="text-xs text-red-600 font-medium px-1">{searchError}</p>
+      )}
+
+      {/* Map Card */}
+      <div
+        className="relative w-full rounded-xl overflow-hidden border border-gray-200/90 shadow-xs bg-gray-50"
+        style={{ height }}
+      >
+        <iframe
+          ref={iframeRef}
+          srcDoc={leafletHtml}
+          title="Leaflet Project Location Map"
+          className="w-full h-full border-0 block"
+          sandbox="allow-scripts allow-same-origin"
+        />
+
+        {/* Floating coordinates badge */}
+        {hasCoords ? (
+          <div className="absolute bottom-2 left-2 pointer-events-none z-10 bg-white/95 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-gray-200/90 shadow-xs flex items-center gap-3 text-[11px] font-mono text-gray-700">
+            <span className="flex items-center gap-1">
+              <span className="w-2 h-2 rounded-full bg-[#3c6ee6]" />
+              {numLat!.toFixed(6)}, {numLng!.toFixed(6)}
+            </span>
+            <span className="text-gray-400">|</span>
+            <span className="font-sans font-medium text-gray-600">
+              Radius: {numRadius}m
+            </span>
+          </div>
+        ) : !readOnly ? (
+          <div className="absolute top-2 left-1/2 -translate-x-1/2 pointer-events-none z-10 bg-black/75 text-white text-xs px-3 py-1.5 rounded-full shadow-md backdrop-blur-xs">
+            📍 Click map or search address to place pin
+          </div>
+        ) : null}
+      </div>
+    </div>
+  );
+}
