@@ -1,10 +1,10 @@
-# Counted — Time Tracking Platform
+# LOOP9 — Time Tracking Platform
 
 A full-stack time tracking system for field teams: clock in/out, breaks, driving time, leave management, project materials, and real-time admin visibility. Built as a monorepo with a NestJS backend, Next.js admin dashboard, and Expo/React Native mobile app.
 
 ---
 
-## 🏗 Architecture
+## Architecture
 
 ```
 timetracking/
@@ -38,7 +38,7 @@ timetracking/
 
 ---
 
-## ✨ Core Features
+## Core Features
 
 | Domain | Capabilities |
 |--------|--------------|
@@ -52,7 +52,7 @@ timetracking/
 
 ---
 
-## 🛠 Tech Stack
+## Tech Stack
 
 | Layer | Technology |
 |-------|------------|
@@ -66,7 +66,7 @@ timetracking/
 
 ---
 
-## 🚀 Quick Start
+## Quick Start
 
 ### Prerequisites
 - Node.js 20+, pnpm 9+, Docker (for Postgres/Redis)
@@ -104,7 +104,7 @@ docker compose up -d         # Postgres, Redis, backend, admin
 
 ---
 
-## 📁 Key Documentation
+## Key Documentation
 
 | File | Purpose |
 |------|---------|
@@ -116,11 +116,11 @@ docker compose up -d         # Postgres, Redis, backend, admin
 
 ---
 
-## 🔐 Environment Variables
+## Environment Variables
 
 ### Backend (`.env.local`)
 ```env
-DATABASE_URL=postgresql://user:pass@localhost:5432/counted
+DATABASE_URL=postgresql://user:pass@localhost:5432/loop9
 REDIS_URL=redis://localhost:6379
 JWT_ACCESS_SECRET=32+char-random-string
 JWT_REFRESH_SECRET=32+char-random-string
@@ -141,7 +141,7 @@ NEXT_PUBLIC_API_URL=http://localhost:3000
 
 ---
 
-## 🧪 Testing
+## Testing
 
 ```bash
 # Backend
@@ -163,7 +163,7 @@ npx tsc --noEmit
 
 ---
 
-## 📦 Deployment
+## Deployment
 
 | Service | Platform | Notes |
 |---------|----------|-------|
@@ -173,7 +173,7 @@ npx tsc --noEmit
 
 ---
 
-## 🤝 Contributing
+## Contributing
 
 1. Fork → feature branch → PR
 2. Run lint/typecheck/tests before pushing
@@ -182,13 +182,13 @@ npx tsc --noEmit
 
 ---
 
-## 📄 License
+## License
 
 Proprietary — internal use only.
 
 ---
 
-## 👥 Team
+## Team
 
 - **Backend**: NestJS, Prisma, PostgreSQL, Socket.IO
 - **Admin**: Next.js 16, RSC, Server Actions, Tailwind
