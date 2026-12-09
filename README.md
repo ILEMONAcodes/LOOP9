@@ -1,4 +1,4 @@
-# LOOP9 — Time Tracking Platform
+# LOOP9 — The operating system for modern work
 
 A full-stack time tracking system for field teams: clock in/out, breaks, driving time, leave management, project materials, and real-time admin visibility. Built as a monorepo with a NestJS backend, Next.js admin dashboard, and Expo/React Native mobile app.
 
