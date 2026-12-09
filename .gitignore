@@ -3,4 +3,6 @@ node_modules/
 .env.local
 AGENT.md
 .pnpm-store
+mobile/google-services.json
+mobile/GoogleService-Info.plist
 
