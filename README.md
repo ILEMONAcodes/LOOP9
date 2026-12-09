@@ -7,7 +7,7 @@ A full-stack time tracking system for field teams: clock in/out, breaks, driving
 ## Architecture
 
 ```
-timetracking/
+loop9/
 ├── backend/           # NestJS API (TypeScript, PostgreSQL, Prisma, Socket.IO)
 ├── admin/             # Next.js 16 Admin Dashboard (React Server Components, Server Actions)
 ├── mobile/            # Expo/React Native Mobile App (Expo Router, file-based routing)
