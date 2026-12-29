@@ -66,7 +66,7 @@ export function LocationMap({
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
-    html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #e8ecf2; }
+    html, body, #map { margin: 0; padding: 0; width: 100%; height: 100%; background: #F3E8D5; }
     .pulse-wrapper {
       position: relative;
       display: flex;
@@ -76,7 +76,7 @@ export function LocationMap({
     .pulse-dot {
       width: 14px;
       height: 14px;
-      background: #4269E1;
+      background: #E85D26;
       border: 2.5px solid #FFFFFF;
       border-radius: 50%;
       box-shadow: 0 2px 6px rgba(0,0,0,0.3);
@@ -88,7 +88,7 @@ export function LocationMap({
       width: 28px;
       height: 28px;
       border-radius: 50%;
-      background: rgba(66, 105, 225, 0.35);
+      background: rgba(232, 93, 38, 0.35);
       animation: pulsate 2s infinite ease-out;
       z-index: 1;
     }
@@ -125,8 +125,8 @@ export function LocationMap({
       accuracy
         ? `L.circle([${latitude}, ${longitude}], {
             radius: ${accuracy},
-            color: '#4269E1',
-            fillColor: '#4269E1',
+            color: '#E85D26',
+            fillColor: '#E85D26',
             fillOpacity: 0.15,
             weight: 1.5
           }).addTo(map);`
@@ -144,7 +144,7 @@ export function LocationMap({
             width: '100%',
             height: '100%',
             border: 'none',
-            borderRadius: 14,
+            borderRadius: 18,
           },
           title: 'Location Map',
         })}
@@ -180,11 +180,11 @@ export function LocationMap({
 const styles = StyleSheet.create({
   container: {
     width: '100%',
-    borderRadius: 14,
+    borderRadius: 18,
     overflow: 'hidden',
-    backgroundColor: '#E8ECF2',
+    backgroundColor: '#F3E8D5',
     borderWidth: 1,
-    borderColor: '#D4DBE6',
+    borderColor: '#EAD9C2',
     position: 'relative',
   },
   nativeMapTile: {
@@ -204,17 +204,17 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 36,
     height: 36,
-    borderRadius: 18,
-    backgroundColor: 'rgba(66, 105, 225, 0.25)',
+    borderRadius: 22,
+    backgroundColor: 'rgba(232, 93, 38, 0.25)',
   },
   nativePinDot: {
     width: 16,
     height: 16,
     borderRadius: 8,
-    backgroundColor: '#4269E1',
+    backgroundColor: '#E85D26',
     borderWidth: 3,
-    borderColor: '#FFFFFF',
-    shadowColor: '#000',
+    borderColor: '#FFF6E9',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 3,
@@ -227,10 +227,10 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255, 255, 255, 0.95)',
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 18,
+    borderRadius: 22,
     borderWidth: 1,
-    borderColor: '#CBD5E1',
-    shadowColor: '#000',
+    borderColor: '#D9C9AE',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.15,
     shadowRadius: 2,
@@ -239,6 +239,6 @@ const styles = StyleSheet.create({
   openMapBtnText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 11,
-    color: '#273444',
+    color: '#081A2A',
   },
 });

@@ -28,26 +28,26 @@ import { EmptyState } from '../../components/EmptyState';
 const MAX_PHOTOS = 3;
 
 const COLORS = {
-  bg: '#1E2833',
-  surface: '#FFFFFF',
-  surfaceMuted: '#F3F5F9',
-  brand: '#4361EE',
-  brandSoft: '#E8EDFB',
-  ink: '#0F172A',
-  inkMuted: '#64748B',
-  inkFaint: '#94A3B8',
-  line: '#E2E8F0',
-  success: '#16A34A',
-  successSoft: '#DCFCE7',
-  onDark: '#FFFFFF',
-  onDarkMuted: '#9AA4AE',
+  bg: '#081A2A',
+  surface: '#FFF6E9',
+  surfaceMuted: '#FAF3E7',
+  brand: '#E85D26',
+  brandSoft: '#FDE9DD',
+  ink: '#0D2438',
+  inkMuted: '#4D6076',
+  inkFaint: '#8296AB',
+  line: '#EAD9C2',
+  success: '#0E7C4A',
+  successSoft: '#DCF0E4',
+  onDark: '#FFF6E9',
+  onDarkMuted: '#93A7BA',
 };
 
 const STATUS_COLORS: Record<string, string> = {
-  open: '#94A3B8',
-  in_progress: '#4269E1',
-  done: '#16A34A',
-  cancelled: '#64748B',
+  open: '#8296AB',
+  in_progress: '#E85D26',
+  done: '#0E7C4A',
+  cancelled: '#4D6076',
 };
 
 type Filter = 'all' | 'open' | 'in_progress' | 'done';
@@ -226,7 +226,7 @@ export default function TodoScreen() {
             refreshing={refreshing}
             onRefresh={onRefresh}
             tintColor="#FFFFFF"
-            progressBackgroundColor="#283544"
+            progressBackgroundColor="#081A2A"
             colors={['#FFFFFF']}
           />
         }
@@ -589,11 +589,11 @@ const viewerStyles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
   },
-  counter: { fontFamily: 'Poppins_500Medium', fontSize: 14, color: '#FFFFFF' },
+  counter: { fontFamily: 'Poppins_500Medium', fontSize: 14, color: '#FFF6E9' },
   closeBtn: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: 22,
     backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -607,11 +607,11 @@ const styles = StyleSheet.create({
   // Summary
   summary: { marginBottom: 16 },
   summaryTop: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  summaryValue: { fontFamily: 'Poppins_600SemiBold', fontSize: 32, color: COLORS.onDark, letterSpacing: -0.5 },
+  summaryValue: { fontFamily: 'Poppins_900Black', fontSize: 38, color: COLORS.onDark, letterSpacing: -0.5 },
   summaryTotal: { fontFamily: 'Poppins_400Regular', fontSize: 20, color: COLORS.onDarkMuted },
   summaryLabel: { fontFamily: 'Poppins_500Medium', fontSize: 14, color: COLORS.onDarkMuted },
   summaryTrack: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.12)', marginTop: 8, overflow: 'hidden' },
-  summaryFill: { height: '100%', borderRadius: 3, backgroundColor: '#5B7CFF' },
+  summaryFill: { height: '100%', borderRadius: 3, backgroundColor: '#E85D26' },
 
   // Filters
   filters: { gap: 8, paddingBottom: 18, alignItems: 'center' },
@@ -625,24 +625,24 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.08)',
   },
   chipActive: { backgroundColor: COLORS.brand },
-  chipText: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: COLORS.onDarkMuted },
-  chipTextActive: { color: COLORS.onDark },
+  chipText: { fontFamily: 'Poppins_800ExtraBold', fontSize: 13, color: COLORS.onDarkMuted },
+  chipTextActive: { color: '#0D2438', fontFamily: 'Poppins_800ExtraBold' },
   chipCount: { fontFamily: 'Poppins_600SemiBold', fontSize: 12, color: COLORS.onDarkMuted },
 
   // Feedback states
   spinner: { marginVertical: 24 },
-  errorBox: { backgroundColor: 'rgba(255,120,120,0.14)', borderRadius: 12, padding: 14, marginBottom: 14 },
-  errorText: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: '#FFD9D9', textAlign: 'center' },
+  errorBox: { backgroundColor: 'rgba(255, 138, 122, 0.14)', borderRadius: 16, padding: 14, marginBottom: 14 },
+  errorText: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: '#FFD9D2', textAlign: 'center' },
   noMatches: { fontFamily: 'Poppins_400Regular', fontSize: 14, color: COLORS.onDarkMuted, textAlign: 'center', marginTop: 32 },
 
   // Card
   card: {
     flexDirection: 'row',
     backgroundColor: COLORS.surface,
-    borderRadius: 16,
+    borderRadius: 24,
     overflow: 'hidden',
     marginBottom: 14,
-    shadowColor: '#000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.18,
     shadowRadius: 8,
@@ -653,11 +653,11 @@ const styles = StyleSheet.create({
   cardBody: { flex: 1, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 14 },
 
   titleRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 10 },
-  title: { flex: 1, fontFamily: 'Poppins_500Medium', fontSize: 16, lineHeight: 22, color: COLORS.ink, letterSpacing: -0.2 },
+  title: { flex: 1, fontFamily: 'Poppins_800ExtraBold', fontSize: 16, lineHeight: 22, color: COLORS.ink, letterSpacing: -0.2 },
   titleDone: { color: COLORS.inkMuted, textDecorationLine: 'line-through' },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
   pillDot: { width: 6, height: 6, borderRadius: 3 },
-  pillText: { fontFamily: 'Poppins_600SemiBold', fontSize: 11 },
+  pillText: { fontFamily: 'Poppins_800ExtraBold', fontSize: 11 },
 
   dueRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
   dueText: { fontFamily: 'Poppins_400Regular', fontSize: 12, color: COLORS.inkMuted },
@@ -689,17 +689,17 @@ const styles = StyleSheet.create({
   primaryBtn: {
     flex: 1,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: COLORS.brand,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  primaryBtnText: { fontFamily: 'Poppins_600SemiBold', fontSize: 14, color: '#FFFFFF' },
+  primaryBtnText: { fontFamily: 'Poppins_600SemiBold', fontSize: 14, color: '#FFF6E9' },
   photoBtn: {
     height: 44,
     minWidth: 76,
     paddingHorizontal: 14,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: COLORS.brandSoft,
     flexDirection: 'row',
     alignItems: 'center',
@@ -713,7 +713,7 @@ const styles = StyleSheet.create({
 
   // Photos
   photoStrip: { flexDirection: 'row', gap: 10, marginTop: 12 },
-  photoSlot: { flex: 1, aspectRatio: 1, borderRadius: 12, overflow: 'hidden', backgroundColor: COLORS.surfaceMuted },
+  photoSlot: { flex: 1, aspectRatio: 1, borderRadius: 16, overflow: 'hidden', backgroundColor: COLORS.surfaceMuted },
   photoEmpty: {
     alignItems: 'center',
     justifyContent: 'center',

@@ -24,8 +24,8 @@ export function UserAvatar({
   uri,
   size,
   borderRadius,
-  fill = '#E2E8F0',
-  silhouette = '#64748B',
+  fill = '#EAD9C2',
+  silhouette = '#4D6076',
   style,
 }: UserAvatarProps) {
   const radius = borderRadius ?? size / 2;
@@ -63,8 +63,8 @@ export function InitialsAvatar({
   name,
   size,
   borderRadius,
-  fill = '#4361EE',
-  color = '#FFFFFF',
+  fill = '#E85D26',
+  color = '#0D2438',
   style,
 }: {
   name?: string | null;
@@ -113,6 +113,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   initials: {
-    fontWeight: '600',
+    fontFamily: 'Poppins_800ExtraBold',
   },
 });

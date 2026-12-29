@@ -1,4 +1,6 @@
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import { LoopLockup } from '../components/LoopMark';
+import { colors } from '../theme';
 
 /**
  * Entry route. The AuthGate (see src/components/AuthGate.tsx) redirects to
@@ -7,7 +9,8 @@ import { ActivityIndicator, StyleSheet, View } from 'react-native';
 export default function Index() {
   return (
     <View style={styles.container}>
-      <ActivityIndicator size="large" color="#4269E1" />
+      <LoopLockup width={210} />
+      <ActivityIndicator size="large" color={colors.orange} style={styles.spinner} />
     </View>
   );
 }
@@ -17,6 +20,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F6F7FB',
+    backgroundColor: colors.navyDeep,
+  },
+  spinner: {
+    marginTop: 36,
   },
 });

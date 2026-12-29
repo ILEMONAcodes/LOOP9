@@ -17,6 +17,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { useLocalization } from '../../localization';
 import LanguageSelector from '../../components/LanguageSelector';
+import { LoopLockup } from '../../components/LoopMark';
 import { normalizeE164 } from '../../lib/phone';
 import { errorKeyFor } from '../../lib/format-error';
 import { extractErrorCode } from '../../lib/api';
@@ -103,6 +104,13 @@ export default function LoginPage() {
 
             {/* Header Section */}
             <View style={styles.headerContainer}>
+              <LoopLockup width={196} />
+              <View style={styles.blockBar}>
+                <View style={[styles.blockSegment, { backgroundColor: '#E85D26' }]} />
+                <View style={[styles.blockSegment, { backgroundColor: '#E9B44C' }]} />
+                <View style={[styles.blockSegment, { backgroundColor: '#8ECFE8' }]} />
+                <View style={[styles.blockSegment, { backgroundColor: '#0E7C4A' }]} />
+              </View>
               <Text style={styles.title}>{t('auth.login.title')}</Text>
               <Text style={styles.subtitle}>{t('auth.login.subtitle')}</Text>
             </View>
@@ -118,7 +126,7 @@ export default function LoginPage() {
                 <TextInput
                   style={styles.input}
                   placeholder={t('auth.login.phoneNumberPlaceholder')}
-                  placeholderTextColor="#9AA4AE"
+                  placeholderTextColor="#93A7BA"
                   value={phone}
                   onChangeText={(value) => {
                     setPhone(value);
@@ -134,7 +142,7 @@ export default function LoginPage() {
                 <TextInput
                   style={styles.input}
                   placeholder={t('auth.login.passwordPlaceholder')}
-                  placeholderTextColor="#9AA4AE"
+                  placeholderTextColor="#93A7BA"
                   value={password}
                   onChangeText={setPassword}
                   secureTextEntry
@@ -155,7 +163,7 @@ export default function LoginPage() {
             {errorKey || submitting ? (
               <View style={styles.errorContainer} testID="login-status">
                 {submitting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#FFF6E9" />
                 ) : (
                   <Text style={styles.errorText}>{errorKey}</Text>
                 )}
@@ -172,7 +180,7 @@ export default function LoginPage() {
                 accessibilityLabel="login"
               >
                 {submitting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#0D2438" />
                 ) : (
                   <View style={styles.checkIconContainer}>
                     <View style={styles.checkmark} />
@@ -207,7 +215,7 @@ export default function LoginPage() {
 const styles = StyleSheet.create({
   safeArea: {
     flex: 1,
-    backgroundColor: '#273444',
+    backgroundColor: '#081A2A',
   },
   container: {
     flex: 1,
@@ -227,13 +235,24 @@ const styles = StyleSheet.create({
   },
   headerContainer: {
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 18,
     marginBottom: 36,
   },
+  blockBar: {
+    flexDirection: 'row',
+    gap: 6,
+    marginTop: 22,
+    marginBottom: 26,
+  },
+  blockSegment: {
+    width: 34,
+    height: 8,
+    borderRadius: 999,
+  },
   title: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 27,
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 32,
+    color: '#FFF6E9',
     textAlign: 'center',
     letterSpacing: -0.3,
     marginBottom: 16,
@@ -241,10 +260,9 @@ const styles = StyleSheet.create({
   subtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#C9D6E2',
     textAlign: 'center',
     lineHeight: 22,
-    opacity: 0.95,
   },
   formContainer: {
     width: '100%',
@@ -255,19 +273,18 @@ const styles = StyleSheet.create({
     marginTop: -4,
   },
   forgotText: {
-    fontFamily: 'Poppins_500Medium',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 13.5,
-    color: '#FFFFFF',
-    opacity: 0.9,
+    color: '#8ECFE8',
   },
   inputWrapper: {
     width: '100%',
     height: 58,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 20,
     justifyContent: 'center',
     paddingHorizontal: 20,
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
@@ -276,41 +293,41 @@ const styles = StyleSheet.create({
   input: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 15.5,
-    color: '#1E293B',
+    color: '#0D2438',
     height: '100%',
     padding: 0,
   },
   inputWrapperInvalid: {
     borderWidth: 2,
-    borderColor: '#FF6363',
+    borderColor: '#FF8A7A',
   },
   errorContainer: {
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 99, 99, 0.18)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(255, 138, 122, 0.18)',
+    borderRadius: 16,
     paddingVertical: 10,
     paddingHorizontal: 14,
   },
   errorText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13.5,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
   },
   actionContainer: {
     width: '100%',
     alignItems: 'center',
-    marginTop: 56,
-    marginBottom: 40,
+    marginTop: 40,
+    marginBottom: 32,
   },
   submitButton: {
     width: '100%',
-    height: 56,
-    backgroundColor: '#4269E1',
-    borderRadius: 16,
+    height: 60,
+    backgroundColor: '#E85D26',
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#4269E1',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 10,
@@ -325,9 +342,9 @@ const styles = StyleSheet.create({
   checkmark: {
     width: 14,
     height: 8,
-    borderColor: '#FFFFFF',
-    borderLeftWidth: 2.8,
-    borderBottomWidth: 2.8,
+    borderColor: '#0D2438',
+    borderLeftWidth: 3.4,
+    borderBottomWidth: 3.4,
     transform: [{ rotate: '-45deg' }, { translateY: -1 }],
     borderBottomLeftRadius: 1,
   },
@@ -338,13 +355,13 @@ const styles = StyleSheet.create({
   registerSubText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     marginBottom: 2,
   },
   registerHighlightText: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 15,
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 16,
+    color: '#E85D26',
   },
   bottomContainer: {
     alignItems: 'center',
@@ -352,9 +369,9 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   bottomText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
   },
 });

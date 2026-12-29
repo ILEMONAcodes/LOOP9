@@ -35,19 +35,19 @@ interface MaterialItem {
 type OpenPicker = 'material' | null;
 
 const COLORS = {
-  bg: '#1E2833',
-  surface: '#FFFFFF',
-  surfaceMuted: '#F3F5F9',
-  brand: '#4361EE',
-  brandSoft: '#E8EDFB',
-  ink: '#0F172A',
-  inkMuted: '#64748B',
-  inkFaint: '#94A3B8',
-  line: '#E2E8F0',
-  danger: '#B91C1C',
-  onDark: '#FFFFFF',
-  onDarkMuted: '#9AA4AE',
-  warn: '#FDE68A',
+  bg: '#081A2A',
+  surface: '#FFF6E9',
+  surfaceMuted: '#FAF3E7',
+  brand: '#E85D26',
+  brandSoft: '#FDE9DD',
+  ink: '#0D2438',
+  inkMuted: '#4D6076',
+  inkFaint: '#8296AB',
+  line: '#EAD9C2',
+  danger: '#A82F2F',
+  onDark: '#FFF6E9',
+  onDarkMuted: '#93A7BA',
+  warn: '#F5D98B',
 };
 
 /**
@@ -207,7 +207,7 @@ export default function MaterialScreen() {
           accessibilityLabel={t('material.logMaterial')}
         >
           <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-            <Path d="M12 5V19M5 12H19" stroke="#FFFFFF" strokeWidth="2.6" strokeLinecap="round" />
+            <Path d="M12 5V19M5 12H19" stroke="#0D2438" strokeWidth="2.6" strokeLinecap="round" />
           </Svg>
           <Text style={styles.addButtonText}>{t('material.logMaterial')}</Text>
         </Pressable>
@@ -221,7 +221,7 @@ export default function MaterialScreen() {
             refreshing={refreshing}
             onRefresh={onRefresh}
             tintColor="#FFFFFF"
-            progressBackgroundColor="#283544"
+            progressBackgroundColor="#081A2A"
             colors={['#FFFFFF']}
           />
         }
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     paddingTop: 16,
     paddingBottom: 18,
   },
-  headerCount: { fontFamily: 'Poppins_600SemiBold', fontSize: 32, color: COLORS.onDark, letterSpacing: -0.5, lineHeight: 38 },
+  headerCount: { fontFamily: 'Poppins_900Black', fontSize: 38, color: COLORS.onDark, letterSpacing: -0.5, lineHeight: 38 },
   headerLabel: { fontFamily: 'Poppins_500Medium', fontSize: 14, color: COLORS.onDarkMuted },
   addButton: {
     flexDirection: 'row',
@@ -419,24 +419,24 @@ const styles = StyleSheet.create({
     gap: 8,
     height: 44,
     paddingHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 999,
     backgroundColor: COLORS.brand,
   },
-  addButtonText: { fontFamily: 'Poppins_600SemiBold', fontSize: 14, color: '#FFFFFF' },
+  addButtonText: { fontFamily: 'Poppins_800ExtraBold', fontSize: 14, color: '#0D2438' },
   pressed: { opacity: 0.85 },
   disabled: { opacity: 0.5 },
 
   // List
   list: { paddingHorizontal: 20, paddingBottom: 40 },
   spinner: { marginVertical: 24 },
-  errorBox: { backgroundColor: 'rgba(255,120,120,0.14)', borderRadius: 12, padding: 14, marginBottom: 12 },
-  errorBoxText: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: '#FFD9D9', textAlign: 'center' },
+  errorBox: { backgroundColor: 'rgba(255, 138, 122, 0.14)', borderRadius: 16, padding: 14, marginBottom: 12 },
+  errorBoxText: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: '#FFD9D2', textAlign: 'center' },
   pendingBanner: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: 'rgba(253,230,138,0.12)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(233, 180, 76, 0.12)',
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
     marginBottom: 14,
@@ -450,23 +450,23 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
     backgroundColor: COLORS.surface,
-    borderRadius: 14,
+    borderRadius: 24,
     paddingVertical: 16,
     paddingHorizontal: 18,
     marginBottom: 10,
-    shadowColor: '#000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 6,
     elevation: 3,
   },
-  cardName: { flex: 1, fontFamily: 'Poppins_500Medium', fontSize: 15, lineHeight: 21, color: COLORS.ink },
+  cardName: { flex: 1, fontFamily: 'Poppins_800ExtraBold', fontSize: 15, lineHeight: 21, color: COLORS.ink },
   qty: {
     flexDirection: 'row',
     alignItems: 'baseline',
     gap: 4,
     backgroundColor: COLORS.brandSoft,
-    borderRadius: 10,
+    borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
@@ -475,7 +475,7 @@ const styles = StyleSheet.create({
 
   // Sheet
   sheetRoot: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(15,20,28,0.6)' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(8, 26, 42, 0.6)' },
   sheet: {
     backgroundColor: COLORS.surface,
     borderTopLeftRadius: 24,
@@ -496,7 +496,7 @@ const styles = StyleSheet.create({
   closeBtn: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 20,
     backgroundColor: COLORS.surfaceMuted,
     alignItems: 'center',
     justifyContent: 'center',
@@ -505,7 +505,7 @@ const styles = StyleSheet.create({
 
   input: {
     height: 50,
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 16,
     backgroundColor: COLORS.surfaceMuted,
     borderWidth: 1.5,
@@ -524,7 +524,7 @@ const styles = StyleSheet.create({
   // Inline option lists (no absolute positioning, so no z-index/elevation conflicts)
   options: {
     marginTop: 6,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: COLORS.line,
     backgroundColor: COLORS.surface,
@@ -550,7 +550,7 @@ const styles = StyleSheet.create({
     minWidth: 72,
     height: 50,
     paddingHorizontal: 16,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: COLORS.brandSoft,
     alignItems: 'center',
     justifyContent: 'center',
@@ -559,11 +559,11 @@ const styles = StyleSheet.create({
 
   submit: {
     height: 52,
-    borderRadius: 14,
+    borderRadius: 18,
     backgroundColor: COLORS.brand,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
   },
-  submitText: { fontFamily: 'Poppins_600SemiBold', fontSize: 15, color: '#FFFFFF' },
+  submitText: { fontFamily: 'Poppins_800ExtraBold', fontSize: 15, color: '#0D2438' },
 });

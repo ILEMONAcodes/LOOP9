@@ -25,15 +25,15 @@ type RequestKind = 'absence' | 'vacation';
 
 /* ---------- Design tokens (palette unchanged, white swapped for navy surfaces) ---------- */
 const COLORS = {
-  bg: '#283544',
-  surface: '#324255',
-  surfaceDeep: '#202B38',
+  bg: '#081A2A',
+  surface: '#16334D',
+  surfaceDeep: '#081A2A',
   border: 'rgba(255,255,255,0.08)',
-  accent: '#4269E1',
-  accentSoft: 'rgba(66,105,225,0.24)',
-  text: '#FFFFFF',
-  textMuted: '#A9B6C5',
-  textFaint: '#7C8B9D',
+  accent: '#E85D26',
+  accentSoft: 'rgba(232, 93, 38, 0.24)',
+  text: '#FFF6E9',
+  textMuted: '#B9C9D8',
+  textFaint: '#8296AB',
   disabled: 'rgba(255,255,255,0.22)',
 };
 
@@ -71,10 +71,10 @@ const dayCount = (start: string, end: string) => {
 };
 
 const requestStatusColor = (status: LeaveRequest['status']) => {
-  if (status === 'approved') return '#7ED321';
-  if (status === 'rejected') return '#E5484D';
-  if (status === 'cancelled') return '#9AA4AE';
-  return '#F5A623';
+  if (status === 'approved') return '#1D9E5F';
+  if (status === 'rejected') return '#C93B3B';
+  if (status === 'cancelled') return '#93A7BA';
+  return '#E9B44C';
 };
 
 export default function LeavePage() {
@@ -332,8 +332,8 @@ export default function LeavePage() {
             <View key={request.id} style={styles.requestRow}>
               <View style={[styles.requestIcon, isVacation && styles.requestIconVacation]}>
                 {isVacation
-                  ? <SunIcon color="#8FA8FF" size={20} />
-                  : <CalendarIcon color="#8FA8FF" size={20} />}
+                  ? <SunIcon color="#8ECFE8" size={20} />
+                  : <CalendarIcon color="#8ECFE8" size={20} />}
               </View>
               <View style={styles.requestMain}>
                 <Text style={styles.requestType}>{isVacation ? 'Vacation' : 'Absence'}</Text>
@@ -362,7 +362,7 @@ export default function LeavePage() {
           accessibilityRole="button"
         >
           {saving
-            ? <ActivityIndicator color="#FFFFFF" />
+            ? <ActivityIndicator color="#0D2438" />
             : <Text style={styles.submitText}>Send {kind === 'absence' ? 'absence' : 'vacation'} request</Text>}
         </TouchableOpacity>
       </View>
@@ -471,26 +471,26 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 14,
+    borderRadius: 18,
     backgroundColor: COLORS.surface,
     borderWidth: 1,
     borderColor: COLORS.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { fontFamily: 'Poppins_600SemiBold', fontSize: 24, lineHeight: 30, color: COLORS.text },
+  title: { fontFamily: 'Poppins_900Black', fontSize: 24, lineHeight: 30, color: COLORS.text },
   subtitle: { fontFamily: 'Poppins_400Regular', fontSize: 13, color: COLORS.textMuted, marginTop: -2 },
   content: { paddingHorizontal: 16, paddingBottom: 28 },
 
   /* Tabs */
-  tabTrack: { flexDirection: 'row', backgroundColor: COLORS.surfaceDeep, borderRadius: 16, padding: TAB_PADDING, marginBottom: 16 },
+  tabTrack: { flexDirection: 'row', backgroundColor: COLORS.surfaceDeep, borderRadius: 999, padding: TAB_PADDING, marginBottom: 16 },
   tabIndicator: {
     position: 'absolute',
     top: TAB_PADDING,
     bottom: TAB_PADDING,
     left: TAB_PADDING,
     backgroundColor: COLORS.accent,
-    borderRadius: 12,
+    borderRadius: 999,
     shadowColor: COLORS.accent,
     shadowOpacity: 0.45,
     shadowRadius: 10,
@@ -498,17 +498,17 @@ const styles = StyleSheet.create({
     elevation: 4,
   },
   tab: { flex: 1, height: 44, flexDirection: 'row', gap: 8, alignItems: 'center', justifyContent: 'center' },
-  tabLabel: { fontFamily: 'Poppins_600SemiBold', fontSize: 15, color: COLORS.textFaint },
-  tabLabelActive: { color: '#FFFFFF' },
+  tabLabel: { fontFamily: 'Poppins_800ExtraBold', fontSize: 15, color: COLORS.textFaint },
+  tabLabelActive: { color: '#0D2438' },
 
   /* Hero selection card */
   hero: {
     backgroundColor: COLORS.accent,
-    borderRadius: 24,
+    borderRadius: 28,
     padding: 20,
     marginBottom: 16,
     overflow: 'hidden',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOpacity: 0.25,
     shadowRadius: 18,
     shadowOffset: { width: 0, height: 10 },
@@ -518,18 +518,18 @@ const styles = StyleSheet.create({
   heroOrbSmall: { position: 'absolute', width: 90, height: 90, borderRadius: 45, right: 50, bottom: -48, backgroundColor: 'rgba(255,255,255,0.07)' },
   heroTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   heroTextWrap: { flex: 1 },
-  heroLabel: { fontFamily: 'Poppins_500Medium', fontSize: 13, color: 'rgba(255,255,255,0.78)' },
-  heroValue: { fontFamily: 'Poppins_600SemiBold', fontSize: 26, lineHeight: 36, color: '#FFFFFF', marginTop: 2 },
+  heroLabel: { fontFamily: 'Poppins_800ExtraBold', fontSize: 12, letterSpacing: 1.2, textTransform: 'uppercase', color: 'rgba(13, 36, 56, 0.72)' },
+  heroValue: { fontFamily: 'Poppins_900Black', fontSize: 27, lineHeight: 36, color: '#0D2438', marginTop: 2 },
   dayChip: {
     minWidth: 60,
     alignItems: 'center',
-    backgroundColor: 'rgba(255,255,255,0.18)',
-    borderRadius: 16,
+    backgroundColor: 'rgba(13, 36, 56, 0.16)',
+    borderRadius: 20,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
-  dayChipNumber: { fontFamily: 'Poppins_600SemiBold', fontSize: 22, lineHeight: 28, color: '#FFFFFF' },
-  dayChipLabel: { fontFamily: 'Poppins_500Medium', fontSize: 11, lineHeight: 14, color: 'rgba(255,255,255,0.85)' },
+  dayChipNumber: { fontFamily: 'Poppins_900Black', fontSize: 22, lineHeight: 28, color: '#0D2438' },
+  dayChipLabel: { fontFamily: 'Poppins_800ExtraBold', fontSize: 11, lineHeight: 14, color: 'rgba(13, 36, 56, 0.75)' },
   heroHintRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -537,23 +537,23 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingTop: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: 'rgba(255,255,255,0.30)',
+    borderTopColor: 'rgba(13, 36, 56, 0.28)',
   },
-  heroHintDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: '#FFFFFF' },
-  heroHint: { flex: 1, fontFamily: 'Poppins_400Regular', fontSize: 13, color: 'rgba(255,255,255,0.92)' },
+  heroHintDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: '#0D2438' },
+  heroHint: { flex: 1, fontFamily: 'Poppins_500Medium', fontSize: 13, color: 'rgba(13, 36, 56, 0.88)' },
 
   /* Calendar */
   calendarCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 24,
+    borderRadius: 28,
     padding: 16,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
   monthHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 16 },
-  monthButton: { width: 40, height: 40, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.07)', alignItems: 'center', justifyContent: 'center' },
+  monthButton: { width: 40, height: 40, borderRadius: 16, backgroundColor: 'rgba(255,255,255,0.07)', alignItems: 'center', justifyContent: 'center' },
   monthButtonDisabled: { opacity: 0.3 },
-  monthTitle: { fontFamily: 'Poppins_600SemiBold', fontSize: 17, color: COLORS.text },
+  monthTitle: { fontFamily: 'Poppins_900Black', fontSize: 18, color: COLORS.text },
   weekRow: { flexDirection: 'row', marginBottom: 6 },
   weekday: { width: '14.2857%', textAlign: 'center', fontFamily: 'Poppins_600SemiBold', fontSize: 12, color: COLORS.textFaint },
   daysGrid: { flexDirection: 'row', flexWrap: 'wrap' },
@@ -575,15 +575,15 @@ const styles = StyleSheet.create({
   dayNumberPressed: { backgroundColor: 'rgba(255,255,255,0.10)' },
   dayText: { fontFamily: 'Poppins_500Medium', fontSize: 14, color: COLORS.text },
   dayTextDisabled: { color: COLORS.disabled },
-  dayTextInRange: { color: '#DCE5FF' },
-  dayTextToday: { fontFamily: 'Poppins_600SemiBold', color: '#8FA8FF' },
-  dayTextSelected: { fontFamily: 'Poppins_600SemiBold', color: '#FFFFFF' },
+  dayTextInRange: { color: '#D9EEF7' },
+  dayTextToday: { fontFamily: 'Poppins_600SemiBold', color: '#8ECFE8' },
+  dayTextSelected: { fontFamily: 'Poppins_800ExtraBold', color: '#0D2438' },
 
   /* History */
   historyHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 28, marginBottom: 12 },
-  historyTitle: { fontFamily: 'Poppins_600SemiBold', fontSize: 18, color: COLORS.text },
-  historyCountWrap: { minWidth: 24, height: 24, borderRadius: 12, backgroundColor: COLORS.accentSoft, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 },
-  historyCount: { fontFamily: 'Poppins_600SemiBold', fontSize: 12, lineHeight: 16, color: '#A9BBFF' },
+  historyTitle: { fontFamily: 'Poppins_900Black', fontSize: 19, color: COLORS.text },
+  historyCountWrap: { minWidth: 24, height: 24, borderRadius: 16, backgroundColor: COLORS.accentSoft, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 7 },
+  historyCount: { fontFamily: 'Poppins_800ExtraBold', fontSize: 12, lineHeight: 16, color: '#F5A97F' },
   loader: { marginVertical: 18 },
   errorWrap: { alignItems: 'center', gap: 10, paddingVertical: 12 },
   error: { fontFamily: 'Poppins_500Medium', color: COLORS.text, textAlign: 'center' },
@@ -593,7 +593,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 24,
     paddingHorizontal: 24,
-    borderRadius: 20,
+    borderRadius: 24,
     borderWidth: 1,
     borderStyle: 'dashed',
     borderColor: 'rgba(255,255,255,0.20)',
@@ -605,7 +605,7 @@ const styles = StyleSheet.create({
 
   requestRow: {
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 22,
     padding: 14,
     marginBottom: 10,
     flexDirection: 'row',
@@ -615,7 +615,7 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
   },
   requestIcon: { width: 42, height: 42, borderRadius: 13, backgroundColor: COLORS.accentSoft, alignItems: 'center', justifyContent: 'center' },
-  requestIconVacation: { backgroundColor: 'rgba(66,105,225,0.34)' },
+  requestIconVacation: { backgroundColor: 'rgba(232, 93, 38, 0.34)' },
   requestMain: { flex: 1 },
   requestType: { fontFamily: 'Poppins_600SemiBold', fontSize: 15, color: COLORS.text },
   requestDate: { fontFamily: 'Poppins_400Regular', fontSize: 12.5, color: COLORS.textMuted, marginTop: 1 },
@@ -634,9 +634,9 @@ const styles = StyleSheet.create({
     borderTopColor: 'rgba(255,255,255,0.14)',
   },
   submitButton: {
-    height: 56,
+    height: 58,
     backgroundColor: COLORS.accent,
-    borderRadius: 16,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     shadowColor: COLORS.accent,
@@ -646,5 +646,5 @@ const styles = StyleSheet.create({
     elevation: 5,
   },
   submitButtonBusy: { opacity: 0.7 },
-  submitText: { fontFamily: 'Poppins_600SemiBold', fontSize: 16, color: '#FFFFFF' },
+  submitText: { fontFamily: 'Poppins_800ExtraBold', fontSize: 16, color: '#0D2438' },
 });

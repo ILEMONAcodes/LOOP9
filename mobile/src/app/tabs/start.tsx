@@ -23,7 +23,6 @@ import Animated, {
   withSpring,
   withTiming,
 } from 'react-native-reanimated';
-import Svg, { Circle, Line, Path, Rect } from 'react-native-svg';
 import * as Location from 'expo-location';
 import * as WebBrowser from 'expo-web-browser';
 import { StatusBar } from 'expo-status-bar';
@@ -36,24 +35,28 @@ import { TimeStateResult, timeApi } from '../../lib/domain-api';
 import { extractErrorCode } from '../../lib/api';
 import type { ProjectOption } from '../../lib/domain-api';
 import { EmptyState } from '../../components/EmptyState';
+import { LoopMark } from '../../components/LoopMark';
+import { colors, stateColors } from '../../theme';
 
 type ShiftTarget = 'working' | 'driving' | 'break' | 'stopped';
-type RingMode = 'active' | 'break' | 'off';
+type RingMode = 'working' | 'driving' | 'break' | 'off';
 
 const TICK_MS = 1000;
 
-const COLORS = {
-  blue: '#4269E1',
-  green: '#7ED321',
-  amber: '#F5A623',
-  red: '#E5484D',
-};
-// Order matters: used as interpolation indexes for the ring colour.
-const MODE_INDEX: Record<RingMode, number> = { off: 0, active: 1, break: 2 };
+// Shift-state colours (theme.stateColors): working green, driving sky,
+// break mustard, stopped navy. Order matters: interpolation indexes.
+const MODE_INDEX: Record<RingMode, number> = { off: 0, working: 1, driving: 2, break: 3 };
 const MODE_COLOR: Record<RingMode, string> = {
-  off: COLORS.red,
-  active: COLORS.green,
-  break: COLORS.amber,
+  off: colors.navyRaised,
+  working: stateColors.working.dot,
+  driving: stateColors.driving.dot,
+  break: stateColors.break.dot,
+};
+const MODE_PILL: Record<RingMode, { fill: string; onFill: string }> = {
+  off: { fill: colors.navyRaised, onFill: colors.cream },
+  working: stateColors.working,
+  driving: stateColors.driving,
+  break: stateColors.break,
 };
 
 /** Local midnight (not UTC midnight) so "today" matches the user's actual day. */
@@ -72,26 +75,6 @@ const hhmmss = (totalSeconds: number) => {
   return `${pad(h)}:${pad(m)}:${pad(sec)}`;
 };
 
-/* ------------------------------------------------------------------ */
-/* Stopwatch "C" logo                                                  */
-/* ------------------------------------------------------------------ */
-function StopwatchLogo({ size }: { size: number }) {
-  return (
-    <Svg width={size} height={size} viewBox="0 0 64 64">
-      <Rect x="25" y="1" width="14" height="6" rx="3" fill="#FFFFFF" />
-      <Rect x="29" y="6" width="6" height="6" fill="#FFFFFF" />
-      <Line x1="49" y1="14" x2="54" y2="9" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
-      <Circle cx="32" cy="37" r="24" fill="#FFFFFF" />
-      <Path
-        d="M41 30 A11.4 11.4 0 1 0 41 44"
-        stroke={COLORS.blue}
-        strokeWidth="6.5"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </Svg>
-  );
-}
 
 /* ------------------------------------------------------------------ */
 /* Animated ring                                                       */
@@ -117,7 +100,7 @@ function Ring({
       pulse.value = withTiming(0, { duration: 350 });
     } else {
       // Running: lively pulse. Break: slower, calmer pulse.
-      const duration = mode === 'active' ? 900 : 1800;
+      const duration = mode === 'break' ? 1800 : 900;
       pulse.value = 0;
       pulse.value = withDelay(
         index * 220,
@@ -129,8 +112,8 @@ function Ring({
   const style = useAnimatedStyle(() => ({
     borderColor: interpolateColor(
       colorIdx.value,
-      [0, 1, 2],
-      [COLORS.red, COLORS.green, COLORS.amber],
+      [0, 1, 2, 3],
+      [MODE_COLOR.off, MODE_COLOR.working, MODE_COLOR.driving, MODE_COLOR.break],
     ),
     opacity: 0.8 + pulse.value * 0.2,
     transform: [{ scale: 1 + pulse.value * 0.05 }],
@@ -192,9 +175,9 @@ function ClockButton({
             width: size,
             height: size,
             borderRadius: size / 2,
-            backgroundColor: COLORS.blue,
-            borderWidth: 3,
-            borderColor: '#FFFFFF',
+            backgroundColor: colors.navy,
+            borderWidth: 4,
+            borderColor: colors.orange,
             alignItems: 'center',
             justifyContent: 'center',
             opacity: disabled ? 0.7 : 1,
@@ -205,7 +188,7 @@ function ClockButton({
         <Ring index={0} diameter={size * 0.82} thickness={thickness} mode={mode} />
         <Ring index={1} diameter={size * 0.62} thickness={thickness} mode={mode} />
         <Ring index={2} diameter={size * 0.42} thickness={thickness} mode={mode} />
-        <StopwatchLogo size={size * 0.2} />
+        <LoopMark size={size * 0.34} reversed />
       </Animated.View>
     </Pressable>
   );
@@ -293,7 +276,7 @@ export default function StartScreen() {
   // Total for today = finished entries + the running work/travel segment (breaks excluded).
   const todayTotal = (completedToday ?? 0) + (countsAsWork ? sessionElapsed : 0);
 
-  const ringMode: RingMode = !running ? 'off' : shiftState === 'break' ? 'break' : 'active';
+  const ringMode: RingMode = !running ? 'off' : shiftState === 'break' ? 'break' : shiftState === 'driving' ? 'driving' : 'working';
 
   const fail = (e: unknown) => {
     const info = extractErrorCode(e);
@@ -466,9 +449,9 @@ export default function StartScreen() {
         </View>
 
         {!loading ? (
-          <View style={styles.stateChip}>
-            <View style={[styles.stateDot, { backgroundColor: MODE_COLOR[ringMode] }]} />
-            <Text style={styles.stateHint}>{stateLabel}</Text>
+          <View style={[styles.stateChip, { backgroundColor: MODE_PILL[ringMode].fill }]}>
+            <View style={[styles.stateDot, { backgroundColor: MODE_PILL[ringMode].onFill }]} />
+            <Text style={[styles.stateHint, { color: MODE_PILL[ringMode].onFill }]}>{stateLabel}</Text>
           </View>
         ) : null}
         {errorText ? <Text style={styles.errorText}>{errorText}</Text> : null}
@@ -485,7 +468,7 @@ export default function StartScreen() {
         />
         <View style={styles.hintRow}>
           {loading || transacting ? (
-            <ActivityIndicator size="small" color="#FFFFFF" style={{ marginRight: 8 }} />
+            <ActivityIndicator size="small" color="#E85D26" style={{ marginRight: 8 }} />
           ) : null}
           <Text style={styles.circleHint}>{circleHint}</Text>
         </View>
@@ -497,12 +480,12 @@ export default function StartScreen() {
           {targets.map((action) => (
             <TouchableOpacity
               key={action.to}
-              style={[styles.actionButton, styles.textActionButton]}
+              style={[styles.actionButton, styles.textActionButton, { backgroundColor: stateColors.working.fill }]}
               activeOpacity={0.8}
               disabled={transacting}
               onPress={() => (action.project ? openProjectPicker(action.to) : transition(action.to))}
             >
-              <Text style={styles.actionButtonText} numberOfLines={1} adjustsFontSizeToFit>
+              <Text style={[styles.actionButtonText, { color: colors.cream }]} numberOfLines={1} adjustsFontSizeToFit>
                 {action.label}
               </Text>
             </TouchableOpacity>
@@ -513,7 +496,7 @@ export default function StartScreen() {
       {/* Bottom action row */}
       <View style={styles.bottomBar}>
         <TouchableOpacity
-          style={[styles.actionButton, styles.leaveActionButton]}
+          style={[styles.actionButton, styles.leaveActionButton, { backgroundColor: stateColors.leave.fill }]}
           activeOpacity={0.8}
           onPress={() => router.push('/pages/leave' as any)}
         >
@@ -523,7 +506,7 @@ export default function StartScreen() {
         </TouchableOpacity>
 
         <TouchableOpacity
-          style={[styles.actionButton, styles.iconButton]}
+          style={[styles.actionButton, styles.iconButton, { backgroundColor: colors.sky }]}
           activeOpacity={0.8}
           onPress={openMapApp}
           disabled={openingMap}
@@ -531,9 +514,9 @@ export default function StartScreen() {
           accessibilityLabel={t('start.location.open')}
         >
           {openingMap ? (
-            <ActivityIndicator size="small" color="#33363F" />
+            <ActivityIndicator size="small" color={colors.navy} />
           ) : (
-            <RoadIcon size={24} color="#33363F" />
+            <RoadIcon size={24} color={colors.navy} />
           )}
         </TouchableOpacity>
 
@@ -580,7 +563,7 @@ export default function StartScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
     justifyContent: 'space-between',
   },
   header: {
@@ -589,41 +572,45 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   secondaryTime: {
-    fontFamily: 'Poppins_400Regular',
-    fontSize: 32,
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 38,
+    color: '#FFF6E9',
     letterSpacing: 0.5,
   },
   secondaryLabel: {
-    fontFamily: 'Poppins_500Medium',
-    fontSize: 12,
-    color: '#9AA4AE',
+    fontFamily: 'Poppins_800ExtraBold',
+    fontSize: 11,
+    letterSpacing: 1.6,
+    textTransform: 'uppercase',
+    color: '#93A7BA',
     marginTop: 2,
     marginBottom: 14,
   },
   primaryTimeCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 28,
     paddingHorizontal: 42,
-    paddingVertical: 8,
+    paddingVertical: 12,
     minWidth: 190,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.15,
     shadowRadius: 10,
     elevation: 4,
   },
   primaryTimeLabel: {
-    fontFamily: 'Poppins_500Medium',
-    fontSize: 11,
-    color: '#64748B',
+    fontFamily: 'Poppins_800ExtraBold',
+    fontSize: 10,
+    letterSpacing: 1.4,
+    textTransform: 'uppercase',
+    color: '#4D6076',
   },
   primaryTimeText: {
-    fontFamily: 'Poppins_600SemiBold',
-    fontSize: 34,
-    color: '#000000',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 38,
+    color: '#0D2438',
     letterSpacing: -0.5,
     lineHeight: 46,
     textAlign: 'center',
@@ -631,7 +618,10 @@ const styles = StyleSheet.create({
   stateChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 10,
+    marginTop: 14,
+    borderRadius: 999,
+    paddingHorizontal: 16,
+    paddingVertical: 7,
   },
   stateDot: {
     width: 8,
@@ -640,9 +630,9 @@ const styles = StyleSheet.create({
     marginRight: 6,
   },
   stateHint: {
-    fontFamily: 'Poppins_500Medium',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 12,
-    color: '#C5CCD3',
+    color: '#C9D6E2',
     letterSpacing: 1.5,
     textTransform: 'uppercase',
   },
@@ -650,7 +640,7 @@ const styles = StyleSheet.create({
     marginTop: 6,
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
   },
   contentArea: {
@@ -667,9 +657,9 @@ const styles = StyleSheet.create({
     minHeight: 24,
   },
   circleHint: {
-    fontFamily: 'Poppins_500Medium',
-    fontSize: 14,
-    color: '#C5CCD3',
+    fontFamily: 'Poppins_800ExtraBold',
+    fontSize: 15,
+    color: '#C9D6E2',
   },
   transBar: {
     marginBottom: 12,
@@ -684,12 +674,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   actionButton: {
-    height: 54,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    height: 58,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -707,32 +697,32 @@ const styles = StyleSheet.create({
     width: 54,
   },
   actionButtonText: {
-    fontFamily: 'Poppins_500Medium',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 15,
-    color: '#000000',
+    color: '#0D2438',
     textAlign: 'center',
   },
   pickerBackdrop: {
     flex: 1,
-    backgroundColor: 'rgba(20,26,35,0.72)',
+    backgroundColor: 'rgba(8, 26, 42, 0.72)',
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
   pickerCard: {
-    backgroundColor: '#F1F4F9',
-    borderRadius: 24,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 28,
     padding: 20,
   },
   pickerTitle: {
-    fontFamily: 'Poppins_600SemiBold',
-    fontSize: 16,
-    color: '#1E293B',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 18,
+    color: '#0D2438',
     marginBottom: 12,
     textAlign: 'center',
   },
   pickerRow: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: '#F3E8D5',
+    borderRadius: 999,
     height: 52,
     paddingHorizontal: 16,
     flexDirection: 'row',
@@ -743,13 +733,13 @@ const styles = StyleSheet.create({
   pickerRowText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#1E293B',
+    color: '#0D2438',
     flex: 1,
   },
   pickerRowCode: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 13,
-    color: COLORS.blue,
+    color: colors.orangeDeep,
   },
   pickerCancel: {
     alignItems: 'center',
@@ -758,6 +748,6 @@ const styles = StyleSheet.create({
   pickerCancelText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 16,
-    color: '#64748B',
+    color: '#4D6076',
   },
 });

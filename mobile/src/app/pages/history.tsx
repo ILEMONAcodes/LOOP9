@@ -19,24 +19,24 @@ import { errorTextFor } from '../../lib/format-error';
 import { leaveApi, timeApi, type LeaveRequest, type TimeEntry } from '../../lib/domain-api';
 
 const COLORS = {
-  blue: '#4269E1',
-  blueSoft: '#EBF1FF',
-  blueDark: '#1E293B',
-  green: '#7ED321',
-  greenSoft: '#E8F8D8',
-  amber: '#F5A623',
-  amberSoft: '#FEF4E4',
-  red: '#E5484D',
-  redSoft: '#FEECEC',
-  background: '#283544',
-  surface: '#FFFFFF',
-  surfaceSubtle: '#F8FAFC',
-  modal: '#F1F4F9',
-  muted: '#9AA4AE',
-  lightMuted: '#C5CCD3',
-  border: '#E2E8F0',
+  blue: '#E85D26',
+  blueSoft: '#FDE9DD',
+  blueDark: '#0D2438',
+  green: '#1D9E5F',
+  greenSoft: '#DCF0E4',
+  amber: '#E9B44C',
+  amberSoft: '#FDF0D3',
+  red: '#C93B3B',
+  redSoft: '#FBE3E0',
+  background: '#081A2A',
+  surface: '#FFF6E9',
+  surfaceSubtle: '#FFFAF1',
+  modal: '#FFF6E9',
+  muted: '#93A7BA',
+  lightMuted: '#C9D6E2',
+  border: '#EAD9C2',
   text: '#000000',
-  secondaryText: '#64748B',
+  secondaryText: '#4D6076',
 };
 
 type ViewMode = 'day' | 'week' | 'month' | 'custom';
@@ -1001,14 +1001,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: { color: '#FFF', fontFamily: 'Poppins_600SemiBold', fontSize: 20 },
+  title: { color: '#FFF', fontFamily: 'Poppins_900Black', fontSize: 20 },
   content: { padding: 16, paddingBottom: 40 },
 
   /* Mode Segmented Bar */
   modeContainer: {
     flexDirection: 'row',
-    backgroundColor: '#1E293B',
-    borderRadius: 14,
+    backgroundColor: '#0D2438',
+    borderRadius: 18,
     padding: 4,
     marginBottom: 14,
   },
@@ -1017,7 +1017,7 @@ const styles = StyleSheet.create({
     paddingVertical: 9,
     alignItems: 'center',
     justifyContent: 'center',
-    borderRadius: 10,
+    borderRadius: 14,
   },
   modeTabActive: {
     backgroundColor: COLORS.blue,
@@ -1028,8 +1028,8 @@ const styles = StyleSheet.create({
     fontSize: 13,
   },
   modeTabTextActive: {
-    color: '#FFFFFF',
-    fontFamily: 'Poppins_600SemiBold',
+    color: '#0D2438',
+    fontFamily: 'Poppins_800ExtraBold',
   },
 
   /* Range Navigator Bar */
@@ -1038,7 +1038,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: COLORS.surface,
-    borderRadius: 16,
+    borderRadius: 20,
     paddingHorizontal: 10,
     paddingVertical: 10,
     marginBottom: 14,
@@ -1046,8 +1046,8 @@ const styles = StyleSheet.create({
   navArrow: {
     width: 36,
     height: 36,
-    borderRadius: 10,
-    backgroundColor: '#F1F5F9',
+    borderRadius: 14,
+    backgroundColor: '#FAF3E7',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1084,7 +1084,7 @@ const styles = StyleSheet.create({
 
   loader: { marginTop: 24 },
   error: {
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
     fontFamily: 'Poppins_400Regular',
     marginTop: 18,
@@ -1093,11 +1093,11 @@ const styles = StyleSheet.create({
   /* Single Day Summary Card */
   summaryCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 20,
+    borderRadius: 24,
     padding: 18,
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000',
+    shadowColor: '#0D2438',
     shadowOpacity: 0.15,
     shadowRadius: 8,
     elevation: 3,
@@ -1114,8 +1114,8 @@ const styles = StyleSheet.create({
   absentIcon: { backgroundColor: COLORS.red },
   statusIconText: {
     fontSize: 21,
-    fontFamily: 'Poppins_700Bold',
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_800ExtraBold',
+    color: '#FFF6E9',
   },
   summaryText: { flex: 1, marginLeft: 12 },
   summaryLabel: { color: COLORS.text, fontFamily: 'Poppins_600SemiBold', fontSize: 16 },
@@ -1126,15 +1126,15 @@ const styles = StyleSheet.create({
     marginTop: 2,
   },
   timeBlock: { alignItems: 'flex-end' },
-  timeValue: { color: COLORS.blue, fontFamily: 'Poppins_700Bold', fontSize: 18 },
+  timeValue: { color: COLORS.blue, fontFamily: 'Poppins_800ExtraBold', fontSize: 18 },
   timeLabel: { color: COLORS.secondaryText, fontFamily: 'Poppins_400Regular', fontSize: 10 },
 
   /* Timeframe Summary KPI Card */
   timeframeCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 20,
+    borderRadius: 24,
     padding: 18,
-    shadowColor: '#000',
+    shadowColor: '#0D2438',
     shadowOpacity: 0.15,
     shadowRadius: 8,
     elevation: 3,
@@ -1154,7 +1154,7 @@ const styles = StyleSheet.create({
   },
   timeframeBigVal: {
     color: COLORS.blue,
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 26,
     marginTop: 2,
   },
@@ -1162,7 +1162,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.blueSoft,
     paddingHorizontal: 10,
     paddingVertical: 5,
-    borderRadius: 10,
+    borderRadius: 14,
   },
   badgeDaysText: {
     color: COLORS.blue,
@@ -1172,8 +1172,8 @@ const styles = StyleSheet.create({
   statsGrid: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#F8FAFC',
-    borderRadius: 14,
+    backgroundColor: '#FFFAF1',
+    borderRadius: 18,
     paddingVertical: 12,
     paddingHorizontal: 8,
   },
@@ -1201,7 +1201,7 @@ const styles = StyleSheet.create({
   /* Day Single Detail Card */
   detailCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 22,
     padding: 16,
     marginTop: 14,
   },
@@ -1213,7 +1213,7 @@ const styles = StyleSheet.create({
   },
   infoCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 22,
     padding: 18,
     marginTop: 14,
     alignItems: 'center',
@@ -1232,7 +1232,7 @@ const styles = StyleSheet.create({
   },
   emptyCard: {
     backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 16,
+    borderRadius: 20,
     padding: 24,
     marginTop: 18,
     alignItems: 'center',
@@ -1248,7 +1248,7 @@ const styles = StyleSheet.create({
   /* Multi-Day Group Cards */
   groupCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 22,
     padding: 16,
     marginBottom: 12,
   },
@@ -1258,7 +1258,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingBottom: 8,
     borderBottomWidth: 1,
-    borderBottomColor: '#F1F5F9',
+    borderBottomColor: '#FAF3E7',
   },
   groupTitleWrap: {
     flexDirection: 'row',
@@ -1288,18 +1288,18 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_500Medium',
     fontSize: 10,
   },
-  groupBadgeTextWorked: { color: '#3B7C07' },
+  groupBadgeTextWorked: { color: '#0A5C37' },
   groupBadgeTextVacation: { color: COLORS.blue },
   groupBadgeTextAbsent: { color: COLORS.red },
   groupTotalTime: {
     color: COLORS.blue,
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 14,
   },
   groupLeaveNotice: {
     backgroundColor: COLORS.blueSoft,
     padding: 10,
-    borderRadius: 10,
+    borderRadius: 14,
     marginTop: 10,
   },
   groupLeaveText: {
@@ -1315,7 +1315,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     borderTopWidth: 1,
-    borderTopColor: '#F1F5F9',
+    borderTopColor: '#FAF3E7',
   },
   entryTypeRow: {
     flexDirection: 'row',
@@ -1328,14 +1328,14 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     marginRight: 6,
   },
-  workPill: { backgroundColor: '#E2E8F0' },
+  workPill: { backgroundColor: '#EAD9C2' },
   travelPill: { backgroundColor: COLORS.amberSoft },
   entryTypePillText: {
     fontSize: 10,
     fontFamily: 'Poppins_600SemiBold',
   },
-  workPillText: { color: '#334155' },
-  travelPillText: { color: '#B45309' },
+  workPillText: { color: '#16334D' },
+  travelPillText: { color: '#B97A14' },
   projectNameText: {
     color: COLORS.text,
     fontFamily: 'Poppins_600SemiBold',
@@ -1375,13 +1375,13 @@ const styles = StyleSheet.create({
   /* Modal */
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(20,26,35,0.72)',
+    backgroundColor: 'rgba(8, 26, 42, 0.72)',
     justifyContent: 'center',
     padding: 16,
   },
   calendarCard: {
     backgroundColor: COLORS.modal,
-    borderRadius: 24,
+    borderRadius: 28,
     padding: 18,
     maxHeight: '90%',
   },
@@ -1392,7 +1392,7 @@ const styles = StyleSheet.create({
     marginBottom: 6,
   },
   calendarTitle: {
-    color: '#1E293B',
+    color: '#0D2438',
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 17,
   },
@@ -1414,7 +1414,7 @@ const styles = StyleSheet.create({
     height: 32,
     justifyContent: 'center',
     paddingHorizontal: 12,
-    borderRadius: 16,
+    borderRadius: 20,
     borderWidth: 1,
     borderColor: COLORS.border,
   },
@@ -1469,7 +1469,7 @@ const styles = StyleSheet.create({
   dayButton: {
     width: 36,
     height: 36,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1477,7 +1477,7 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.blue,
   },
   dayText: {
-    color: '#1E293B',
+    color: '#0D2438',
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
   },
@@ -1490,15 +1490,15 @@ const styles = StyleSheet.create({
 
   /* Range selection ribbons */
   dayInRangeBg: {
-    backgroundColor: '#D8E4FF',
+    backgroundColor: '#D9EEF7',
   },
   dayRangeStartBg: {
-    backgroundColor: '#D8E4FF',
+    backgroundColor: '#D9EEF7',
     borderTopLeftRadius: 18,
     borderBottomLeftRadius: 18,
   },
   dayRangeEndBg: {
-    backgroundColor: '#D8E4FF',
+    backgroundColor: '#D9EEF7',
     borderTopRightRadius: 18,
     borderBottomRightRadius: 18,
   },
@@ -1515,7 +1515,7 @@ const styles = StyleSheet.create({
   modalSecondaryBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: COLORS.surface,
     alignItems: 'center',
     borderWidth: 1,
@@ -1529,7 +1529,7 @@ const styles = StyleSheet.create({
   modalPrimaryBtn: {
     flex: 1,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: COLORS.blue,
     alignItems: 'center',
   },
@@ -1537,7 +1537,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   modalPrimaryBtnText: {
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 13,
   },

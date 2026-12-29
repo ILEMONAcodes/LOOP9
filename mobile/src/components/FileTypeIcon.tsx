@@ -6,14 +6,14 @@ import type { FileKind } from '../lib/documents-api';
 /** Coloured document tile with a dog-ear and a short type label (PDF, DOC, XLS…). */
 
 export const FILE_THEME: Record<FileKind, { bg: string; fg: string; label: string }> = {
-  pdf: { bg: '#EF4444', fg: '#FFFFFF', label: 'PDF' },
-  image: { bg: '#8B5CF6', fg: '#FFFFFF', label: 'IMG' },
-  doc: { bg: '#3B82F6', fg: '#FFFFFF', label: 'DOC' },
-  sheet: { bg: '#10B981', fg: '#FFFFFF', label: 'XLS' },
-  slides: { bg: '#F97316', fg: '#FFFFFF', label: 'PPT' },
-  video: { bg: '#EC4899', fg: '#FFFFFF', label: 'VID' },
-  archive: { bg: '#64748B', fg: '#FFFFFF', label: 'ZIP' },
-  other: { bg: '#475569', fg: '#FFFFFF', label: 'FILE' },
+  pdf: { bg: '#C93B3B', fg: '#FFF6E9', label: 'PDF' },
+  image: { bg: '#1D6F9F', fg: '#FFF6E9', label: 'IMG' },
+  doc: { bg: '#1D6F9F', fg: '#FFF6E9', label: 'DOC' },
+  sheet: { bg: '#0E7C4A', fg: '#FFF6E9', label: 'XLS' },
+  slides: { bg: '#E85D26', fg: '#0D2438', label: 'PPT' },
+  video: { bg: '#C93B3B', fg: '#FFF6E9', label: 'VID' },
+  archive: { bg: '#4D6076', fg: '#FFF6E9', label: 'ZIP' },
+  other: { bg: '#43566A', fg: '#FFF6E9', label: 'FILE' },
 };
 
 export function FileTypeIcon({ kind, size = 46 }: { kind: FileKind; size?: number }) {
@@ -55,7 +55,7 @@ const styles = StyleSheet.create({
     paddingBottom: '18%',
   },
   label: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     letterSpacing: 0.4,
   },
 });

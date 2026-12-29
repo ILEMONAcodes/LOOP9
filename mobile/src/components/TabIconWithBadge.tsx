@@ -11,7 +11,7 @@ interface TabIconWithBadgeProps {
 export function TabIconWithBadge({
   icon,
   showBadge = false,
-  badgeColor = '#FF0000',
+  badgeColor = '#E85D26',
   badgeSize = 10,
 }: TabIconWithBadgeProps) {
   const isCountBadge = typeof showBadge === 'number' || (typeof showBadge === 'string' && showBadge.length > 0);
@@ -59,10 +59,10 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     zIndex: 10,
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: '#0D2438',
   },
   badgeText: {
-    color: '#FFFFFF',
+    color: '#0D2438',
     fontSize: 9,
     fontWeight: '700',
     textAlign: 'center',

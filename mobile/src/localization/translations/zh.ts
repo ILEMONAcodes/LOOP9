@@ -259,7 +259,7 @@ export default {
     openSettings: '前往设置',
     noProjectChatTitle: '未开启群聊',
     noProjectChatMsg: '该项目尚未开通活跃群聊。',
-    invalidQrCode: '无效的项目二维码，请扫描有效的 Counted-Tech 二维码。',
+    invalidQrCode: '无效的项目二维码，请扫描有效的 LOOP9 二维码。',
     joiningProject: '正在进入项目群聊...',
   },
   documents: {

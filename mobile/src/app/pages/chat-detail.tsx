@@ -159,7 +159,7 @@ const formatDayLabel = (value?: string) => {
 
 /* ---------- Icons ---------- */
 
-const PaperclipIcon = ({ color = '#64748B', size = 22 }: { color?: string; size?: number }) => (
+const PaperclipIcon = ({ color = '#4D6076', size = 22 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
       d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"
@@ -171,7 +171,7 @@ const PaperclipIcon = ({ color = '#64748B', size = 22 }: { color?: string; size?
   </Svg>
 );
 
-const ImageIcon = ({ color = '#4361EE', size = 22 }: { color?: string; size?: number }) => (
+const ImageIcon = ({ color = '#E85D26', size = 22 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Rect x="3" y="3" width="18" height="18" rx="4" stroke={color} strokeWidth="2" />
     <Circle cx="8.5" cy="8.5" r="1.5" stroke={color} strokeWidth="2" />
@@ -179,7 +179,7 @@ const ImageIcon = ({ color = '#4361EE', size = 22 }: { color?: string; size?: nu
   </Svg>
 );
 
-const SendIcon = ({ color = '#FFFFFF', size = 22 }: { color?: string; size?: number }) => (
+const SendIcon = ({ color = '#0D2438', size = 22 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" stroke={color} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
@@ -205,7 +205,7 @@ const ClockIcon = ({ color = 'rgba(255,255,255,0.75)', size = 12 }: { color?: st
   </Svg>
 );
 
-const AlertIcon = ({ color = '#FF9B9B', size = 13 }: { color?: string; size?: number }) => (
+const AlertIcon = ({ color = '#FFB4A6', size = 13 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="12" cy="12" r="10" stroke={color} strokeWidth="2.2" />
     <Path d="M12 7v6M12 16.5v.5" stroke={color} strokeWidth="2.4" strokeLinecap="round" />
@@ -867,7 +867,7 @@ export default function ChatDetailPage() {
 
   return (
     <View style={styles.container}>
-      <StatusBar style={viewerImage ? 'light' : 'dark'} />
+      <StatusBar style="light" />
 
       {/* Header */}
       <SafeAreaView edges={['top']} style={styles.headerSafe}>
@@ -880,7 +880,7 @@ export default function ChatDetailPage() {
             accessibilityLabel="Back"
           >
             <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
-              <Path d="M15 19L8 12L15 5" stroke="#1E293B" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              <Path d="M15 19L8 12L15 5" stroke="#0D2438" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
             </Svg>
           </TouchableOpacity>
 
@@ -949,7 +949,7 @@ export default function ChatDetailPage() {
             <TextInput
               style={styles.textInput}
               placeholder={t('chat.inputPlaceholder')}
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor="#8296AB"
               value={inputMessage}
               onChangeText={setInputMessage}
               multiline
@@ -1042,13 +1042,13 @@ const TAIL = 8;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
   },
 
   /* Header: flat, WhatsApp-style app bar */
   headerSafe: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000000',
+    backgroundColor: '#FFF6E9',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 6,
@@ -1076,31 +1076,31 @@ const styles = StyleSheet.create({
   recipientName: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 16,
-    color: '#000000',
+    color: '#0D2438',
     letterSpacing: -0.2,
   },
   recipientSubtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 11.5,
     lineHeight: 15,
-    color: '#64748B',
+    color: '#4D6076',
     marginTop: 0.5,
   },
   groupHeaderAvatar: {
     width: 42,
     height: 42,
     borderRadius: 21,
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: 'rgba(143, 168, 255, 0.4)',
+    borderColor: 'rgba(142, 207, 232, 0.4)',
   },
   senderNameLabel: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 12,
     lineHeight: 16,
-    color: '#8FA8FF',
+    color: '#8ECFE8',
     marginBottom: 3,
     letterSpacing: 0.1,
   },
@@ -1114,7 +1114,7 @@ const styles = StyleSheet.create({
   },
   progressSegment: {
     height: 2,
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
     borderRadius: 1,
   },
 
@@ -1134,14 +1134,14 @@ const styles = StyleSheet.create({
   },
   datePill: {
     backgroundColor: 'rgba(255,255,255,0.14)',
-    borderRadius: 10,
+    borderRadius: 14,
     paddingHorizontal: 12,
     paddingVertical: 4,
   },
   dateText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12,
-    color: '#E2E8F0',
+    color: '#EAD9C2',
   },
   messageBubbleWrapper: {
     width: '100%',
@@ -1157,25 +1157,25 @@ const styles = StyleSheet.create({
   bubble: {
     maxWidth: '82%',
     minWidth: 64,
-    paddingHorizontal: 11,
-    paddingTop: 7,
-    paddingBottom: 5,
-    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingTop: 9,
+    paddingBottom: 7,
+    borderRadius: 22,
   },
   bubbleImageOnly: {
     padding: 3,
   },
   senderBubble: {
-    backgroundColor: '#4361EE',
-    shadowColor: '#000000',
+    backgroundColor: '#E85D26',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.18,
     shadowRadius: 1.5,
     elevation: 1,
   },
   receiverBubble: {
-    backgroundColor: '#FFFFFF',
-    shadowColor: '#000000',
+    backgroundColor: '#FFF6E9',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.12,
     shadowRadius: 1.5,
@@ -1199,13 +1199,13 @@ const styles = StyleSheet.create({
   },
   tailSender: {
     right: -TAIL,
-    borderTopColor: '#4361EE',
+    borderTopColor: '#E85D26',
     borderRightWidth: TAIL,
     borderRightColor: 'transparent',
   },
   tailReceiver: {
     left: -TAIL,
-    borderTopColor: '#FFFFFF',
+    borderTopColor: '#FFF6E9',
     borderLeftWidth: TAIL,
     borderLeftColor: 'transparent',
   },
@@ -1216,10 +1216,11 @@ const styles = StyleSheet.create({
     lineHeight: 21,
   },
   senderMessageText: {
-    color: '#FFFFFF',
+    color: '#0D2438',
+    fontFamily: 'Poppins_500Medium',
   },
   receiverMessageText: {
-    color: '#1E293B',
+    color: '#0D2438',
   },
   metaRow: {
     alignSelf: 'flex-end',
@@ -1243,16 +1244,16 @@ const styles = StyleSheet.create({
     lineHeight: 14,
   },
   senderTime: {
-    color: 'rgba(255,255,255,0.72)',
+    color: 'rgba(13, 36, 56, 0.62)',
   },
   receiverTime: {
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   timeOnImage: {
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   failedText: {
-    color: '#FFB4B4',
+    color: '#FFB4A6',
     fontFamily: 'Poppins_500Medium',
   },
 
@@ -1313,24 +1314,24 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
     paddingHorizontal: 18,
-    borderRadius: 24,
-    backgroundColor: '#4361EE',
+    borderRadius: 28,
+    backgroundColor: '#E85D26',
   },
   viewerActionText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   fileBadge: {
     width: 38,
     height: 38,
-    borderRadius: 10,
+    borderRadius: 14,
     backgroundColor: 'rgba(255,255,255,0.2)',
     alignItems: 'center',
     justifyContent: 'center',
   },
   fileBadgeReceiver: {
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
   },
   fileLabel: {
     fontFamily: 'Poppins_500Medium',
@@ -1339,7 +1340,7 @@ const styles = StyleSheet.create({
   errorText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#9AA4AE',
+    color: '#93A7BA',
     textAlign: 'center',
     marginVertical: 12,
   },
@@ -1353,11 +1354,11 @@ const styles = StyleSheet.create({
   },
   skeletonBubble: {
     height: 38,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: 'rgba(255,255,255,0.08)',
   },
   skeletonBubbleMine: {
-    backgroundColor: 'rgba(67,97,238,0.22)',
+    backgroundColor: 'rgba(232, 93, 38, 0.22)',
   },
 
   /* Composer: input pill + round send button */
@@ -1371,14 +1372,14 @@ const styles = StyleSheet.create({
   },
   inputInnerCard: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 24,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 28,
     paddingLeft: 18,
     paddingRight: 6,
     minHeight: 48,
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.15,
     shadowRadius: 3,
@@ -1388,7 +1389,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Poppins_400Regular',
     fontSize: 15,
-    color: '#1E293B',
+    color: '#0D2438',
     maxHeight: 110,
     paddingTop: 10,
     paddingBottom: 10,
@@ -1403,11 +1404,11 @@ const styles = StyleSheet.create({
   sendButton: {
     width: 48,
     height: 48,
-    borderRadius: 24,
-    backgroundColor: '#4361EE',
+    borderRadius: 28,
+    backgroundColor: '#E85D26',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#4361EE',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.4,
     shadowRadius: 6,

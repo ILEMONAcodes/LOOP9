@@ -12,21 +12,21 @@ export type AccountStatus =
   | 'deactivated';
 
 export const ACCOUNT_STATUS_PILL: Record<AccountStatus, { dot: string; text: string; key: string }> = {
-  active: { dot: '#10B981', text: '#065F46', key: 'profile.statuses.active' },
-  invited: { dot: '#3B82F6', text: '#1E40AF', key: 'profile.statuses.invited' },
-  pending_verification: { dot: '#F59E0B', text: '#92400E', key: 'profile.statuses.pendingVerification' },
-  pending_approval: { dot: '#F59E0B', text: '#92400E', key: 'profile.statuses.pendingApproval' },
-  deactivated: { dot: '#EF4444', text: '#7F1D1D', key: 'profile.statuses.deactivated' },
+  active: { dot: '#0E7C4A', text: '#0A5C37', key: 'profile.statuses.active' },
+  invited: { dot: '#8ECFE8', text: '#1D6F9F', key: 'profile.statuses.invited' },
+  pending_verification: { dot: '#E9B44C', text: '#8A5A10', key: 'profile.statuses.pendingVerification' },
+  pending_approval: { dot: '#E9B44C', text: '#8A5A10', key: 'profile.statuses.pendingApproval' },
+  deactivated: { dot: '#C93B3B', text: '#7A2626', key: 'profile.statuses.deactivated' },
 };
 
 export type WorkState = 'idle' | 'working' | 'driving' | 'break' | 'stopped';
 
 export const WORK_STATUS_PILL: Record<WorkState, { dot: string; text: string; bg: string; key: string }> = {
-  working: { dot: '#10B981', text: '#065F46', bg: '#D1FAE5', key: 'start.state.working' },
-  driving: { dot: '#3B66F5', text: '#1E40AF', bg: '#DBEAFE', key: 'start.state.driving' },
-  break: { dot: '#F59E0B', text: '#92400E', bg: '#FEF3C7', key: 'start.state.break' },
-  stopped: { dot: '#94A3B8', text: '#475569', bg: '#F1F5F9', key: 'start.state.stopped' },
-  idle: { dot: '#94A3B8', text: '#475569', bg: '#F1F5F9', key: 'start.state.idle' },
+  working: { dot: '#0E7C4A', text: '#0A5C37', bg: '#DCF0E4', key: 'start.state.working' },
+  driving: { dot: '#8ECFE8', text: '#1D6F9F', bg: '#E3F2F9', key: 'start.state.driving' },
+  break: { dot: '#E9B44C', text: '#8A5A10', bg: '#FDF0D3', key: 'start.state.break' },
+  stopped: { dot: '#0D2438', text: '#0D2438', bg: '#F3E8D5', key: 'start.state.stopped' },
+  idle: { dot: '#0D2438', text: '#0D2438', bg: '#F3E8D5', key: 'start.state.idle' },
 };
 
 /** Falls back to the former hardcoded look when /auth/me carries no status. */
@@ -41,7 +41,7 @@ export function accountStatusPill(status?: string) {
 export function employeeStatusPill(workState?: string | null, accountStatus?: string | null) {
   if (accountStatus && accountStatus !== 'active') {
     const p = ACCOUNT_STATUS_PILL[accountStatus as AccountStatus] || ACCOUNT_STATUS_PILL.active;
-    return { ...p, bg: '#F1F5F9' };
+    return { ...p, bg: '#FAF3E7' };
   }
   const stateKey = (workState && workState in WORK_STATUS_PILL) ? (workState as WorkState) : 'idle';
   return WORK_STATUS_PILL[stateKey];

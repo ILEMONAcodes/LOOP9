@@ -9,10 +9,10 @@ import type { PinnedKind } from '../lib/chat-pinned';
  * glyph so they're recognisable at a glance at the top of the chat list.
  */
 
-export const PINNED_THEME: Record<PinnedKind, { bg: string; ring: string; soft: string; text: string }> = {
-  project: { bg: '#4361EE', ring: 'rgba(143,168,255,0.45)', soft: 'rgba(67,97,238,0.18)', text: '#A9BBFF' },
-  company: { bg: '#0EA5A4', ring: 'rgba(94,234,212,0.40)', soft: 'rgba(14,165,164,0.18)', text: '#7EE7D9' },
-  admin: { bg: '#F59E0B', ring: 'rgba(252,211,77,0.45)', soft: 'rgba(245,158,11,0.18)', text: '#FCD58A' },
+export const PINNED_THEME: Record<PinnedKind, { bg: string; ring: string; soft: string; text: string; glyph: string }> = {
+  project: { bg: '#E85D26', ring: 'rgba(232, 93, 38, 0.45)', soft: 'rgba(232, 93, 38, 0.18)', text: '#F5A97F', glyph: '#0D2438' },
+  company: { bg: '#0E7C4A', ring: 'rgba(47, 174, 107, 0.45)', soft: 'rgba(14, 124, 74, 0.22)', text: '#7BD6A8', glyph: '#FFF6E9' },
+  admin: { bg: '#E9B44C', ring: 'rgba(233, 180, 76, 0.45)', soft: 'rgba(233, 180, 76, 0.18)', text: '#F5D98B', glyph: '#0D2438' },
 };
 
 type IconProps = { color?: string; size?: number };
@@ -47,7 +47,7 @@ export const ShieldIcon = ({ color = '#FFFFFF', size = 24 }: IconProps) => (
   </Svg>
 );
 
-export const PinIcon = ({ color = '#94A3B8', size = 13 }: IconProps) => (
+export const PinIcon = ({ color = '#8296AB', size = 13 }: IconProps) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
       d="M14.5 3.5l6 6-2.6 1.1-3.6 3.6.4 4.6-1.9 1.9-4-4-5.3 5.3-1-1 5.3-5.3-4-4 1.9-1.9 4.6.4 3.6-3.6 1.1-2.6z"
@@ -85,7 +85,7 @@ export function ChatKindAvatar({ kind, size = 54, photoUrl }: Props) {
             { width: badge, height: badge, borderRadius: badge / 2, backgroundColor: theme.bg },
           ]}
         >
-          <Icon size={Math.round(badge * 0.62)} />
+          <Icon size={Math.round(badge * 0.62)} color={theme.glyph} />
         </View>
       </View>
     );
@@ -103,7 +103,7 @@ export function ChatKindAvatar({ kind, size = 54, photoUrl }: Props) {
         pointerEvents="none"
         style={[styles.highlight, { width: size * 1.1, height: size * 0.7, borderRadius: size, top: -size * 0.35, left: -size * 0.3 }]}
       />
-      <Icon size={Math.round(size * 0.48)} />
+      <Icon size={Math.round(size * 0.48)} color={theme.glyph} />
     </View>
   );
 }
@@ -126,6 +126,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: '#283544',
+    borderColor: '#081A2A',
   },
 });

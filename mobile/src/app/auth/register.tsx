@@ -14,6 +14,7 @@ import {
   View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { LoopMark } from '../../components/LoopMark';
 import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import Svg, { Path, Rect } from 'react-native-svg';
@@ -217,7 +218,7 @@ export default function RegisterPage() {
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar style="dark" />
+      <StatusBar style="light" />
       <TouchableWithoutFeedback onPress={Keyboard.dismiss}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.container}>
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled" bounces={false} showsVerticalScrollIndicator={false}>
@@ -225,6 +226,7 @@ export default function RegisterPage() {
 
             {step === 1 && (
               <View style={styles.stepContainer}>
+                <View style={{ alignItems: 'center', marginTop: 4 }}><LoopMark size={52} reversed /></View>
                 <Text style={styles.screenTitle}>{t('auth.register.step1Title')}</Text>
                 <TouchableOpacity style={styles.avatarButton} onPress={handlePickAvatar} activeOpacity={0.85}>
                   <Image source={avatar ? { uri: avatar.uri } : PLACEHOLDER_AVATAR} style={styles.avatar} />
@@ -241,7 +243,7 @@ export default function RegisterPage() {
                       <TextInput
                         style={styles.input}
                         placeholder={t('auth.register.projectCodePlaceholder')}
-                        placeholderTextColor="#87919C"
+                        placeholderTextColor="#93A7BA"
                         value={projectCode}
                         onChangeText={(val) => {
                           setProjectCode(val.toUpperCase());
@@ -259,7 +261,7 @@ export default function RegisterPage() {
                         autoCorrect={false}
                       />
                       {verifyingProject ? (
-                        <ActivityIndicator size="small" color="#4269E1" style={{ marginRight: 8 }} />
+                        <ActivityIndicator size="small" color="#E85D26" style={{ marginRight: 8 }} />
                       ) : null}
                     </View>
                     <TouchableOpacity
@@ -268,7 +270,7 @@ export default function RegisterPage() {
                       activeOpacity={0.85}
                       accessibilityLabel={t('auth.register.scanProjectQr')}
                     >
-                      <QrScanIcon size={22} color="#FFFFFF" />
+                      <QrScanIcon size={22} color="#0D2438" />
                     </TouchableOpacity>
                   </View>
                   {verifiedProject ? (
@@ -326,7 +328,7 @@ export default function RegisterPage() {
                 <Text style={styles.screenTitle}>{t('auth.activation.step3Title')}</Text>
                 <Text style={styles.stepHint}>{registerResponse?.message || t('auth.activation.step3Hint')}</Text>
                 {registerResponse?.project ? (
-                  <Text style={[styles.stepHint, { color: '#7ED321', marginTop: 10, fontWeight: '600' }]}>
+                  <Text style={[styles.stepHint, { color: '#1D9E5F', marginTop: 10, fontWeight: '600' }]}>
                     {t('auth.register.addedToProject', { name: registerResponse.project.name })}
                   </Text>
                 ) : null}
@@ -346,72 +348,72 @@ export default function RegisterPage() {
 }
 
 function Field({ placeholder, value, onChangeText, keyboardType = 'default' }: { placeholder: string; value: string; onChangeText: (value: string) => void; keyboardType?: 'default' | 'phone-pad' | 'number-pad' }) {
-  return <View style={styles.inputWrapper}><TextInput style={styles.input} placeholder={placeholder} placeholderTextColor="#87919C" value={value} onChangeText={onChangeText} keyboardType={keyboardType} autoCapitalize="none" autoCorrect={false} /></View>;
+  return <View style={styles.inputWrapper}><TextInput style={styles.input} placeholder={placeholder} placeholderTextColor="#93A7BA" value={value} onChangeText={onChangeText} keyboardType={keyboardType} autoCapitalize="none" autoCorrect={false} /></View>;
 }
 
 function PasswordField({ placeholder, value, onChangeText, visible, onToggle }: { placeholder: string; value: string; onChangeText: (value: string) => void; visible: boolean; onToggle: () => void }) {
-  return <View style={styles.inputWrapper}><TextInput style={[styles.input, styles.passwordInput]} placeholder={placeholder} placeholderTextColor="#87919C" value={value} onChangeText={onChangeText} secureTextEntry={!visible} autoCapitalize="none" autoCorrect={false} /><TouchableOpacity onPress={onToggle} style={styles.eyeButton}><Text style={styles.eyeText}>{visible ? '◉' : '◌'}</Text></TouchableOpacity></View>;
+  return <View style={styles.inputWrapper}><TextInput style={[styles.input, styles.passwordInput]} placeholder={placeholder} placeholderTextColor="#93A7BA" value={value} onChangeText={onChangeText} secureTextEntry={!visible} autoCapitalize="none" autoCorrect={false} /><TouchableOpacity onPress={onToggle} style={styles.eyeButton}><Text style={styles.eyeText}>{visible ? '◉' : '◌'}</Text></TouchableOpacity></View>;
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#273444' },
+  safeArea: { flex: 1, backgroundColor: '#081A2A' },
   container: { flex: 1 },
   scrollContent: { flexGrow: 1, paddingHorizontal: 24, paddingTop: 16, paddingBottom: 24 },
 
-  backButton: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#000000', alignItems: 'center', justifyContent: 'center' },
+  backButton: { width: 44, height: 44, borderRadius: 18, backgroundColor: '#0D2438', alignItems: 'center', justifyContent: 'center' },
   chevronLeftBox: { width: 20, height: 20, alignItems: 'center', justifyContent: 'center' },
-  chevronLeft: { width: 11, height: 11, borderLeftWidth: 2.5, borderTopWidth: 2.5, borderColor: '#FFFFFF', transform: [{ rotate: '-45deg' }, { translateX: 2 }] },
+  chevronLeft: { width: 11, height: 11, borderLeftWidth: 2.5, borderTopWidth: 2.5, borderColor: '#FFF6E9', transform: [{ rotate: '-45deg' }, { translateX: 2 }] },
 
   stepContainer: { width: '100%', alignItems: 'center' },
-  screenTitle: { fontFamily: 'Poppins_700Bold', fontSize: 28, lineHeight: 36, color: '#FFFFFF', textAlign: 'center', marginTop: 8, marginBottom: 24, letterSpacing: -0.5 },
+  screenTitle: { fontFamily: 'Poppins_900Black', fontSize: 30, lineHeight: 36, color: '#FFF6E9', textAlign: 'center', marginTop: 8, marginBottom: 24, letterSpacing: -0.5 },
 
-  avatarButton: { width: 80, height: 80, borderRadius: 20, borderWidth: 3, borderColor: '#FFFFFF', overflow: 'hidden', marginBottom: 24 },
+  avatarButton: { width: 80, height: 80, borderRadius: 24, borderWidth: 3, borderColor: '#FFF6E9', overflow: 'hidden', marginBottom: 24 },
   avatar: { width: '100%', height: '100%' },
 
   formContainer: { width: '100%', gap: 12 },
-  inputWrapper: { width: '100%', height: 54, borderRadius: 14, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18 },
-  input: { flex: 1, height: '100%', padding: 0, color: '#111111', fontFamily: 'Poppins_400Regular', fontSize: 15 },
+  inputWrapper: { width: '100%', height: 54, borderRadius: 18, backgroundColor: '#FFF6E9', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18 },
+  input: { flex: 1, height: '100%', padding: 0, color: '#0D2438', fontFamily: 'Poppins_400Regular', fontSize: 15 },
   passwordInput: { paddingRight: 8 },
   eyeButton: { padding: 8 },
-  eyeText: { color: '#87919C', fontSize: 18 },
+  eyeText: { color: '#93A7BA', fontSize: 18 },
 
   projectCodeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, width: '100%' },
-  projectInputWrapper: { flex: 1, height: 54, borderRadius: 14, backgroundColor: '#FFFFFF', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18 },
-  qrScanBtn: { width: 54, height: 54, borderRadius: 14, backgroundColor: '#4269E1', alignItems: 'center', justifyContent: 'center' },
-  verifiedProjectChip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(126, 211, 33, 0.2)', borderWidth: 1, borderColor: '#7ED321', borderRadius: 12, paddingHorizontal: 14, paddingVertical: 10, width: '100%', marginTop: 2 },
-  verifiedProjectText: { color: '#FFFFFF', fontFamily: 'Poppins_500Medium', fontSize: 13, flex: 1 },
-  clearProjectText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700', paddingLeft: 8 },
-  projectErrorText: { color: '#FFD9D9', fontFamily: 'Poppins_400Regular', fontSize: 12, marginTop: 2 },
+  projectInputWrapper: { flex: 1, height: 54, borderRadius: 18, backgroundColor: '#FFF6E9', flexDirection: 'row', alignItems: 'center', paddingHorizontal: 18 },
+  qrScanBtn: { width: 54, height: 54, borderRadius: 18, backgroundColor: '#E85D26', alignItems: 'center', justifyContent: 'center' },
+  verifiedProjectChip: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: 'rgba(29, 158, 95, 0.2)', borderWidth: 1, borderColor: '#1D9E5F', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10, width: '100%', marginTop: 2 },
+  verifiedProjectText: { color: '#FFF6E9', fontFamily: 'Poppins_500Medium', fontSize: 13, flex: 1 },
+  clearProjectText: { color: '#FFF6E9', fontSize: 16, fontWeight: '700', paddingLeft: 8 },
+  projectErrorText: { color: '#FFD9D2', fontFamily: 'Poppins_400Regular', fontSize: 12, marginTop: 2 },
 
-  licenseLabel: { alignSelf: 'flex-start', color: '#FFFFFF', fontFamily: 'Poppins_400Regular', fontSize: 15, marginTop: 20, marginBottom: 8 },
+  licenseLabel: { alignSelf: 'flex-start', color: '#FFF6E9', fontFamily: 'Poppins_400Regular', fontSize: 15, marginTop: 20, marginBottom: 8 },
   licenseRow: { width: '100%', flexDirection: 'row', gap: 16 },
-  licenseButton: { flex: 1, height: 54, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  licenseYes: { backgroundColor: '#3B58B0' },
-  licenseNo: { backgroundColor: '#C90C12' },
-  licenseSelected: { borderColor: '#FFFFFF', borderWidth: 3 },
-  licenseSelectedNo: { borderColor: '#FFFFFF', borderWidth: 3 },
+  licenseButton: { flex: 1, height: 54, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  licenseYes: { backgroundColor: '#C44A1A' },
+  licenseNo: { backgroundColor: '#A82F2F' },
+  licenseSelected: { borderColor: '#FFF6E9', borderWidth: 3 },
+  licenseSelectedNo: { borderColor: '#FFF6E9', borderWidth: 3 },
 
   legalRow: { flexDirection: 'row', gap: 12, width: '100%' },
-  legalCard: { flex: 1, minHeight: 60, borderRadius: 14, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
-  legalCardSelected: { borderWidth: 3, borderColor: '#4269E1' },
-  legalCardText: { color: '#111111', fontFamily: 'Poppins_400Regular', fontSize: 13, lineHeight: 18, textAlign: 'center' },
+  legalCard: { flex: 1, minHeight: 60, borderRadius: 18, backgroundColor: '#FFF6E9', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 12 },
+  legalCardSelected: { borderWidth: 3, borderColor: '#E85D26' },
+  legalCardText: { color: '#0D2438', fontFamily: 'Poppins_400Regular', fontSize: 13, lineHeight: 18, textAlign: 'center' },
   acceptRow: { flexDirection: 'row', alignItems: 'center', alignSelf: 'flex-start' },
-  checkbox: { width: 22, height: 22, borderRadius: 6, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
-  checkboxSelected: { borderWidth: 2, borderColor: '#4269E1' },
-  acceptText: { color: '#FFFFFF', fontFamily: 'Poppins_400Regular', fontSize: 13, flexShrink: 1 },
+  checkbox: { width: 22, height: 22, borderRadius: 6, backgroundColor: '#FFF6E9', alignItems: 'center', justifyContent: 'center', marginRight: 10 },
+  checkboxSelected: { borderWidth: 2, borderColor: '#E85D26' },
+  acceptText: { color: '#FFF6E9', fontFamily: 'Poppins_400Regular', fontSize: 13, flexShrink: 1 },
 
-  bottomButton: { width: '100%', height: 56, borderRadius: 14, backgroundColor: '#4269E1', alignItems: 'center', justifyContent: 'center', marginTop: 32, marginBottom: 4 },
-  bottomButtonDisabled: { backgroundColor: '#C9CEDE' },
-  buttonText: { color: '#FFFFFF', fontFamily: 'Poppins_700Bold', fontSize: 16 },
+  bottomButton: { width: '100%', height: 56, borderRadius: 999, backgroundColor: '#E85D26', alignItems: 'center', justifyContent: 'center', marginTop: 32, marginBottom: 4 },
+  bottomButtonDisabled: { backgroundColor: '#C9D6E2' },
+  buttonText: { color: '#0D2438', fontFamily: 'Poppins_800ExtraBold', fontSize: 16 },
 
   checkIcon: { alignItems: 'center', justifyContent: 'center' },
   checkStroke: { borderLeftWidth: 3, borderBottomWidth: 3, transform: [{ rotate: '-45deg' }] },
   crossIcon: { alignItems: 'center', justifyContent: 'center' },
   crossStroke: { position: 'absolute', width: '100%', height: 3 },
   doubleChevron: { flexDirection: 'row', alignItems: 'center' },
-  rightChevron: { width: 10, height: 10, borderTopWidth: 3, borderRightWidth: 3, borderColor: '#FFFFFF', transform: [{ rotate: '45deg' }], marginHorizontal: -2 },
+  rightChevron: { width: 10, height: 10, borderTopWidth: 3, borderRightWidth: 3, borderColor: '#FFF6E9', transform: [{ rotate: '45deg' }], marginHorizontal: -2 },
 
-  errorText: { color: '#FFD9D9', fontFamily: 'Poppins_500Medium', fontSize: 13, textAlign: 'center', marginTop: 14 },
-  stepHint: { color: '#FFFFFF', fontFamily: 'Poppins_400Regular', fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 14 },
+  errorText: { color: '#FFD9D2', fontFamily: 'Poppins_500Medium', fontSize: 13, textAlign: 'center', marginTop: 14 },
+  stepHint: { color: '#FFF6E9', fontFamily: 'Poppins_400Regular', fontSize: 13, lineHeight: 20, textAlign: 'center', marginTop: 14 },
   spinner: { marginTop: 12 },
 });

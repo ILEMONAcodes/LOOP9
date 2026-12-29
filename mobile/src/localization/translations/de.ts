@@ -259,7 +259,7 @@ export default {
     openSettings: 'Einstellungen öffnen',
     noProjectChatTitle: 'Kein Gruppenchat',
     noProjectChatMsg: 'Für dieses Projekt ist noch kein Gruppenchat aktiv.',
-    invalidQrCode: 'Ungültiger Projekt-QR-Code. Bitte scannen Sie einen gültigen Counted-Tech-Code.',
+    invalidQrCode: 'Ungültiger Projekt-QR-Code. Bitte scannen Sie einen gültigen LOOP9-Code.',
     joiningProject: 'Projektchat wird geöffnet...',
   },
   documents: {
