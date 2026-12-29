@@ -13,11 +13,14 @@ function persistLocale(locale: Locale) {
 export function LanguageSwitcher({
   placement = "down",
   compact = false,
+  tone = "dark",
 }: {
   /** Direction the menu opens; use "up" near the bottom of the viewport. */
   placement?: "up" | "down";
   /** Show only the locale code on the trigger (for tight headers). */
   compact?: boolean;
+  /** "dark" for navy grounds, "light" for bright colour-blocked grounds. */
+  tone?: "dark" | "light";
 } = {}) {
   const { locale, dict } = useI18n();
   const pathname = usePathname();
@@ -73,13 +76,17 @@ export function LanguageSwitcher({
       <button
         type="button"
         onClick={() => setIsOpen(!isOpen)}
-        className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/15 text-white/90 hover:text-white border border-white/10 text-xs font-semibold backdrop-blur-md transition shadow-sm cursor-pointer"
+        className={`inline-flex min-h-11 items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-extrabold backdrop-blur-md transition cursor-pointer ${
+          tone === "light"
+            ? "bg-loop-navy/10 hover:bg-loop-navy/20 text-loop-navy border border-loop-navy/25"
+            : "bg-white/10 hover:bg-white/15 text-loop-cream border border-white/15"
+        }`}
         aria-haspopup="menu"
         aria-label={dict.common.language}
         aria-expanded={isOpen}
       >
         <svg
-          className="w-3.5 h-3.5 text-white/80"
+          className="w-3.5 h-3.5 opacity-80"
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -93,7 +100,7 @@ export function LanguageSwitcher({
         </svg>
         <span>{compact ? locale.toUpperCase() : languageLabels[locale] || locale.toUpperCase()}</span>
         <svg
-          className={`w-3 h-3 text-white/70 transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`w-3 h-3 opacity-70 transition-transform ${isOpen ? "rotate-180" : ""}`}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
@@ -105,7 +112,7 @@ export function LanguageSwitcher({
       {isOpen && (
         <div
           role="menu"
-          className={`absolute right-0 ${placement === "up" ? "bottom-full mb-2" : "top-full mt-2"} w-36 rounded-xl bg-[#2b3036] border border-white/10 shadow-xl py-1.5 z-50 text-xs font-medium text-white/90 animate-fade-in backdrop-blur-lg`}
+          className={`absolute right-0 ${placement === "up" ? "bottom-full mb-2" : "top-full mt-2"} w-36 rounded-2xl bg-loop-navy-raised border border-white/15 shadow-xl py-1.5 z-50 text-xs font-medium text-white/90 animate-fade-in backdrop-blur-lg`}
         >
           {locales.map((l) => (
             <button
@@ -114,12 +121,12 @@ export function LanguageSwitcher({
               aria-checked={l === locale}
               onClick={() => switchLocale(l)}
               className={`w-full text-left px-3.5 py-2 flex items-center justify-between hover:bg-white/10 transition cursor-pointer ${
-                l === locale ? "text-[#52b9ee] font-bold bg-white/5" : "text-white/80"
+                l === locale ? "text-loop-mustard font-bold bg-white/5" : "text-loop-cream/85"
               }`}
             >
               <span>{languageLabels[l]}</span>
               {l === locale && (
-                <svg className="w-3.5 h-3.5 text-[#52b9ee]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-3.5 h-3.5 text-loop-mustard" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
                 </svg>
               )}

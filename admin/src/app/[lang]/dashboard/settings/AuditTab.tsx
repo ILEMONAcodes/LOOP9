@@ -53,9 +53,9 @@ export function AuditTab({ onError }: { onError: (msg: string) => void }) {
   return (
     <Card title={t.title} description={t.description}>
       {entries === null ? (
-        <p className="text-sm text-gray-500">{dict.common.loading}</p>
+        <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
       ) : entries.length === 0 ? (
-        <p className="text-sm text-gray-500">{t.empty}</p>
+        <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.empty}</p>
       ) : (
         <AuditList entries={entries} labels={t} formatTime={(iso) => dateTime.format(new Date(iso))} />
       )}

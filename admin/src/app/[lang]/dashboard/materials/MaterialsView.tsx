@@ -79,6 +79,7 @@ export function MaterialsView({
   return (
     <div className="space-y-7 animate-fade-in">
       <PageHeader
+        tone="sky"
         title={t.title}
         subtitle={t.subtitle}
         actions={
@@ -90,10 +91,16 @@ export function MaterialsView({
       />
 
       <div role="group" aria-label={t.title} className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
-        <StatTile label={t.tabs.stock} value={materials.length} active={tab === "stock"} onClick={() => setTab("stock")} />
-        <StatTile label={t.outOfStock} value={materials.filter((m) => Number(m.available_quantity) <= 0).length} />
-        <StatTile label={t.tabs.archived} value={archived.length} active={tab === "archived"} onClick={() => setTab("archived")} />
-        <StatTile label={t.tabs.usage} value={consumption.length} active={tab === "usage"} onClick={() => setTab("usage")} />
+        <StatTile label={t.tabs.stock} value={materials.length} dot="#8ecfe8" filled darkText active={tab === "stock"} onClick={() => setTab("stock")} />
+        <StatTile
+          label={t.outOfStock}
+          value={materials.filter((m) => Number(m.available_quantity) <= 0).length}
+          dot="#c93b3b"
+          filled
+          attention={materials.some((m) => Number(m.available_quantity) <= 0)}
+        />
+        <StatTile label={t.tabs.archived} value={archived.length} dot="#16334d" filled active={tab === "archived"} onClick={() => setTab("archived")} />
+        <StatTile label={t.tabs.usage} value={consumption.length} dot="#e9b44c" filled darkText active={tab === "usage"} onClick={() => setTab("usage")} />
       </div>
 
       {tab !== "usage" && (
@@ -104,10 +111,10 @@ export function MaterialsView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search}
             aria-label={t.search}
-            className={`${inputClass} border-transparent sm:max-w-md`}
+            className={`${inputClass} !rounded-full border-transparent shadow-[0_10px_26px_rgba(8,26,42,0.25)] sm:max-w-md`}
           />
           {list.length === 0 ? (
-            <p className="py-16 text-center text-white/60 bg-white/5 rounded-2xl border border-white/10">
+            <p className="py-16 px-6 text-center font-bold text-loop-cream/70 bg-white/5 rounded-[28px] border-2 border-dashed border-white/15">
               {tab === "archived" ? t.manage.archivedEmpty : t.empty}
             </p>
           ) : (
@@ -115,35 +122,42 @@ export function MaterialsView({
               {list.map((m) => {
                 const available = Number(m.available_quantity);
                 return (
-                  <li key={m.id} className="bg-white text-gray-900 rounded-2xl border border-gray-200/80 p-5 shadow-[0_6px_18px_rgba(11,18,28,0.10)] flex flex-col gap-4">
+                  <li key={m.id} className="bg-loop-cream text-loop-navy rounded-[28px] ring-1 ring-loop-cream-dim p-5 sm:p-6 shadow-[0_14px_36px_rgba(8,26,42,0.18)] flex flex-col gap-4">
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
-                        <p className="font-bold leading-snug">{m.name}</p>
-                        <p className="text-xs text-gray-500 mt-1 truncate">
-                          {[m.sku, m.category].filter(Boolean).join(" · ") || "—"}
+                        <p className="loop-display text-xl leading-tight">{m.name}</p>
+                        <p className="mt-2 flex flex-wrap gap-1.5">
+                          {m.sku && (
+                            <span className="rounded-full bg-loop-navy px-2.5 py-1 text-[11px] font-black tracking-wide text-loop-cream">{m.sku}</span>
+                          )}
+                          {m.category && (
+                            <span className="rounded-full bg-loop-sky px-2.5 py-1 text-[11px] font-black tracking-wide text-loop-navy">{m.category}</span>
+                          )}
+                          {!m.sku && !m.category && <span className="text-xs font-semibold text-loop-ink-soft">—</span>}
                         </p>
                       </div>
                       {tab === "archived" ? (
-                        <Pill tone="gray">{t.manage.archivedPill}</Pill>
+                        <Pill tone="navy">{t.manage.archivedPill}</Pill>
                       ) : (
-                        available <= 0 && <Pill tone="red">{t.outOfStock}</Pill>
+                        available <= 0 && <Pill dot tone="coral">{t.outOfStock}</Pill>
                       )}
                     </div>
-                    <div className="flex items-baseline justify-between text-sm mt-auto">
-                      <span className="text-2xl font-bold">
-                        {number.format(available)} <span className="text-sm font-semibold text-gray-500">{m.unit}</span>
+                    <div className="flex items-end justify-between gap-3 mt-auto rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3">
+                      <span className={`loop-display text-4xl tabular-nums ${available <= 0 ? "text-loop-coral" : ""}`}>
+                        {number.format(available)}
+                        <span className="ml-1.5 align-middle text-sm font-extrabold text-loop-ink-soft">{m.unit}</span>
                       </span>
                       {m.unit_price !== null && (
-                        <span className="text-xs text-gray-500">
+                        <span className="shrink-0 rounded-full bg-loop-mustard px-2.5 py-1 text-xs font-black text-loop-navy">
                           {money.format(Number(m.unit_price))} / {m.unit}
                         </span>
                       )}
                     </div>
-                    <div className="flex gap-2 pt-1 border-t border-gray-100 -mx-1 px-1">
+                    <div className="flex gap-2">
                       {tab === "archived" ? (
                         <button
                           type="button"
-                          className={`${buttonClass.secondary} flex-1`}
+                          className={`${buttonClass.success} flex-1`}
                           onClick={() => run(() => setMaterialArchivedAction(m.id, false), t.manage.restored)}
                         >
                           {t.manage.restore}
@@ -155,7 +169,7 @@ export function MaterialsView({
                           </button>
                           <button
                             type="button"
-                            className={`${buttonClass.secondary} px-3`}
+                            className={`${buttonClass.quiet} !px-3.5`}
                             onClick={() => setEditing(m)}
                             aria-label={`${dict.dashboard.ui.edit} ${m.name}`}
                             title={dict.dashboard.ui.edit}
@@ -164,7 +178,7 @@ export function MaterialsView({
                           </button>
                           <button
                             type="button"
-                            className={`${buttonClass.secondary} px-3 text-[#a30b0b]`}
+                            className={`${buttonClass.quiet} !px-3.5 !text-loop-coral`}
                             onClick={() => setArchiveFor(m)}
                             aria-label={`${t.manage.archive} ${m.name}`}
                             title={t.manage.archive}
@@ -184,7 +198,7 @@ export function MaterialsView({
 
       {tab === "usage" &&
         (consumption.length === 0 ? (
-          <p className="py-16 text-center text-white/60 bg-white/5 rounded-2xl border border-white/10">{t.usage.empty}</p>
+          <p className="py-16 px-6 text-center font-bold text-loop-cream/70 bg-white/5 rounded-[28px] border-2 border-dashed border-white/15">{t.usage.empty}</p>
         ) : (
           <ul className="space-y-3">
             {consumption.map((c) => {
@@ -192,20 +206,23 @@ export function MaterialsView({
               return (
                 <li
                   key={c.id}
-                  className="bg-white text-gray-900 rounded-2xl border border-gray-200/80 p-4 sm:p-5 shadow-[0_6px_18px_rgba(11,18,28,0.10)] flex items-start gap-3"
+                  className="bg-loop-cream text-loop-navy rounded-[28px] ring-1 ring-loop-cream-dim p-4 sm:p-5 shadow-[0_14px_36px_rgba(8,26,42,0.18)] flex items-start gap-3.5"
                 >
                   <Avatar name={name} size={44} />
                   <div className="min-w-0 flex-1">
-                    <p className="font-bold">
-                      {number.format(Number(c.quantity))} {c.unit ?? c.manual_unit ?? ""} · {c.name ?? c.manual_name}
-                      {c.material_id === null && <span className="ml-2"><Pill tone="gray">{t.usage.manual}</Pill></span>}
+                    <p className="font-extrabold text-[15px]">
+                      <span className="mr-2 inline-flex rounded-full bg-loop-green px-2.5 py-0.5 text-[13px] font-black text-white tabular-nums">
+                        {number.format(Number(c.quantity))} {c.unit ?? c.manual_unit ?? ""}
+                      </span>
+                      {c.name ?? c.manual_name}
+                      {c.material_id === null && <span className="ml-2"><Pill tone="navy">{t.usage.manual}</Pill></span>}
                     </p>
-                    <p className="text-sm text-gray-500 truncate">
+                    <p className="text-sm font-semibold text-loop-ink-soft truncate mt-1">
                       {t.usage.usedBy} {name}
                       {c.project_id && ` · ${t.usage.for} ${projects[c.project_id] ?? c.project_id}`}
                     </p>
-                    {c.note && <p className="text-sm text-gray-600 mt-0.5">{c.note}</p>}
-                    <p className="text-xs text-gray-400 mt-0.5">{dateTime.format(new Date(c.created_at))}</p>
+                    {c.note && <p className="text-sm text-loop-ink-soft mt-0.5">{c.note}</p>}
+                    <p className="text-xs text-loop-ink-soft/70 mt-0.5">{dateTime.format(new Date(c.created_at))}</p>
                   </div>
                 </li>
               );
@@ -459,7 +476,7 @@ function MaterialFormModal({
           </Field>
         )}
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1 inline-flex items-center justify-center gap-2`}>
@@ -527,10 +544,13 @@ function StockModal({
   return (
     <Modal open onClose={onClose} closeLabel={ui.close} title={interpolate(t.stockTitle, { name: material.name })}>
       <form onSubmit={submit} noValidate className="space-y-4">
-        <p className="text-sm text-gray-600 text-center -mt-3">
-          {t.currentStock}: <strong>{number.format(current)} {material.unit}</strong>
+        <p className="-mt-3 flex items-center justify-between rounded-3xl bg-loop-navy px-5 py-3.5 text-loop-cream">
+          <span className="text-xs font-extrabold uppercase tracking-[0.08em] text-loop-cream/70">{t.currentStock}</span>
+          <strong className="loop-display text-2xl tabular-nums">
+            {number.format(current)} <span className="text-sm font-extrabold">{material.unit}</span>
+          </strong>
         </p>
-        <div role="radiogroup" className="grid grid-cols-2 gap-2 p-1 rounded-xl bg-gray-100">
+        <div role="radiogroup" className="grid grid-cols-2 gap-1.5 p-1.5 rounded-full bg-loop-cream-dim">
           {(["restock", "correct"] as const).map((m) => (
             <button
               key={m}
@@ -541,7 +561,7 @@ function StockModal({
                 setMode(m);
                 setErrors({});
               }}
-              className={`py-2 rounded-lg text-sm font-semibold transition cursor-pointer ${mode === m ? "bg-white shadow text-gray-900" : "text-gray-500"}`}
+              className={`admin-focus min-h-11 py-2 rounded-full text-sm font-extrabold transition cursor-pointer ${mode === m ? "bg-loop-navy shadow text-loop-cream" : "text-loop-navy/60 hover:text-loop-navy"}`}
             >
               {m === "restock" ? t.restock : t.correct}
             </button>
@@ -582,12 +602,12 @@ function StockModal({
           )}
         </Field>
         {valid && (
-          <p className="text-xs text-gray-500 text-center">
+          <p className="rounded-2xl bg-loop-mustard px-4 py-3 text-sm font-extrabold text-loop-navy text-center">
             {interpolate(t.preview, { from: number.format(current), to: number.format(current + delta), unit: material.unit })}
           </p>
         )}
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1 inline-flex items-center justify-center gap-2`}>

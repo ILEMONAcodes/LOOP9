@@ -182,10 +182,10 @@ export function JobTitlesModal({
 
   return (
     <Modal open={open} onClose={onClose} title={t.title} closeLabel={dict.dashboard.ui.close}>
-      <p className="text-sm text-gray-500 text-center -mt-4 mb-5">{t.subtitle}</p>
+      <p className="text-sm font-semibold text-loop-ink-soft -mt-3 mb-5 leading-relaxed">{t.subtitle}</p>
 
       {/* Tab switcher */}
-      <div role="tablist" className="flex gap-1 p-1 mb-5 rounded-2xl bg-gray-100">
+      <div role="tablist" className="flex gap-1.5 p-1.5 mb-5 rounded-full bg-loop-cream-dim">
         {(
           [
             { key: "jobTitles" as const, label: t.title },
@@ -198,8 +198,8 @@ export function JobTitlesModal({
             role="tab"
             aria-selected={tab === item.key}
             onClick={() => setTab(item.key)}
-            className={`flex-1 min-h-10 rounded-xl text-sm font-bold transition cursor-pointer ${
-              tab === item.key ? "bg-white shadow text-gray-900" : "text-gray-500 hover:text-gray-700"
+            className={`admin-focus flex-1 min-h-11 rounded-full text-sm font-extrabold transition cursor-pointer ${
+              tab === item.key ? "bg-loop-navy shadow text-loop-cream" : "text-loop-navy/60 hover:text-loop-navy"
             }`}
           >
             {item.label}
@@ -229,7 +229,7 @@ export function JobTitlesModal({
               type="submit"
               disabled={busyId === "add" || !value.trim()}
               aria-label={t.add}
-              className="shrink-0 w-11 h-11 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow-[0_6px_14px_rgba(60,110,230,0.25)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy flex items-center justify-center shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {busyId === "add" ? (
                 <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -243,23 +243,23 @@ export function JobTitlesModal({
               )}
             </button>
           </form>
-          <p role="alert" className={`text-xs mt-1 mb-4 min-h-4 ${error ? "text-[#a30b0b]" : ""}`}>
+          <p role="alert" className={`text-xs mt-1 mb-4 min-h-4 ${error ? "text-loop-coral" : ""}`}>
             {error ?? ""}
           </p>
 
           {titles.length === 0 ? (
-            <div className="py-10 text-center rounded-xl bg-gray-50 border border-dashed border-gray-200">
-              <p className="text-sm text-gray-500 font-medium">{t.empty}</p>
+            <div className="py-12 px-6 text-center rounded-[28px] bg-white/50 border-2 border-dashed border-loop-cream-dim">
+              <p className="text-sm font-bold text-loop-ink-soft">{t.empty}</p>
             </div>
           ) : (
-            <ul className="divide-y divide-gray-200 border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <ul className="space-y-2.5">
               {titles.map((title) => {
                 const isEditing = editingId === title.id;
                 const isBusy = busyId === title.id;
                 return (
                   <li
                     key={title.id}
-                    className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-gray-50/80"
+                    className="flex items-center justify-between gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3 transition-colors hover:bg-white"
                   >
                     {isEditing ? (
                       <form
@@ -288,7 +288,7 @@ export function JobTitlesModal({
                           type="submit"
                           disabled={isBusy || !editingName.trim()}
                           aria-label={t.save ?? dict.dashboard.ui.save ?? "Save"}
-                          className="shrink-0 w-8 h-8 rounded-lg bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
+                          className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-green text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
                         >
                           {icons.check}
                         </button>
@@ -297,7 +297,7 @@ export function JobTitlesModal({
                           disabled={isBusy}
                           onClick={cancelEditing}
                           aria-label={t.cancel ?? "Cancel"}
-                          className="shrink-0 w-8 h-8 rounded-lg text-gray-500 hover:bg-gray-100 flex items-center justify-center transition active:scale-95 cursor-pointer"
+                          className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky flex items-center justify-center transition active:scale-95 cursor-pointer"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -307,19 +307,19 @@ export function JobTitlesModal({
                     ) : (
                       <>
                         <span className="flex items-center gap-3 min-w-0">
-                          <span className="w-8 h-8 rounded-lg bg-[#3c6ee6]/10 text-[#2f5bc4] flex items-center justify-center shrink-0">
+                          <span className="w-11 h-11 rounded-2xl bg-loop-sky text-loop-navy flex items-center justify-center shrink-0">
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                               <path strokeLinecap="round" strokeLinejoin="round" d="M8 3H5a2 2 0 00-2 2v3m18 0V5a2 2 0 00-2-2h-3m0 18h3a2 2 0 002-2v-3M3 16v3a2 2 0 002 2h3" />
                             </svg>
                           </span>
-                          <span className="text-sm font-semibold text-gray-900 truncate">{title.name}</span>
+                          <span className="text-[15px] font-extrabold text-loop-navy truncate">{title.name}</span>
                           {/* Work-type badge per title (local mapping, Job Titles ⇄ Type of Work tab). */}
                           <select
                             value={titleWorkTypes[title.id] ?? ""}
                             disabled={isBusy}
                             onChange={(e) => setWorkType(title.id, e.target.value)}
                             aria-label={`${tForm.workType}: ${title.name}`}
-                            className="shrink-0 rounded-full border-0 bg-gray-100 text-[10px] font-bold text-gray-600 px-2 py-0.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30"
+                            className="admin-focus shrink-0 min-h-11 rounded-full border-0 bg-loop-cream-dim text-xs font-extrabold text-loop-navy px-3.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-loop-orange/40"
                           >
                             <option value="" disabled hidden>
                               —
@@ -337,7 +337,7 @@ export function JobTitlesModal({
                             disabled={isBusy}
                             onClick={() => startEditing(title)}
                             aria-label={`${t.edit ?? "Edit"}: ${title.name}`}
-                            className="w-9 h-9 rounded-lg text-gray-500 hover:text-[#3c6ee6] hover:bg-[#3c6ee6]/10 flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
+                            className="admin-focus w-11 h-11 rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
                           >
                             {icons.pencil}
                           </button>
@@ -346,7 +346,7 @@ export function JobTitlesModal({
                             disabled={isBusy}
                             onClick={() => submitDelete(title.id)}
                             aria-label={`${t.delete}: ${title.name}`}
-                            className="w-9 h-9 rounded-lg text-[#a30b0b] hover:bg-[#a30b0b]/10 flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
+                            className="admin-focus w-11 h-11 rounded-full bg-loop-cream-dim text-loop-coral hover:bg-loop-coral hover:text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
                           >
                             {icons.trash}
                           </button>
@@ -386,7 +386,7 @@ export function JobTitlesModal({
               type="submit"
               disabled={wtBusy === "add" || !wtValue.trim()}
               aria-label={t.workTypeAdd}
-              className="shrink-0 w-11 h-11 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow-[0_6px_14px_rgba(60,110,230,0.25)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy flex items-center justify-center shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {wtBusy === "add" ? (
                 <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
@@ -400,22 +400,22 @@ export function JobTitlesModal({
               )}
             </button>
           </form>
-          <p role="alert" className={`text-xs mt-1 mb-4 min-h-4 ${wtError ? "text-[#a30b0b]" : ""}`}>
+          <p role="alert" className={`text-xs mt-1 mb-4 min-h-4 ${wtError ? "text-loop-coral" : ""}`}>
             {wtError ?? ""}
           </p>
 
           {workTypes.length === 0 ? (
-            <div className="py-10 text-center rounded-xl bg-gray-50 border border-dashed border-gray-200">
-              <p className="text-sm text-gray-500 font-medium">{t.workTypeEmpty}</p>
+            <div className="py-12 px-6 text-center rounded-[28px] bg-white/50 border-2 border-dashed border-loop-cream-dim">
+              <p className="text-sm font-bold text-loop-ink-soft">{t.workTypeEmpty}</p>
             </div>
           ) : (
-            <ul className="divide-y divide-gray-100 border border-gray-200 rounded-xl overflow-hidden bg-white">
+            <ul className="space-y-2.5">
               {workTypes.map((wt) => {
                 const isEditing = wtEditing === wt.value;
                 const isBusy = wtBusy === wt.value;
                 const usedBy = titlesByWorkType.get(wt.value) ?? [];
                 return (
-                  <li key={wt.value} className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50/80 transition-colors">
+                  <li key={wt.value} className="flex items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3 hover:bg-white transition-colors">
                     {isEditing ? (
                       <form
                         onSubmit={(e) => {
@@ -446,7 +446,7 @@ export function JobTitlesModal({
                           type="submit"
                           disabled={isBusy || !wtEditingName.trim()}
                           aria-label={t.save ?? dict.dashboard.ui.save ?? "Save"}
-                          className="shrink-0 w-8 h-8 rounded-lg bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
+                          className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-green text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50"
                         >
                           {icons.check}
                         </button>
@@ -458,7 +458,7 @@ export function JobTitlesModal({
                             setWtEditingName("");
                           }}
                           aria-label={t.cancel ?? "Cancel"}
-                          className="shrink-0 w-8 h-8 rounded-lg text-gray-500 hover:bg-gray-100 flex items-center justify-center transition active:scale-95 cursor-pointer"
+                          className="admin-focus shrink-0 w-11 h-11 rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky flex items-center justify-center transition active:scale-95 cursor-pointer"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -468,16 +468,16 @@ export function JobTitlesModal({
                     ) : (
                       <>
                         <span
-                          className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 text-white text-xs font-bold"
+                          className="w-11 h-11 rounded-2xl flex items-center justify-center shrink-0 text-white text-xs font-black"
                           style={{ backgroundColor: wt.color }}
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                           </svg>
                         </span>
-                        <span className="text-sm font-semibold text-gray-900 flex-1 truncate">{wt.name}</span>
+                        <span className="text-[15px] font-extrabold text-loop-navy flex-1 truncate">{wt.name}</span>
                         {usedBy.length > 0 && (
-                          <span className="text-[10px] font-semibold text-gray-500 truncate max-w-40" title={usedBy.join(", ")}>
+                          <span className="text-[10px] font-semibold text-loop-ink-soft truncate max-w-40" title={usedBy.join(", ")}>
                             {usedBy.join(", ")}
                           </span>
                         )}
@@ -496,7 +496,7 @@ export function JobTitlesModal({
                             setWtError(null);
                           }}
                           aria-label={`${t.edit ?? "Edit"}: ${wt.name}`}
-                          className="w-9 h-9 rounded-lg text-gray-500 hover:text-[#3c6ee6] hover:bg-[#3c6ee6]/10 flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
+                          className="admin-focus w-11 h-11 rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
                         >
                           {icons.pencil}
                         </button>
@@ -505,7 +505,7 @@ export function JobTitlesModal({
                           disabled={isBusy}
                           onClick={() => submitWorkTypeDelete(wt)}
                           aria-label={`${t.delete}: ${wt.name}`}
-                          className="w-9 h-9 rounded-lg text-[#a30b0b] hover:bg-[#a30b0b]/10 flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
+                          className="admin-focus w-11 h-11 rounded-full bg-loop-cream-dim text-loop-coral hover:bg-loop-coral hover:text-white flex items-center justify-center transition active:scale-95 cursor-pointer disabled:opacity-50 shrink-0"
                         >
                           {icons.trash}
                         </button>

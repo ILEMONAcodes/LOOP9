@@ -27,11 +27,11 @@ import { useBadges, useLiveRefresh } from "../components/Providers";
 
 const RADAR_TONE: Record<RadarCategory, Tone> = {
   on_site_verified: "green",
-  driving: "blue",
-  on_leave: "orange",
+  driving: "sky",
+  on_leave: "mustard",
   working: "green",
-  break: "orange",
-  off_duty: "gray",
+  break: "mustard",
+  off_duty: "navy",
 };
 
 /** "approval" = waiting for an admin; "unverified" = the employee hasn't confirmed their phone yet. */
@@ -39,11 +39,20 @@ export type Filter = "all" | "approval" | "unverified" | "active" | "deactivated
 
 /** Accent per filter tile; reuses the status palette from the pills. */
 const FILTER_DOT: Record<Filter, string> = {
-  all: "#6d95f5",
-  approval: "#d68936",
-  active: "#0ead69",
-  unverified: "#8f969d",
-  deactivated: "#a81c1c",
+  all: "#8ecfe8",
+  approval: "#e9b44c",
+  active: "#0e7c4a",
+  unverified: "#f3e8d5",
+  deactivated: "#c93b3b",
+};
+
+/** Light tile fills (sky/mustard/cream) need navy text. */
+const FILTER_DARK_TEXT: Record<Filter, boolean> = {
+  all: true,
+  approval: true,
+  active: false,
+  unverified: true,
+  deactivated: false,
 };
 
 const EMPTY_FORM = { firstName: "", lastName: "", email: "", phone: "", personnelNumber: "", password: "" };
@@ -171,6 +180,7 @@ export function EmployeesView({
   return (
     <div className="space-y-7 animate-fade-in">
       <PageHeader
+        tone="sky"
         title={t.title}
         subtitle={t.subtitle}
         actions={
@@ -188,6 +198,8 @@ export function EmployeesView({
               label={item.label}
               value={item.count}
               dot={FILTER_DOT[item.key]}
+              filled
+              darkText={FILTER_DARK_TEXT[item.key]}
               attention={item.key === "approval" && item.count > 0}
               active={filter === item.key}
               onClick={() => setFilter(item.key)}
@@ -198,7 +210,7 @@ export function EmployeesView({
 
       <div className="flex items-center gap-3">
         <div className="relative flex-1 sm:max-w-md">
-          <svg className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+          <svg className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-loop-ink-soft/70" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
           </svg>
           <input
@@ -207,16 +219,16 @@ export function EmployeesView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.search}
             aria-label={t.search}
-            className={`${inputClass} !pl-10 border-transparent`}
+            className={`${inputClass} !pl-11 !rounded-full border-transparent shadow-[0_10px_26px_rgba(8,26,42,0.25)]`}
           />
         </div>
-        <p className="shrink-0 text-xs font-semibold text-white/55 tabular-nums" aria-live="polite">
+        <p className="shrink-0 text-sm font-extrabold text-loop-cream/70 tabular-nums" aria-live="polite">
           {filtered.length} / {users.length}
         </p>
       </div>
 
       {filtered.length === 0 ? (
-        <p className="py-16 text-center text-white/60 bg-white/5 rounded-2xl border border-white/10">{t.empty}</p>
+        <p className="py-16 px-6 text-center font-bold text-loop-cream/70 bg-white/5 rounded-[28px] border-2 border-dashed border-white/15">{t.empty}</p>
       ) : (
         <ul className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
           {filtered.map((u) => {
@@ -224,33 +236,37 @@ export function EmployeesView({
             const radar = radarByUser.get(u.id);
             return (
               <li key={u.id}>
-                <div className="h-full bg-white text-gray-900 rounded-2xl border border-gray-200/80 p-5 shadow-[0_6px_18px_rgba(11,18,28,0.10)] hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(11,18,28,0.16)] transition flex flex-col">
+                <div className="h-full bg-loop-cream text-loop-navy rounded-[28px] ring-1 ring-loop-cream-dim p-5 sm:p-6 shadow-[0_14px_36px_rgba(8,26,42,0.18)] hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(8,26,42,0.3)] transition flex flex-col">
                   <Link href={`/${locale}/dashboard/employees/${u.id}`} className="group flex-1">
                     <div className="flex items-start gap-4">
                       <Avatar name={name} src={u.avatarUrl ?? undefined} size={56} />
                       <div className="flex-1 min-w-0">
-                        <p className="font-bold truncate">{name}</p>
-                        <p className="text-sm text-gray-500 truncate">{u.email ?? "—"}</p>
-                        {u.phone && <p className="text-xs text-gray-500 truncate mt-0.5">{u.phone}</p>}
-                        <p className="text-xs text-gray-400 mt-1">{u.personnel_number ? `#${u.personnel_number}` : "—"}</p>
+                        <p className="loop-display text-xl truncate">{name}</p>
+                        <p className="text-sm font-semibold text-loop-ink-soft truncate mt-1">{u.email ?? "—"}</p>
+                        {u.phone && <p className="text-[13px] font-medium text-loop-ink-soft truncate mt-0.5">{u.phone}</p>}
+                        {u.personnel_number && (
+                          <span className="mt-2.5 inline-flex rounded-full bg-loop-navy px-2.5 py-1 text-[11px] font-black tracking-wide text-loop-cream">
+                            #{u.personnel_number}
+                          </span>
+                        )}
                       </div>
                     </div>
-                    <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between gap-3 text-sm">
+                    <div className="mt-5 pt-4 border-t-2 border-loop-cream-dim/70 flex items-center justify-between gap-3 text-sm">
                       {/* Only active accounts show a pill; every other account status renders blank. */}
                       {u.status === "active" ? (
                         radar ? (
-                          <Pill tone={RADAR_TONE[radar === "break" ? "working" : radar]}>{t.radar[radar === "break" ? "working" : radar]}</Pill>
+                          <Pill dot tone={RADAR_TONE[radar === "break" ? "working" : radar]}>{t.radar[radar === "break" ? "working" : radar]}</Pill>
                         ) : (
-                          <Pill tone={RADAR_TONE.off_duty}>{t.radar.off_duty}</Pill>
+                          <Pill dot tone={RADAR_TONE.off_duty}>{t.radar.off_duty}</Pill>
                         )
                       ) : null}
-                      <span className="shrink-0 text-[#3c6ee6] font-semibold group-hover:underline underline-offset-2">
+                      <span className="shrink-0 inline-flex min-h-11 items-center gap-1.5 rounded-full bg-loop-navy px-4 text-sm font-extrabold text-loop-cream transition group-hover:bg-loop-orange group-hover:text-loop-navy">
                         {t.viewTimesheet} →
                       </span>
                     </div>
                   </Link>
                   {u.status === "pending_approval" && (
-                    <button type="button" onClick={() => handleApprove(u)} className={`${buttonClass.primary} mt-4 w-full`}>
+                    <button type="button" onClick={() => handleApprove(u)} className={`${buttonClass.success} mt-4 w-full`}>
                       {t.approve}
                     </button>
                   )}
@@ -262,7 +278,7 @@ export function EmployeesView({
       )}
 
       <Modal open={isAddOpen} onClose={() => setIsAddOpen(false)} closeLabel={dict.dashboard.ui.close} title={t.addModal.title}>
-        <p className="text-sm text-gray-500 text-center -mt-4 mb-5">{t.addModal.subtitle}</p>
+        <p className="text-sm font-semibold text-loop-ink-soft -mt-3 mb-5">{t.addModal.subtitle}</p>
         <form onSubmit={handleCreate} noValidate className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {fields.map((f) => (

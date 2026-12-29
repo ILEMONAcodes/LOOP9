@@ -281,12 +281,14 @@ export function DocumentsView({
   return (
     <section className="space-y-6">
       {/* Header and Controls */}
-      <div className="flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-bold text-white tracking-tight">
+      <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-loop-cream px-6 py-7 sm:px-9 sm:py-9 shadow-[0_18px_44px_rgba(8,26,42,0.35)] flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full border-[22px] border-loop-sky/50" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-2 -bottom-24 h-44 w-44 rounded-full border-[16px] border-dashed border-loop-mustard/60" />
+        <div className="relative min-w-0">
+          <h1 className="loop-display text-4xl sm:text-6xl text-loop-navy">
             {isDe ? "Dokumentenverwaltung" : isZh ? "文档管理" : "Documents"}
           </h1>
-          <p className="text-xs sm:text-sm text-white/70 mt-1">
+          <p className="text-[15px] font-bold text-loop-navy/75 mt-2.5 max-w-2xl leading-relaxed">
             {isDe
               ? "Verwalten Sie Ordner und Dokumente für Ihre Projekte und Mitarbeiter."
               : isZh
@@ -295,7 +297,7 @@ export function DocumentsView({
           </p>
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="relative flex flex-wrap items-center gap-2.5">
           {/* Hidden File Input */}
           <input
             type="file"
@@ -309,7 +311,7 @@ export function DocumentsView({
             type="button"
             disabled={uploading}
             onClick={() => fileInputRef.current?.click()}
-            className="h-10 px-4 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] disabled:opacity-50 text-white font-bold text-xs flex items-center gap-2 shadow-sm transition active:scale-95 cursor-pointer"
+            className="admin-focus min-h-11 px-6 rounded-full bg-loop-orange hover:bg-loop-mustard disabled:opacity-50 text-loop-navy font-extrabold text-sm flex items-center gap-2 shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             {uploading ? (
               <>
@@ -333,7 +335,7 @@ export function DocumentsView({
               setNewFolderName("");
               setCreateFolderOpen(true);
             }}
-            className="h-10 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-2 border border-white/15 shadow-sm transition active:scale-95 cursor-pointer"
+            className="admin-focus min-h-11 px-6 rounded-full bg-loop-navy hover:bg-loop-navy-raised text-loop-cream font-extrabold text-sm flex items-center gap-2 shadow-[0_10px_24px_rgba(13,36,56,0.28)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4" />
@@ -344,14 +346,14 @@ export function DocumentsView({
       </div>
 
       {/* Breadcrumb Navigation and Search Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 bg-white/5 border border-white/10 rounded-2xl p-3 sm:px-4">
+      <div className="flex flex-wrap items-center justify-between gap-3 bg-loop-navy-raised/70 border border-white/10 rounded-2xl p-3 sm:px-4 shadow-[0_14px_36px_rgba(8,26,42,0.3)]">
         {/* Breadcrumbs */}
-        <nav className="flex items-center gap-1.5 text-xs font-semibold text-white/80 overflow-x-auto no-scrollbar py-1">
+        <nav className="flex items-center gap-1.5 text-sm font-bold text-loop-cream/85 overflow-x-auto no-scrollbar py-1">
           <button
             type="button"
             onClick={() => setCurrentFolderId(null)}
-            className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg transition hover:bg-white/10 cursor-pointer ${
-              currentFolderId === null ? "text-white font-bold bg-white/15" : "text-white/60"
+            className={`admin-focus flex min-h-11 items-center gap-1.5 px-4 rounded-full transition cursor-pointer ${
+              currentFolderId === null ? "bg-loop-orange text-loop-navy font-extrabold" : "text-loop-cream/70 hover:bg-white/10 hover:text-loop-cream"
             }`}
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -368,11 +370,11 @@ export function DocumentsView({
                 <button
                   type="button"
                   onClick={() => setCurrentFolderId(crumb.id)}
-                  className={`px-2.5 py-1.5 rounded-lg transition hover:bg-white/10 truncate max-w-44 cursor-pointer ${
-                    isLast ? "text-white font-bold bg-white/15" : "text-white/60"
+                  className={`admin-focus min-h-11 px-4 rounded-full transition truncate max-w-44 cursor-pointer ${
+                    isLast ? "bg-loop-orange text-loop-navy font-extrabold" : "text-loop-cream/70 hover:bg-white/10 hover:text-loop-cream"
                   }`}
                 >
-                  📁 {crumb.name}
+                  {crumb.name}
                 </button>
               </React.Fragment>
             );
@@ -386,7 +388,7 @@ export function DocumentsView({
             placeholder={isDe ? "Ordner oder Dateien suchen..." : "Search folders or files..."}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full h-9 px-3 rounded-xl bg-white/10 border border-white/15 text-xs text-white placeholder-white/40 focus:outline-none focus:border-[#3c6ee6]"
+            className="w-full min-h-11 px-5 rounded-full bg-loop-cream border-2 border-transparent text-sm font-semibold text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/25"
           />
         </div>
       </div>
@@ -394,13 +396,13 @@ export function DocumentsView({
       {/* Folders Section */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-white/50">
+          <h2 className="loop-display text-2xl text-loop-cream">
             {isDe ? "Ordner" : isZh ? "文件夹" : "Folders"} ({visibleFolders.length})
           </h2>
         </div>
 
         {visibleFolders.length === 0 ? (
-          <p className="text-xs text-white/40 italic py-2">
+          <p className="rounded-[28px] border-2 border-dashed border-white/15 bg-white/5 px-6 py-8 text-center text-sm font-bold text-loop-cream/60">
             {isDe ? "Keine Unterordner vorhanden." : "No subfolders in this location."}
           </p>
         ) : (
@@ -408,19 +410,23 @@ export function DocumentsView({
             {visibleFolders.map((folder) => (
               <div
                 key={folder.id}
-                className="group relative rounded-2xl border border-white/10 bg-white/5 hover:bg-white/10 transition p-4 flex items-center justify-between gap-3 text-white shadow-xs"
+                className="group relative rounded-[28px] ring-1 ring-loop-cream-dim bg-loop-cream hover:-translate-y-1 transition p-5 flex items-center justify-between gap-3 text-loop-navy shadow-[0_14px_36px_rgba(8,26,42,0.18)] hover:shadow-[0_22px_48px_rgba(8,26,42,0.3)]"
               >
                 <button
                   type="button"
                   onClick={() => setCurrentFolderId(folder.id)}
-                  className="flex items-center gap-3 min-w-0 flex-1 text-left cursor-pointer"
+                  className="admin-focus flex items-center gap-3.5 min-w-0 flex-1 text-left cursor-pointer rounded-3xl"
                 >
-                  <span className="text-2xl shrink-0">📁</span>
+                  <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-loop-mustard text-loop-navy shadow">
+                    <svg className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V7z" />
+                    </svg>
+                  </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-bold truncate group-hover:text-blue-300 transition">
+                    <p className="loop-display text-lg truncate group-hover:text-loop-orange-deep transition">
                       {folder.name}
                     </p>
-                    <span className="text-[10px] text-white/50">
+                    <span className="text-xs font-semibold text-loop-ink-soft">
                       {isDe ? "Klicken zum Öffnen" : "Click to open"}
                     </span>
                   </div>
@@ -435,7 +441,7 @@ export function DocumentsView({
                       setRenameFolderTarget(folder);
                       setRenameFolderName(folder.name);
                     }}
-                    className="p-1.5 rounded-lg text-white/60 hover:text-white hover:bg-white/10 transition cursor-pointer"
+                    className="admin-focus flex h-11 w-11 items-center justify-center rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky transition cursor-pointer"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -446,7 +452,7 @@ export function DocumentsView({
                     type="button"
                     title={isDe ? "Löschen" : "Delete"}
                     onClick={() => setDeleteFolderTarget(folder)}
-                    className="p-1.5 rounded-lg text-white/60 hover:text-red-400 hover:bg-red-500/10 transition cursor-pointer"
+                    className="admin-focus flex h-11 w-11 items-center justify-center rounded-full bg-loop-cream-dim text-loop-coral hover:bg-loop-coral hover:text-white transition cursor-pointer"
                   >
                     <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -462,43 +468,51 @@ export function DocumentsView({
       {/* Files Section */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-white/50">
+          <h2 className="loop-display text-2xl text-loop-cream">
             {isDe ? "Dateien" : isZh ? "文件" : "Files"} ({visibleDocuments.length})
           </h2>
           {loadingDocs && (
-            <span className="text-[11px] text-white/50 font-medium">
+            <span className="text-xs font-bold text-loop-cream/60">
               {isDe ? "Lade Dateien..." : "Loading files..."}
             </span>
           )}
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 shadow-xs">
+        <div className="overflow-hidden rounded-[28px] ring-1 ring-loop-cream-dim bg-loop-cream text-loop-navy shadow-[0_14px_36px_rgba(8,26,42,0.18)]">
           {visibleDocuments.length === 0 ? (
-            <div className="py-12 text-center text-white/40">
-              <span className="text-3xl block mb-2">📄</span>
-              <p className="text-xs font-medium">
+            <div className="py-14 px-6 text-center">
+              <span aria-hidden="true" className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-loop-sky text-loop-navy">
+                <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </span>
+              <p className="text-sm font-bold text-loop-ink-soft">
                 {isDe ? "Keine Dateien in diesem Ordner." : "No files in this folder."}
               </p>
             </div>
           ) : (
-            <div className="divide-y divide-white/5">
+            <div className="divide-y-2 divide-loop-cream-dim/60">
               {visibleDocuments.map((doc) => (
                 <div
                   key={doc.id}
-                  className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 text-left text-white hover:bg-white/10 transition"
+                  className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 text-left hover:bg-white/70 transition"
                 >
                   {/* File Info */}
-                  <div className="flex items-center gap-3 min-w-0 flex-1">
-                    <span className="text-xl shrink-0">📄</span>
+                  <div className="flex items-center gap-3.5 min-w-0 flex-1">
+                    <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-loop-sky text-loop-navy">
+                      <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                      </svg>
+                    </span>
                     <div className="min-w-0">
                       <button
                         type="button"
                         onClick={() => void handleDownload(doc)}
-                        className="text-xs sm:text-sm font-semibold truncate hover:text-blue-300 transition text-left cursor-pointer block"
+                        className="admin-focus text-[15px] font-extrabold truncate hover:text-loop-orange-deep transition text-left cursor-pointer block rounded-lg"
                       >
                         {doc.name}
                       </button>
-                      <div className="flex items-center gap-2 text-[10px] text-white/50 mt-0.5">
+                      <div className="flex items-center gap-2 text-xs font-semibold text-loop-ink-soft mt-1">
                         <span>{formatBytes(doc.sizeBytes)}</span>
                         <span>•</span>
                         <span>{formatDate(doc.createdAt, locale)}</span>
@@ -513,7 +527,7 @@ export function DocumentsView({
                       type="button"
                       onClick={() => void handleDownload(doc)}
                       title={isDe ? "Öffnen / Herunterladen" : "Open / Download"}
-                      className="h-8 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                      className="admin-focus min-h-11 px-4 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -530,7 +544,7 @@ export function DocumentsView({
                         setSendMessage("");
                       }}
                       title={isDe ? "An Kunden senden" : "Send to client"}
-                      className="h-8 px-3 rounded-lg bg-white/10 hover:bg-white/20 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                      className="admin-focus min-h-11 px-4 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream text-sm font-extrabold flex items-center gap-1.5 transition cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -543,7 +557,7 @@ export function DocumentsView({
                       type="button"
                       onClick={() => setDeleteDocTarget(doc)}
                       title={isDe ? "Datei löschen" : "Delete file"}
-                      className="w-8 h-8 rounded-lg text-white/50 hover:text-red-400 hover:bg-red-500/10 flex items-center justify-center transition cursor-pointer"
+                      className="admin-focus w-11 h-11 rounded-full bg-loop-cream-dim text-loop-coral hover:bg-loop-coral hover:text-white flex items-center justify-center transition cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -568,7 +582,7 @@ export function DocumentsView({
         >
           <form onSubmit={handleCreateFolder} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-extrabold text-loop-navy/70 uppercase tracking-[0.08em] mb-2">
                 {isDe ? "Ordnername" : isZh ? "文件夹名称" : "Folder Name"}
               </label>
               <input
@@ -585,7 +599,7 @@ export function DocumentsView({
               <button
                 type="button"
                 onClick={() => setCreateFolderOpen(false)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>
@@ -616,7 +630,7 @@ export function DocumentsView({
         >
           <form onSubmit={handleRenameFolder} className="space-y-4">
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-extrabold text-loop-navy/70 uppercase tracking-[0.08em] mb-2">
                 {isDe ? "Neuer Name" : isZh ? "新名称" : "New Name"}
               </label>
               <input
@@ -632,7 +646,7 @@ export function DocumentsView({
               <button
                 type="button"
                 onClick={() => setRenameFolderTarget(null)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>
@@ -662,23 +676,23 @@ export function DocumentsView({
           maxWidth="max-w-sm"
         >
           <div className="space-y-4 text-center">
-            <div className="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto rounded-full bg-loop-coral text-white flex items-center justify-center shadow-[0_12px_28px_rgba(201,59,59,0.35)]">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-loop-ink-soft">
               {isDe ? (
-                <>Möchten Sie den Ordner <strong className="text-gray-900 font-bold">&quot;{deleteFolderTarget.name}&quot;</strong> wirklich löschen?</>
+                <>Möchten Sie den Ordner <strong className="text-loop-navy font-bold">&quot;{deleteFolderTarget.name}&quot;</strong> wirklich löschen?</>
               ) : (
-                <>Are you sure you want to delete folder <strong className="text-gray-900 font-bold">&quot;{deleteFolderTarget.name}&quot;</strong>?</>
+                <>Are you sure you want to delete folder <strong className="text-loop-navy font-bold">&quot;{deleteFolderTarget.name}&quot;</strong>?</>
               )}
             </p>
             <div className="flex gap-2 justify-end pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteFolderTarget(null)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>
@@ -686,7 +700,7 @@ export function DocumentsView({
                 type="button"
                 disabled={deletingFolder}
                 onClick={handleDeleteFolder}
-                className="flex-1 min-h-11 px-4 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-bold text-sm shadow transition active:scale-95 cursor-pointer flex items-center justify-center"
+                className={`${buttonClass.danger} flex-1`}
               >
                 {deletingFolder ? (
                   <Spinner className="w-3.5 h-3.5" />
@@ -709,23 +723,23 @@ export function DocumentsView({
           maxWidth="max-w-sm"
         >
           <div className="space-y-4 text-center">
-            <div className="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+            <div className="w-16 h-16 mx-auto rounded-full bg-loop-coral text-white flex items-center justify-center shadow-[0_12px_28px_rgba(201,59,59,0.35)]">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-loop-ink-soft">
               {isDe ? (
-                <>Möchten Sie die Datei <strong className="text-gray-900 font-bold">&quot;{deleteDocTarget.name}&quot;</strong> wirklich löschen?</>
+                <>Möchten Sie die Datei <strong className="text-loop-navy font-bold">&quot;{deleteDocTarget.name}&quot;</strong> wirklich löschen?</>
               ) : (
-                <>Are you sure you want to delete <strong className="text-gray-900 font-bold">&quot;{deleteDocTarget.name}&quot;</strong>?</>
+                <>Are you sure you want to delete <strong className="text-loop-navy font-bold">&quot;{deleteDocTarget.name}&quot;</strong>?</>
               )}
             </p>
             <div className="flex gap-2 justify-end pt-2">
               <button
                 type="button"
                 onClick={() => setDeleteDocTarget(null)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>
@@ -733,7 +747,7 @@ export function DocumentsView({
                 type="button"
                 disabled={deletingDoc}
                 onClick={handleDeleteDocument}
-                className="flex-1 min-h-11 px-4 rounded-xl bg-red-600 hover:bg-red-700 disabled:opacity-50 text-white font-bold text-sm shadow transition active:scale-95 cursor-pointer flex items-center justify-center"
+                className={`${buttonClass.danger} flex-1`}
               >
                 {deletingDoc ? (
                   <Spinner className="w-3.5 h-3.5" />
@@ -756,20 +770,24 @@ export function DocumentsView({
           maxWidth="max-w-md"
         >
           <form onSubmit={handleSendToClient} className="space-y-4">
-            <div className="bg-gray-50 border border-gray-200 rounded-xl p-3 flex items-center gap-2.5">
-              <span className="text-xl shrink-0">📄</span>
+            <div className="bg-white/70 ring-1 ring-loop-cream-dim rounded-3xl p-4 flex items-center gap-3">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-loop-sky text-loop-navy">
+                <svg className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </span>
               <div className="min-w-0">
-                <p className="text-xs font-bold text-gray-900 truncate">{sendTarget.name}</p>
-                <span className="text-[10px] text-gray-500">{formatBytes(sendTarget.sizeBytes)}</span>
+                <p className="text-[15px] font-extrabold text-loop-navy truncate">{sendTarget.name}</p>
+                <span className="text-xs font-semibold text-loop-ink-soft">{formatBytes(sendTarget.sizeBytes)}</span>
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-extrabold text-loop-navy/70 uppercase tracking-[0.08em] mb-2">
                 {isDe ? "Kunde auswählen" : isZh ? "选择客户" : "Select Client"}
               </label>
               {clients.length === 0 ? (
-                <p className="text-xs text-red-500 font-medium">
+                <p className="rounded-2xl bg-loop-coral/10 px-4 py-3 text-sm font-bold text-loop-coral">
                   {isDe ? "Keine Kunden vorhanden." : "No clients available."}
                 </p>
               ) : (
@@ -790,7 +808,7 @@ export function DocumentsView({
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-gray-700 uppercase tracking-wide mb-1.5">
+              <label className="block text-xs font-extrabold text-loop-navy/70 uppercase tracking-[0.08em] mb-2">
                 {isDe ? "Optionale Nachricht" : isZh ? "附加消息（可选）" : "Optional Message"}
               </label>
               <textarea
@@ -798,7 +816,7 @@ export function DocumentsView({
                 placeholder={isDe ? "Begleitnachricht für den Kunden..." : "Message for the client..."}
                 value={sendMessage}
                 onChange={(e) => setSendMessage(e.target.value)}
-                className="w-full p-3 rounded-xl border border-gray-300 text-xs text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#3c6ee6]"
+                className="w-full p-4 rounded-3xl border-2 border-loop-cream-dim bg-white text-sm font-medium text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20"
               />
             </div>
 
@@ -806,7 +824,7 @@ export function DocumentsView({
               <button
                 type="button"
                 onClick={() => setSendTarget(null)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>

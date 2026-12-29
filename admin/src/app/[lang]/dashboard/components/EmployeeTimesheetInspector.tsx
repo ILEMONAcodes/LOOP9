@@ -38,9 +38,9 @@ const ABSENCE_CODE = { vacation: "U", sick: "K", overtime_compensation: "Ü", ab
 const leaveLabel = (type: LeaveCalendarItem["type"], labels: Record<string, string>): string =>
   type === "absence" ? labels.sick : labels[type];
 const ABSENCE_COLOR = {
-  U: "text-[#b58900] font-bold",
-  K: "text-[#c026d3] font-bold",
-  Ü: "text-[#38a138] font-bold",
+  U: "text-[#8a5f10] font-black",
+  K: "text-loop-coral font-black",
+  Ü: "text-loop-green font-black",
 } as const;
 
 function pad(n: number) {
@@ -58,13 +58,13 @@ function Chevron({ dir }: { dir: "left" | "right" }) {
 }
 
 const navButtonClass =
-  "w-10 h-10 rounded-xl bg-[#e8e8e8] hover:bg-gray-200 active:scale-95 text-gray-800 flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100";
+  "w-10 h-10 rounded-xl bg-loop-cream-dim/70 hover:bg-loop-cream-dim active:scale-95 text-loop-navy flex items-center justify-center transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed disabled:active:scale-100";
 
 function Stat({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-2xl bg-gray-50 px-4 py-3 min-w-0">
-      <p className="text-xs font-semibold text-gray-500 truncate">{label}</p>
-      <p className="text-xl sm:text-2xl font-bold text-gray-900 mt-0.5 tracking-tight truncate">{value}</p>
+    <div className="rounded-3xl bg-loop-navy px-4 py-3.5 min-w-0">
+      <p className="text-[11px] font-black uppercase tracking-[0.08em] text-loop-cream/60 truncate">{label}</p>
+      <p className="loop-display text-2xl sm:text-3xl text-loop-cream mt-1 truncate">{value}</p>
     </div>
   );
 }
@@ -72,17 +72,17 @@ function Stat({ label, value }: { label: string; value: string | number }) {
 function Info({ label, value, className = "" }: { label: string; value: string; className?: string }) {
   return (
     <div className={`min-w-0 ${className}`}>
-      <dt className="text-xs font-semibold text-gray-500 underline underline-offset-2">{label}</dt>
-      <dd className="text-[15px] font-semibold mt-0.5 break-words">{value}</dd>
+      <dt className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{label}</dt>
+      <dd className="text-[15px] font-bold mt-1 break-words">{value}</dd>
     </div>
   );
 }
 
 function LeaveFigure({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="rounded-xl bg-gray-50 px-2 py-2 text-center min-w-0">
-      <p className="text-base font-bold text-gray-900">{value}</p>
-      <p className="text-[11px] font-medium text-gray-500 truncate">{label}</p>
+    <div className="rounded-xl bg-loop-cream-dim/40 px-2 py-2 text-center min-w-0">
+      <p className="text-base font-bold text-loop-navy">{value}</p>
+      <p className="text-[11px] font-medium text-loop-ink-soft truncate">{label}</p>
     </div>
   );
 }
@@ -270,7 +270,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
 
   if (loadError && !payload) {
     return (
-      <div className="bg-white rounded-[24px] p-8 text-center text-gray-700 space-y-4" role="alert">
+      <div className="bg-loop-cream rounded-[24px] p-8 text-center text-loop-ink-soft space-y-4" role="alert">
         <p>{loadError}</p>
         <button type="button" onClick={reload} className={buttonClass.primary}>
           {t.retry}
@@ -295,7 +295,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
   return (
     <div className="w-full grid grid-cols-1 xl:grid-cols-12 gap-5 sm:gap-6 animate-fade-in">
       {/* ===== Profile ===== */}
-      <aside className="xl:col-span-3 bg-white rounded-[24px] sm:rounded-[28px] shadow-[0_4px_24px_rgba(0,0,0,0.1)] p-6 sm:p-7 space-y-5 text-[#1e2328] self-start">
+      <aside className="xl:col-span-3 bg-loop-cream rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.2)] p-6 sm:p-7 space-y-5 text-loop-navy self-start">
         <div className="flex items-center justify-between gap-2">
           <Pill tone={STATUS_TONE[user.status]}>{accountStatuses[user.status]}</Pill>
           <button
@@ -303,7 +303,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
             onClick={() => setEditOpen(true)}
             title={t.actions.edit}
             aria-label={t.actions.edit}
-            className="w-10 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] active:scale-95 text-white flex items-center justify-center shadow-sm transition cursor-pointer"
+            className="admin-focus w-11 h-11 rounded-full bg-loop-orange hover:bg-loop-mustard active:scale-95 text-loop-navy flex items-center justify-center shadow transition cursor-pointer"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -314,20 +314,20 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
         <div className="flex items-center gap-4">
           <Avatar name={fullName} src={user.avatarUrl ?? undefined} size={72} />
           <div className="min-w-0">
-            <p className="font-bold text-lg leading-tight truncate">{fullName}</p>
-            <p className="text-sm text-gray-500 truncate">{dict.dashboard.employees.roles[user.role]}</p>
+            <p className="loop-display text-2xl leading-tight truncate">{fullName}</p>
+            <p className="text-sm font-bold text-loop-ink-soft truncate mt-1">{dict.dashboard.employees.roles[user.role]}</p>
           </div>
         </div>
 
         {/* Contact */}
-        <dl className="grid grid-cols-2 xl:grid-cols-1 gap-x-4 gap-y-4 border-t border-gray-100 pt-5">
+        <dl className="grid grid-cols-2 xl:grid-cols-1 gap-3 border-t-2 border-loop-cream-dim/70 pt-5 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3">
           <Info className="col-span-2 xl:col-span-1" label={t.fields.email} value={user.email ?? "—"} />
           <Info label={t.fields.phone} value={user.phone ?? "—"} />
           <Info label={t.fields.personalNumber} value={user.personnel_number ?? "—"} />
         </dl>
 
         {/* Working time */}
-        <dl className="grid grid-cols-2 xl:grid-cols-1 gap-x-4 gap-y-4 border-t border-gray-100 pt-5">
+        <dl className="grid grid-cols-2 xl:grid-cols-1 gap-3 border-t-2 border-loop-cream-dim/70 pt-5 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3">
           <Info
             label={t.fields.dailyTarget}
             value={user.daily_target_minutes ? `${(user.daily_target_minutes / 60).toFixed(1)} ${t.fields.hours}` : "—"}
@@ -348,18 +348,18 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
         </dl>
 
         {/* Leave balances */}
-        <div className="border-t border-gray-100 pt-5 space-y-4">
+        <div className="border-t-2 border-loop-cream-dim/70 pt-5 space-y-4">
           <div>
-            <p className="text-xs font-semibold text-gray-500 underline underline-offset-2">{t.fields.vacation}</p>
+            <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{t.fields.vacation}</p>
             <div
-              className="mt-2.5 h-2 rounded-full bg-gray-100 overflow-hidden"
+              className="mt-2.5 h-3.5 rounded-full bg-loop-cream-dim overflow-hidden"
               role="progressbar"
               aria-label={t.fields.vacation}
               aria-valuemin={0}
               aria-valuemax={vacationEntitled}
               aria-valuenow={vacationUsed}
             >
-              <div className="h-full rounded-full bg-[#3c6ee6] transition-all" style={{ width: `${vacationPct}%` }} />
+              <div className="h-full rounded-full bg-loop-orange transition-all" style={{ width: `${vacationPct}%` }} />
             </div>
             <div className="mt-2.5 grid grid-cols-3 gap-2">
               <LeaveFigure label={t.fields.entitled} value={vacation?.entitledDays ?? "—"} />
@@ -369,7 +369,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
           </div>
           {overtimeComp && (
             <div>
-              <p className="text-xs font-semibold text-gray-500 underline underline-offset-2">{t.fields.overtimeComp}</p>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{t.fields.overtimeComp}</p>
               <div className="mt-2.5 grid grid-cols-3 gap-2">
                 <LeaveFigure label={t.fields.available} value={overtimeComp.availableDays} />
               </div>
@@ -377,7 +377,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
           )}
         </div>
 
-        <div className="flex flex-col gap-2 border-t border-gray-100 pt-5">
+        <div className="flex flex-col gap-2.5 border-t-2 border-loop-cream-dim/70 pt-5">
           {me.role === "owner" && (
             <>
               <button type="button" className={buttonClass.secondary} onClick={() => setLeaveOpen(true)}>
@@ -391,7 +391,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
           {user.status === "pending_approval" && (
             <button
               type="button"
-              className={buttonClass.primary}
+              className={buttonClass.success}
               onClick={() => run(() => approveEmployeeAction(userId), t.actions.approved)}
             >
               {t.actions.approve}
@@ -403,7 +403,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
             </button>
           )}
           {isDeactivated && (
-            <button type="button" className={buttonClass.primary} onClick={() => setConfirmActive(true)}>
+            <button type="button" className={buttonClass.success} onClick={() => setConfirmActive(true)}>
               {t.actions.reactivate}
             </button>
           )}
@@ -412,7 +412,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
 
       {/* ===== Timesheet ===== */}
       <section
-        className={`xl:col-span-9 bg-white rounded-[24px] sm:rounded-[28px] shadow-[0_4px_24px_rgba(0,0,0,0.1)] p-4 sm:p-8 md:overflow-x-auto no-scrollbar transition-opacity ${
+        className={`xl:col-span-9 bg-loop-cream rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.2)] p-4 sm:p-8 md:overflow-x-auto no-scrollbar transition-opacity ${
           loading ? "opacity-60" : ""
         }`}
         aria-busy={loading}
@@ -441,10 +441,10 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
               >
                 <Chevron dir="right" />
               </button>
-              <h2 className="ml-2 text-2xl sm:text-3xl font-semibold text-gray-900 tracking-tight" aria-live="polite">
+              <h2 className="ml-2 loop-display text-3xl sm:text-4xl text-loop-navy" aria-live="polite">
                 {monthLabel}
               </h2>
-              {loading && <Spinner className="w-4 h-4 ml-1 text-gray-400" />}
+              {loading && <Spinner className="w-4 h-4 ml-1 text-loop-ink-soft/70" />}
             </div>
 
             <div className="flex flex-wrap items-center gap-2 sm:gap-2.5">
@@ -452,7 +452,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 <button
                   type="button"
                   onClick={() => setMonth(currentMonth)}
-                  className="h-10 px-3.5 rounded-xl text-sm font-semibold text-[#3c6ee6] hover:bg-gray-100 transition cursor-pointer"
+                  className="admin-focus min-h-11 px-4 rounded-full text-sm font-extrabold text-loop-navy bg-loop-cream-dim hover:bg-loop-sky transition cursor-pointer"
                 >
                   {t.thisMonth}
                 </button>
@@ -461,7 +461,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 value={Number(selMonth)}
                 onChange={(e) => setMonth(`${selYear}-${pad(Number(e.target.value))}`)}
                 aria-label={t.selectMonth}
-                className="bg-[#e8e8e8] text-gray-800 font-medium text-xs sm:text-sm rounded-xl px-3.5 h-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c6ee6] cursor-pointer"
+                className="bg-loop-cream-dim text-loop-navy font-extrabold text-sm rounded-full px-4 min-h-11 focus:outline-none focus-visible:ring-4 focus-visible:ring-loop-orange/40 cursor-pointer"
               >
                 {monthNames.map((m, i) => (
                   <option key={m} value={i + 1}>
@@ -473,7 +473,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 value={selYear}
                 onChange={(e) => setMonth(`${e.target.value}-${selMonth}`)}
                 aria-label={t.selectYear}
-                className="bg-[#e8e8e8] text-gray-800 font-medium text-xs sm:text-sm rounded-xl px-3.5 h-10 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c6ee6] cursor-pointer"
+                className="bg-loop-cream-dim text-loop-navy font-extrabold text-sm rounded-full px-4 min-h-11 focus:outline-none focus-visible:ring-4 focus-visible:ring-loop-orange/40 cursor-pointer"
               >
                 {years.map((y) => (
                   <option key={y} value={y}>
@@ -487,7 +487,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 aria-label={t.export.button}
                 disabled={exporting}
                 onClick={handleExport}
-                className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-xl bg-[#c41a1a] hover:bg-[#a51515] active:scale-95 text-white text-sm font-semibold shadow transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+                className="admin-focus inline-flex items-center gap-1.5 min-h-11 px-5 rounded-full bg-loop-coral hover:bg-[#a92f2f] active:scale-95 text-white text-sm font-extrabold shadow transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
               >
                 {exporting ? (
                   <Spinner />
@@ -511,14 +511,14 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
 
           {/* Legend (screenshot 226): S.U yellow-green · F green · U amber · K magenta */}
           <div className="flex flex-wrap gap-2 text-xs font-semibold">
-            <span className="rounded-full bg-gray-50 px-3 py-1 text-[#84ad0e]">{t.legend.su}</span>
-            <span className="rounded-full bg-gray-50 px-3 py-1 text-[#4aad0e]">{t.legend.f}</span>
-            <span className="rounded-full bg-gray-50 px-3 py-1 text-[#b58900]">{t.legend.u}</span>
-            <span className="rounded-full bg-gray-50 px-3 py-1 text-[#c026d3]">{t.legend.k}</span>
+            <span className="rounded-full bg-loop-green px-3.5 py-1.5 text-white">{t.legend.su}</span>
+            <span className="rounded-full bg-loop-sky px-3.5 py-1.5 text-loop-navy">{t.legend.f}</span>
+            <span className="rounded-full bg-loop-mustard px-3.5 py-1.5 text-loop-navy">{t.legend.u}</span>
+            <span className="rounded-full bg-loop-coral px-3.5 py-1.5 text-white">{t.legend.k}</span>
           </div>
 
           {payload.truncated && (
-            <p className="text-xs text-[#b46c1f] bg-[#d68936]/12 rounded-lg px-3 py-2" role="status">
+            <p className="text-sm font-bold text-loop-navy bg-loop-mustard rounded-2xl px-4 py-3" role="status">
               {t.truncated}
             </p>
           )}
@@ -531,28 +531,28 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 <li
                   key={row.key}
                   aria-current={row.isToday ? "date" : undefined}
-                  className={`rounded-2xl border p-3.5 ${
+                  className={`rounded-[28px] border p-3.5 ${
                     row.isToday
-                      ? "border-[#3c6ee6] bg-[#3c6ee6]/[0.06]"
+                      ? "border-loop-orange bg-loop-navy/[0.06]"
                       : row.weekend
-                        ? "border-gray-100 bg-gray-50/70 text-gray-400"
-                        : "border-gray-200 bg-white"
+                        ? "border-loop-cream-dim bg-loop-cream-dim/40 text-loop-ink-soft/70"
+                        : "border-loop-cream-dim bg-loop-cream"
                   }`}
                 >
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 shrink-0 rounded-xl bg-gray-100 text-gray-900 font-bold flex items-center justify-center">
+                    <span className="w-10 h-10 shrink-0 rounded-xl bg-loop-cream-dim/60 text-loop-navy font-bold flex items-center justify-center">
                       {pad(row.day)}
                     </span>
                     <div className="flex-1 min-w-0">
-                      <p className="text-sm font-semibold text-gray-900 truncate">{row.location || "—"}</p>
-                      <p className={`text-xs font-mono text-gray-500 ${row.running ? "animate-pulse" : ""}`}>
+                      <p className="text-sm font-semibold text-loop-navy truncate">{row.location || "—"}</p>
+                      <p className={`text-xs font-mono text-loop-ink-soft ${row.running ? "animate-pulse" : ""}`}>
                         {row.start || "–"} → {row.end || "–"}
                       </p>
                     </div>
                     {row.absence && (
                       <span
                         title={row.absenceLabel || undefined}
-                        className={`px-2 py-1 rounded-lg bg-gray-50 text-xs font-bold ${ABSENCE_COLOR[row.absence]}`}
+                        className={`px-2 py-1 rounded-lg bg-loop-cream-dim/40 text-xs font-bold ${ABSENCE_COLOR[row.absence]}`}
                       >
                         {row.absence}
                       </span>
@@ -562,7 +562,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                         type="button"
                         aria-label={`${t.table.edit} ${pad(row.day)}`}
                         onClick={() => setDayEdit(row)}
-                        className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl text-gray-500 hover:text-[#3c6ee6] hover:bg-gray-100 transition cursor-pointer"
+                        className="w-11 h-11 shrink-0 inline-flex items-center justify-center rounded-xl text-loop-ink-soft hover:text-loop-orange-deep hover:bg-loop-cream-dim/60 transition cursor-pointer"
                       >
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -573,11 +573,11 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                   {(editable || row.absence) && (
                     <dl className="mt-3 grid grid-cols-2 gap-2 text-center">
                       {[
-                        [t.table.active, row.active, "text-green-700"],
-                        [t.table.overtime, row.overtime, "text-gray-900"],
+                        [t.table.active, row.active, "text-loop-green"],
+                        [t.table.overtime, row.overtime, "text-loop-navy"],
                       ].map(([label, value, tone]) => (
-                        <div key={label} className="rounded-xl bg-gray-50 px-2 py-1.5 min-w-0">
-                          <dt className="text-[11px] font-medium text-gray-500 truncate">{label}</dt>
+                        <div key={label} className="rounded-xl bg-loop-cream-dim/40 px-2 py-1.5 min-w-0">
+                          <dt className="text-[11px] font-medium text-loop-ink-soft truncate">{label}</dt>
                           <dd className={`text-sm font-mono font-semibold ${tone}`}>{value || "–"}</dd>
                         </div>
                       ))}
@@ -586,10 +586,10 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                 </li>
               );
             })}
-            <li className="rounded-2xl bg-gray-900 text-white p-3.5 flex items-center justify-between gap-3">
+            <li className="rounded-3xl bg-loop-navy text-loop-cream p-4 flex items-center justify-between gap-3">
               <span className="text-sm font-semibold">{t.table.total}</span>
               <span className="flex gap-4 font-mono text-sm">
-                <span className="text-green-400">{totals.active}</span>
+                <span className="font-black text-[#7be0ae]">{totals.active}</span>
               </span>
             </li>
           </ul>
@@ -597,55 +597,55 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
           <table className="hidden md:table w-full text-left text-sm border-collapse">
             <caption className="sr-only">{`${t.title} – ${monthLabel}`}</caption>
             <thead>
-              <tr className="border-b border-black text-[13.5px] font-semibold text-gray-900">
-                <th scope="col" className="py-2.5 px-3 border-r border-black w-14 sticky left-0 bg-white">{t.table.day}</th>
-                <th scope="col" className="py-2.5 px-3 border-r border-black w-16">{t.table.absence}</th>
-                <th scope="col" className="py-2.5 px-4 border-r border-black">{t.table.location}</th>
-                <th scope="col" className="py-2.5 px-3 border-r border-black text-center w-20">{t.table.start}</th>
-                <th scope="col" className="py-2.5 px-3 border-r border-black text-center w-20">{t.table.end}</th>
-                <th scope="col" className="py-2.5 px-3 border-r border-black text-center w-20">{t.table.active}</th>
-                <th scope="col" className="py-2.5 px-3 border-r border-black text-center w-20">{t.table.overtime}</th>
-                <th scope="col" className="py-2.5 px-2 w-12">
+              <tr className="bg-loop-navy text-loop-cream text-[11px] uppercase tracking-[0.08em]">
+                <th scope="col" className="py-3 px-3 w-14 sticky left-0 bg-loop-navy font-black rounded-l-full">{t.table.day}</th>
+                <th scope="col" className="py-3 px-3 w-16 font-black">{t.table.absence}</th>
+                <th scope="col" className="py-3 px-4 font-black">{t.table.location}</th>
+                <th scope="col" className="py-3 px-3 text-center w-20 font-black">{t.table.start}</th>
+                <th scope="col" className="py-3 px-3 text-center w-20 font-black">{t.table.end}</th>
+                <th scope="col" className="py-3 px-3 text-center w-20 font-black">{t.table.active}</th>
+                <th scope="col" className="py-3 px-3 text-center w-20 font-black">{t.table.overtime}</th>
+                <th scope="col" className="py-3 px-2 w-12 rounded-r-full">
                   <span className="sr-only">{t.table.edit}</span>
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-gray-800 text-[13.5px]">
+            <tbody className="divide-y-2 divide-loop-cream-dim/60 text-loop-navy text-[13.5px]">
               {rows.map((row) => {
                 const editable = row.entries.length > 0;
                 return (
                   <tr
                     key={row.key}
                     aria-current={row.isToday ? "date" : undefined}
-                    className={`group transition hover:bg-gray-50/80 ${
-                      row.isToday ? "bg-[#3c6ee6]/[0.06]" : row.weekend ? "bg-gray-50/60 text-gray-400" : ""
+                    className={`group transition hover:bg-loop-cream-dim/40 ${
+                      row.isToday ? "bg-loop-navy/[0.06]" : row.weekend ? "bg-loop-cream-dim/40 text-loop-ink-soft/70" : ""
                     }`}
                   >
                     <td
-                      className={`py-2 px-3 border-r border-black font-semibold sticky left-0 ${
-                        row.isToday ? "bg-[#eef2fd] shadow-[inset_3px_0_0_#3c6ee6]" : row.weekend ? "bg-gray-50" : "bg-white"
+                      className={`py-2 px-3 font-semibold sticky left-0 ${
+                        row.isToday ? "bg-loop-mustard/25 shadow-[inset_4px_0_0_#e85d26]" : row.weekend ? "bg-loop-cream-dim/40" : "bg-loop-cream"
                       }`}
                     >
                       {pad(row.day)}
                     </td>
                     <td
                       title={row.absenceLabel || undefined}
-                      className={`py-2 px-3 border-r border-black text-center ${row.absence ? ABSENCE_COLOR[row.absence] : ""}`}
+                      className={`py-2 px-3 text-center ${row.absence ? ABSENCE_COLOR[row.absence] : ""}`}
                     >
                       {row.absence || "-"}
                     </td>
                     <td
                       title={row.location || undefined}
-                      className="py-2 px-4 border-r border-black font-medium truncate max-w-[200px]"
+                      className="py-2 px-4 font-medium truncate max-w-[200px]"
                     >
                       {row.location}
                     </td>
-                    <td className="py-2 px-3 border-r border-black text-center font-mono">{row.start}</td>
-                    <td className={`py-2 px-3 border-r border-black text-center font-mono ${row.running ? "animate-pulse" : ""}`}>
+                    <td className="py-2 px-3 text-center font-mono">{row.start}</td>
+                    <td className={`py-2 px-3 text-center font-mono ${row.running ? "animate-pulse" : ""}`}>
                       {row.end}
                     </td>
-                    <td className="py-2 px-3 border-r border-black text-center font-mono font-medium text-green-700">{row.active}</td>
-                    <td className="py-2 px-3 border-r border-black text-center font-mono font-medium">{row.overtime}</td>
+                    <td className="py-2 px-3 text-center font-mono font-medium text-loop-green">{row.active}</td>
+                    <td className="py-2 px-3 text-center font-mono font-medium">{row.overtime}</td>
                     <td className="py-1 px-2 text-center">
                       {editable && (
                         <button
@@ -653,7 +653,7 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
                           aria-label={`${t.table.edit} ${pad(row.day)}`}
                           title={t.table.edit}
                           onClick={() => setDayEdit(row)}
-                          className="w-8 h-8 inline-flex items-center justify-center rounded-lg text-gray-500 hover:text-[#3c6ee6] hover:bg-gray-100 focus-visible:ring-2 focus-visible:ring-[#3c6ee6] transition cursor-pointer"
+                          className="admin-focus w-9 h-9 inline-flex items-center justify-center rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky transition cursor-pointer"
                         >
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                             <path strokeLinecap="round" strokeLinejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
@@ -666,11 +666,11 @@ export function EmployeeTimesheetInspector({ userId }: { userId: string }) {
               })}
             </tbody>
             <tfoot>
-              <tr className="border-t-2 border-black text-[13.5px] font-semibold text-gray-900">
+              <tr className="border-t-2 border-loop-navy/20 text-sm font-extrabold text-loop-navy">
                 <td colSpan={5} className="py-2.5 px-4 text-right">
                   {t.table.total}
                 </td>
-                <td className="py-2.5 px-3 text-center font-mono text-green-700">{totals.active}</td>
+                <td className="py-2.5 px-3 text-center font-mono text-loop-green">{totals.active}</td>
                 <td colSpan={2} />
               </tr>
             </tfoot>
@@ -852,7 +852,7 @@ function LeaveAdjustModal({
           )}
         </Field>
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1 inline-flex items-center justify-center gap-2`}>

@@ -115,6 +115,7 @@ export function ActivityView() {
   return (
     <div className="max-w-5xl space-y-7 animate-fade-in">
       <PageHeader
+        tone="cream"
         title={t.title}
         subtitle={t.subtitle}
         actions={
@@ -127,7 +128,7 @@ export function ActivityView() {
         }
       />
 
-      <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-3 sm:p-4">
+      <div className="rounded-[28px] border border-white/10 bg-loop-navy-raised/70 p-3 sm:p-4 shadow-[0_14px_36px_rgba(8,26,42,0.3)]">
         <FilterChips
           label={t.filterLabel}
           value={filter}
@@ -142,23 +143,23 @@ export function ActivityView() {
 
       <Card>
         {failedCurrent ? (
-          <p className="py-8 text-center text-sm text-[#a30b0b]">{failed?.message ?? dict.errors.UNKNOWN}</p>
+          <p className="py-10 px-6 text-center text-sm font-bold text-loop-coral bg-loop-coral/10 rounded-3xl">{failed?.message ?? dict.errors.UNKNOWN}</p>
         ) : loadedFilter !== filter ? (
-          <p className="text-sm text-gray-500">{dict.common.loading}</p>
+          <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
         ) : entries === null ? (
-          <p className="text-sm text-gray-500">{dict.common.loading}</p>
+          <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
         ) : filter === "audit" ? (
           entries.filter((actionRow) => !isActivity(actionRow)).length === 0 ? (
-            <p className="py-8 text-center text-sm text-gray-500">{auditT.empty}</p>
+            <p className="py-14 px-6 text-center text-sm font-bold text-loop-ink-soft bg-white/50 rounded-3xl border-2 border-dashed border-loop-cream-dim">{auditT.empty}</p>
           ) : (
           <AuditList entries={entries.filter((row): row is AuditEntry => !isActivity(row))} labels={auditT} formatTime={timeLabel} />
           )
         ) : entries.length === 0 ? (
-          <p className="py-8 text-center text-sm text-gray-500">
+          <p className="py-14 px-6 text-center text-sm font-bold text-loop-ink-soft bg-white/50 rounded-3xl border-2 border-dashed border-loop-cream-dim">
             {filter === "error" ? t.empty.errors : t.empty.info}
           </p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="space-y-2">
             {entries.filter(isActivity).map((entry) => {
               const e = entry;
               const key = String(e.id);
@@ -169,12 +170,12 @@ export function ActivityView() {
                   <button
                     type="button"
                     onClick={() => toggled(key)}
-                    className="w-full flex items-start gap-3 px-1 py-3 text-left transition hover:bg-gray-50 cursor-pointer"
+                    className="admin-focus w-full flex items-start gap-3.5 px-3.5 py-3.5 rounded-3xl text-left transition hover:bg-white/70 cursor-pointer"
                     aria-expanded={open}
                   >
                     <span
-                      className={`mt-0.5 w-9 h-9 shrink-0 rounded-xl text-white flex items-center justify-center ${
-                        error ? "bg-[#a81c1c]" : "bg-[#3c6ee6]"
+                      className={`mt-0.5 w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center shadow ${
+                        error ? "bg-loop-coral text-white" : "bg-loop-sky text-loop-navy"
                       }`}
                     >
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden>
@@ -187,20 +188,22 @@ export function ActivityView() {
                     </span>
                     <span className="flex-1 min-w-0">
                       <span className="flex items-center gap-2 flex-wrap">
-                        <Pill tone={error ? "red" : "blue"}>{e.code}</Pill>
-                        {e.status_code && <span className="text-xs text-gray-400 font-mono">HTTP {e.status_code}</span>}
+                        <Pill dot tone={error ? "coral" : "sky"}>{e.code}</Pill>
+                        {e.status_code && (
+                          <span className="rounded-full bg-loop-navy px-2.5 py-1 text-[11px] font-black text-loop-cream font-mono">HTTP {e.status_code}</span>
+                        )}
                       </span>
-                      <span className={`block text-sm mt-1 break-words ${error ? "text-gray-900 font-semibold" : "text-gray-700"}`}>
+                      <span className={`block text-[15px] mt-2 break-words ${error ? "text-loop-navy font-extrabold" : "text-loop-navy font-semibold"}`}>
                         {e.message}
                       </span>
-                      <span className="block text-xs text-gray-400 mt-1">
+                      <span className="block text-[13px] font-medium text-loop-ink-soft mt-1.5 leading-relaxed">
                         {userLabel(e)}
                         {e.path && <span className="block truncate font-mono">{e.method ?? ""} {e.path}</span>}
                         <span className="block">{timeLabel(e.at)}</span>
                       </span>
                     </span>
                     <svg
-                      className={`w-4 h-4 mt-1 shrink-0 text-gray-400 transition-transform ${open ? "rotate-180" : ""}`}
+                      className={`w-4 h-4 mt-1 shrink-0 text-loop-ink-soft/70 transition-transform ${open ? "rotate-180" : ""}`}
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
@@ -211,18 +214,18 @@ export function ActivityView() {
                     </svg>
                   </button>
                   {open && (
-                    <div className="px-1 pb-4 -mt-1">
+                    <div className="px-3.5 pb-4 -mt-1">
                       {e.stack && (
-                        <pre className="whitespace-pre-wrap break-words bg-gray-50 border border-gray-100 rounded-xl p-3 text-[11px] leading-relaxed font-mono text-gray-700 overflow-x-auto no-scrollbar max-h-64 overflow-y-auto no-scrollbar">
+                        <pre className="whitespace-pre-wrap break-words bg-loop-navy rounded-2xl p-4 text-[11px] leading-relaxed font-mono text-loop-cream/90 overflow-x-auto no-scrollbar max-h-64 overflow-y-auto">
                           {e.stack}
                         </pre>
                       )}
-                      <dl className="mt-2 text-xs text-gray-500 space-y-0.5 font-mono">
+                      <dl className="mt-2 text-xs text-loop-ink-soft space-y-0.5 font-mono">
                         {e.request_id && <div>request_id: {e.request_id}</div>}
                         {e.ip && <div>ip: {e.ip}</div>}
                       </dl>
                       {e.context && Object.keys(e.context).length > 0 && (
-                        <pre className="mt-2 whitespace-pre-wrap break-words bg-gray-50 border border-gray-100 rounded-xl p-3 text-[11px] font-mono text-gray-600 overflow-x-auto no-scrollbar">
+                        <pre className="mt-2 whitespace-pre-wrap break-words bg-loop-navy rounded-2xl p-4 text-[11px] font-mono text-loop-cream/90 overflow-x-auto no-scrollbar">
                           {JSON.stringify(e.context, null, 2)}
                         </pre>
                       )}

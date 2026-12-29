@@ -42,27 +42,27 @@ export function NotificationsModalContent({ onClose }: { onClose?: () => void })
 
   if (loading && !page) {
     return (
-      <div className="flex flex-col h-[520px] bg-white animate-pulse">
+      <div className="flex flex-col h-[520px] bg-loop-cream animate-pulse">
         {/* Header skeleton */}
-        <div className="px-6 py-4 border-b border-gray-100 flex items-center justify-between">
+        <div className="px-6 py-4 border-b border-loop-cream-dim flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gray-100" />
+            <div className="w-11 h-11 rounded-2xl bg-loop-cream-dim" />
             <div className="space-y-1.5">
-              <div className="h-4.5 w-32 bg-gray-200 rounded" />
-              <div className="h-3 w-48 bg-gray-100 rounded" />
+              <div className="h-4.5 w-32 bg-loop-cream-dim rounded" />
+              <div className="h-3 w-48 bg-loop-cream-dim/60 rounded" />
             </div>
           </div>
-          <div className="h-8 w-24 bg-gray-100 rounded-xl mr-12" />
+          <div className="h-11 w-28 bg-loop-cream-dim/60 rounded-full mr-12" />
         </div>
         {/* Rows skeleton */}
         <div className="p-4 sm:p-5 space-y-3 flex-1 overflow-hidden">
           {[1, 2, 3, 4, 5].map((i) => (
-            <div key={i} className="flex items-start gap-3.5 p-3.5 rounded-2xl bg-gray-50/70 border border-gray-100/80">
-              <div className="w-10 h-10 rounded-xl bg-gray-200/80 shrink-0" />
+            <div key={i} className="flex items-start gap-3.5 p-4 rounded-3xl bg-white/60 ring-1 ring-loop-cream-dim">
+              <div className="w-11 h-11 rounded-2xl bg-loop-cream-dim shrink-0" />
               <div className="flex-1 space-y-2">
-                <div className="h-4 w-44 bg-gray-200/80 rounded" />
-                <div className="h-3 w-64 bg-gray-100 rounded" />
-                <div className="h-2.5 w-20 bg-gray-100 rounded mt-1.5" />
+                <div className="h-4 w-44 bg-loop-cream-dim rounded" />
+                <div className="h-3 w-64 bg-loop-cream-dim/60 rounded" />
+                <div className="h-2.5 w-20 bg-loop-cream-dim/60 rounded mt-1.5" />
               </div>
             </div>
           ))}
@@ -73,18 +73,18 @@ export function NotificationsModalContent({ onClose }: { onClose?: () => void })
 
   if (failed || !page) {
     return (
-      <div className="py-20 px-6 text-center flex flex-col items-center justify-center bg-white min-h-[360px]">
-        <div className="w-14 h-14 rounded-2xl bg-red-50 text-red-600 flex items-center justify-center mb-4 ring-8 ring-red-50/50">
+      <div className="py-20 px-6 text-center flex flex-col items-center justify-center bg-loop-cream min-h-[360px]">
+        <div className="w-16 h-16 rounded-[24px] bg-loop-coral text-white flex items-center justify-center mb-4 shadow-[0_12px_28px_rgba(201,59,59,0.35)]">
           <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z" />
           </svg>
         </div>
-        <p className="text-base font-bold text-gray-900">Failed to load notifications</p>
-        <p className="text-sm text-gray-500 mt-1 max-w-sm">Please check your connection and try again.</p>
+        <p className="loop-display text-2xl text-loop-navy">Failed to load notifications</p>
+        <p className="text-sm font-semibold text-loop-ink-soft mt-2 max-w-sm">Please check your connection and try again.</p>
         <button
           type="button"
           onClick={retry}
-          className="mt-5 px-5 py-2.5 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white text-sm font-bold shadow-md transition active:scale-95 cursor-pointer"
+          className="admin-focus mt-6 min-h-11 px-6 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy text-sm font-extrabold shadow transition active:scale-95 cursor-pointer"
         >
           Try again
         </button>

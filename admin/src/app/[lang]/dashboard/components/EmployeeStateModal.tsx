@@ -140,7 +140,7 @@ export function EmployeeStateModal({
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
             aria-label={t.month}
-            className="px-3 py-2 rounded-xl bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30"
+            className="min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
           >
             {MONTHS.map((m) => (
               <option key={m} value={m}>
@@ -152,7 +152,7 @@ export function EmployeeStateModal({
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
             aria-label={t.year}
-            className="px-3 py-2 rounded-xl bg-white text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30"
+            className="min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
           >
             {yearOptions.map((y) => (
               <option key={y} value={y}>
@@ -165,7 +165,7 @@ export function EmployeeStateModal({
             type="button"
             disabled={queueing}
             onClick={() => void queueExport("timesheet_pdf")}
-            className="ml-auto min-h-11 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#a30b0b] hover:bg-[#c01010] text-white text-sm font-bold shadow transition active:scale-95 cursor-pointer disabled:opacity-50"
+            className="admin-focus ml-auto min-h-11 inline-flex items-center gap-1.5 px-5 rounded-full bg-loop-coral hover:bg-[#a92f2f] text-white text-sm font-extrabold shadow transition active:scale-95 cursor-pointer disabled:opacity-50"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 18v2h14v-2" />
@@ -176,7 +176,7 @@ export function EmployeeStateModal({
             type="button"
             disabled={queueing}
             onClick={() => void queueExport("jobcost_csv")}
-            className="min-h-11 inline-flex items-center gap-1.5 px-4 rounded-lg bg-[#0ead69] hover:bg-[#0c9a5c] text-white text-sm font-bold shadow transition active:scale-95 cursor-pointer disabled:opacity-50"
+            className="admin-focus min-h-11 inline-flex items-center gap-1.5 px-5 rounded-full bg-loop-green hover:bg-[#0a6339] text-white text-sm font-extrabold shadow transition active:scale-95 cursor-pointer disabled:opacity-50"
           >
             <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v12m0 0l-4-4m4 4l4-4M5 18v2h14v-2" />
@@ -186,13 +186,13 @@ export function EmployeeStateModal({
         </div>
       )}
 
-      <p aria-live="polite" className="text-sm text-gray-500 text-center mb-4 tabular-nums">
+      <p aria-live="polite" className="text-sm font-extrabold text-loop-ink-soft mb-4 tabular-nums">
         {members.length}
       </p>
 
       {members.length === 0 ? (
-        <div className="py-12 text-center rounded-xl bg-gray-50 border border-dashed border-gray-200">
-          <p className="text-sm text-gray-500 font-medium">{dict.dashboard.members.empty}</p>
+        <div className="py-14 px-6 text-center rounded-[28px] bg-white/50 border-2 border-dashed border-loop-cream-dim">
+          <p className="text-sm font-bold text-loop-ink-soft">{dict.dashboard.members.empty}</p>
         </div>
       ) : (
         <ul className="flex flex-col gap-2">
@@ -200,11 +200,11 @@ export function EmployeeStateModal({
             // Every producer now carries the raw user id; no URL ever contains a suffix.
             const profileId = member.userId ?? member.id;
             return (
-              <li key={member.id} className="bg-white rounded-2xl border border-gray-200 shadow-sm p-3">
+              <li key={member.id} className="bg-white/70 rounded-3xl ring-1 ring-loop-cream-dim p-3.5">
                 <div className="flex items-center gap-3">
                   <Avatar name={member.name} src={member.avatarUrl} size={48} />
                   <div className="min-w-0 flex-1">
-                    <p className="text-sm font-bold text-gray-900 truncate">{member.name}</p>
+                    <p className="text-[15px] font-extrabold text-loop-navy truncate">{member.name}</p>
                     <button
                       type="button"
                       onClick={() =>
@@ -214,7 +214,7 @@ export function EmployeeStateModal({
                           avatarUrl: member.avatarUrl,
                         })
                       }
-                      className="text-xs text-[#3c6ee6] font-semibold hover:underline underline-offset-2 transition cursor-pointer"
+                      className="admin-focus inline-flex min-h-11 items-center rounded-full bg-loop-cream-dim px-3.5 text-[13px] font-extrabold text-loop-navy hover:bg-loop-sky transition cursor-pointer"
                     >
                       {t.viewProfile}
                     </button>
@@ -228,7 +228,7 @@ export function EmployeeStateModal({
                     onChange={(e) => handleSelectProject(member, e.target.value)}
                     disabled={savingProject !== null}
                     aria-label={t.assignProject}
-                    className="flex-1 min-h-10 px-3 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-700 focus:outline-none focus:border-[#3c6ee6]/60 cursor-pointer"
+                    className="flex-1 min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange cursor-pointer"
                   >
                     <option value="">
                       {t.projectsPlaceholder}
@@ -246,7 +246,7 @@ export function EmployeeStateModal({
         </ul>
       )}
 
-      <button type="button" onClick={onClose} className={`${buttonClass.secondary} w-full mt-5`}>
+      <button type="button" onClick={onClose} className={`${buttonClass.quiet} w-full mt-5`}>
         {ui.cancel}
       </button>
       {toast}

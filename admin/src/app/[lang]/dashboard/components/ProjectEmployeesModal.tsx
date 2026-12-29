@@ -49,8 +49,8 @@ export function ProjectEmployeesModal({
   return (
     <Modal open={open} onClose={onClose} closeLabel={dict.dashboard.ui.close} title={title} maxWidth="max-w-lg" passThrough ghost={ghost}>
       {members.length === 0 ? (
-          <div className="py-12 text-center rounded-xl bg-gray-50 border border-dashed border-gray-200">
-            <p className="text-sm text-gray-500 font-medium">{tCard.noMembers}</p>
+          <div className="py-14 px-6 text-center rounded-[28px] bg-white/50 border-2 border-dashed border-loop-cream-dim">
+            <p className="text-sm font-bold text-loop-ink-soft">{tCard.noMembers}</p>
           </div>
         ) : (
           <div className="grid grid-cols-3 gap-x-8 gap-y-10">
@@ -71,14 +71,14 @@ export function ProjectEmployeesModal({
                 className="flex flex-col items-center gap-2 group cursor-grab active:cursor-grabbing focus:outline-none"
               >
                 <span
-                  className="relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-[#aeb3b8] w-16 h-16 sm:w-20 sm:h-20 transition-transform group-hover:scale-105 group-focus-visible:ring-2 ring-[#3c6ee6]"
+                  className="relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-loop-navy ring-4 ring-white/70 shadow-[0_12px_28px_rgba(8,26,42,0.25)] w-16 h-16 sm:w-20 sm:h-20 transition-transform group-hover:scale-105 group-focus-visible:ring-4 group-focus-visible:ring-loop-orange"
                   style={{ border: `3px solid ${member.stateColor ?? "#4b5563"}` }}
                 >
                   {member.avatarUrl ? (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={member.avatarUrl} alt={member.name} className="absolute inset-0 w-full h-full object-cover" />
                   ) : (
-                    <span className="text-white text-lg font-semibold">
+                    <span className="text-loop-cream text-lg font-black">
                       {member.name
                         .split(" ")
                         .map((p) => p[0])
@@ -89,7 +89,7 @@ export function ProjectEmployeesModal({
                     </span>
                   )}
                 </span>
-                <span className="text-[11px] sm:text-xs font-semibold text-gray-700 text-center leading-tight max-w-24 truncate group-hover:text-gray-900">
+                <span className="text-xs sm:text-[13px] font-extrabold text-loop-ink-soft text-center leading-tight max-w-24 truncate group-hover:text-loop-navy">
                   {member.name}
                 </span>
               </button>
@@ -97,7 +97,7 @@ export function ProjectEmployeesModal({
           </div>
         )}
 
-      <button type="button" onClick={onClose} className={`${buttonClass.secondary} w-full mt-8`}>
+      <button type="button" onClick={onClose} className={`${buttonClass.quiet} w-full mt-8`}>
         {dict.dashboard.ui.close}
       </button>
 

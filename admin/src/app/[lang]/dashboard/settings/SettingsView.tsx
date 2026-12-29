@@ -75,10 +75,10 @@ export function SettingsView({
 
   return (
     <div className={`space-y-6 ${embedded ? "" : "max-w-6xl animate-fade-in"}`}>
-      {!embedded && <PageHeader title={t.title} subtitle={t.subtitle} />}
+      {!embedded && <PageHeader tone="cream" title={t.title} subtitle={t.subtitle} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-5 lg:gap-7 items-start">
-        <div aria-label={t.title} role="tablist" aria-orientation="vertical" className="flex lg:flex-col gap-1 p-1 rounded-2xl bg-white/5 border border-white/10 overflow-x-auto no-scrollbar lg:sticky lg:top-6">
+        <div aria-label={t.title} role="tablist" aria-orientation="vertical" className="flex lg:flex-col gap-1.5 p-2 rounded-[28px] bg-loop-navy-raised/70 border border-white/10 shadow-[0_14px_36px_rgba(8,26,42,0.3)] overflow-x-auto no-scrollbar lg:sticky lg:top-6">
           {tabs.map((item, index) => (
             <button
               key={item.key}
@@ -90,8 +90,8 @@ export function SettingsView({
               tabIndex={tab === item.key ? 0 : -1}
               onKeyDown={(e) => onTabKeyDown(e, index)}
               onClick={() => setTab(item.key)}
-              className={`shrink-0 whitespace-nowrap text-left px-4 py-3 rounded-xl text-sm font-bold transition cursor-pointer ${
-                tab === item.key ? "bg-[#3c6ee6] text-white shadow" : "text-white/70 hover:text-white hover:bg-white/5"
+              className={`admin-focus shrink-0 whitespace-nowrap text-left min-h-11 px-5 py-3 rounded-full text-sm font-extrabold transition cursor-pointer ${
+                tab === item.key ? "bg-loop-orange text-loop-navy shadow-[0_10px_24px_rgba(232,93,38,0.35)]" : "text-loop-cream/75 hover:text-loop-cream hover:bg-white/10"
               }`}
             >
               {item.label}
@@ -285,7 +285,7 @@ function AccountTab({ onSuccess, onError }: { onSuccess: (msg: string) => void; 
               </Field>
             ))}
             {passwordError && (
-              <p role="alert" className="text-xs font-semibold text-red-600 flex items-center gap-1.5">
+              <p role="alert" className="text-xs font-semibold text-loop-coral flex items-center gap-1.5">
                 <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
@@ -307,8 +307,8 @@ function AccountTab({ onSuccess, onError }: { onSuccess: (msg: string) => void; 
         <Card>
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-bold text-gray-900">{t.logout.title}</p>
-              <p className="text-xs text-gray-500 mt-1">{t.logout.description}</p>
+              <p className="loop-display text-xl text-loop-navy">{t.logout.title}</p>
+              <p className="text-sm font-semibold text-loop-ink-soft mt-1.5">{t.logout.description}</p>
             </div>
             <button type="button" onClick={() => setIsLogoutOpen(true)} className={`${buttonClass.danger} py-2.5 px-5`}>
               {t.logout.button}

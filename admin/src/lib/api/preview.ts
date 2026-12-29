@@ -285,7 +285,7 @@ const LEAVE: LeaveRequestItem[] = [
 
 const COMPANY: CompanySettings = {
   id: "co-1",
-  name: "Counted Technology (preview)",
+  name: "LOOP9 (preview)",
   timezone: "Europe/Berlin",
   holiday_region: "DE-BE",
   settings: {},

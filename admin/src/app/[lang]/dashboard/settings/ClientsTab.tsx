@@ -43,23 +43,32 @@ export function ClientsTab({ onSuccess, onError }: { onSuccess: (msg: string) =>
         </button>
       }
     >
-      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.search} aria-label={ui.search} className={`${inputClass} mb-3 sm:max-w-xs`} />
+      <input type="search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder={ui.search} aria-label={ui.search} className={`${inputClass} !rounded-full mb-4 sm:max-w-xs`} />
       {clients === null ? (
-        <p className="text-sm text-gray-500">{dict.common.loading}</p>
+        <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
       ) : list.length === 0 ? (
-        <p className="text-sm text-gray-500">{t.empty}</p>
+        <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.empty}</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="space-y-2.5">
           {list.map((c) => (
-            <li key={c.id} className="py-3 flex items-center gap-3">
+            <li key={c.id} className="flex items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5">
+              <span aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-loop-sky font-black text-loop-navy">
+                {c.name.slice(0, 1).toUpperCase()}
+              </span>
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-sm truncate">{c.name}</p>
-                {c.external_ref && <p className="text-xs text-gray-500">{t.externalRef}: {c.external_ref}</p>}
+                <p className="font-extrabold text-[15px] truncate">{c.name}</p>
+                {c.external_ref && (
+                  <p className="mt-1">
+                    <span className="rounded-full bg-loop-navy px-2.5 py-0.5 text-[11px] font-black text-loop-cream">
+                      {t.externalRef}: {c.external_ref}
+                    </span>
+                  </p>
+                )}
               </div>
-              <button type="button" onClick={() => setEditing(c)} aria-label={`${ui.edit} ${c.name}`} className={`${buttonClass.secondary} px-3`}>
+              <button type="button" onClick={() => setEditing(c)} aria-label={`${ui.edit} ${c.name}`} className={`${buttonClass.quiet} !px-3.5`}>
                 {icons.pencil}
               </button>
-              <button type="button" onClick={() => setDeleting(c)} aria-label={`${ui.delete} ${c.name}`} className={`${buttonClass.secondary} px-3 text-[#a30b0b]`}>
+              <button type="button" onClick={() => setDeleting(c)} aria-label={`${ui.delete} ${c.name}`} className={`${buttonClass.quiet} !px-3.5 !text-loop-coral`}>
                 {icons.trash}
               </button>
             </li>
@@ -138,7 +147,7 @@ function ClientFormModal({
           {(id) => <input id={id} maxLength={100} value={form.externalRef} onChange={(e) => setForm({ ...form, externalRef: e.target.value })} className={inputClass} />}
         </Field>
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1`}>

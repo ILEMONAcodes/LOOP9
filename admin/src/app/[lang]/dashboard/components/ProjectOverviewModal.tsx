@@ -15,8 +15,8 @@ import { Avatar, Card, ConfirmDialog, Modal, Pill, buttonClass, icons, useToast 
 function Info({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-semibold text-gray-500">{label}</dt>
-      <dd className="text-sm font-medium truncate">{value ?? "—"}</dd>
+      <dt className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{label}</dt>
+      <dd className="text-[15px] font-extrabold truncate mt-1">{value ?? "—"}</dd>
     </div>
   );
 }
@@ -97,21 +97,21 @@ export function ProjectOverviewModal({
               <Pill tone={project.status === "active" ? "green" : project.status === "planned" ? "orange" : project.status === "completed" ? "blue" : "red"}>
                 {t.statuses[project.status]}
               </Pill>
-              <span className="text-sm text-gray-500">{project.address || t.addressPlaceholder}</span>
+              <span className="text-[15px] font-bold text-loop-ink-soft">{project.address || t.addressPlaceholder}</span>
             </div>
             <div className="flex items-center gap-3">
               {badgeCounts && (
                 <div className="flex items-center gap-1.5">
-                  <span title={tBadges?.active ?? "Active"} className="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shadow-sm bg-[#0ead69]">
+                  <span title={tBadges?.active ?? "Active"} className="w-7 h-7 rounded-full text-white text-[11px] font-black flex items-center justify-center shadow bg-loop-green">
                     {badgeCounts[0]}
                   </span>
-                  <span title={tBadges?.inactive ?? "Inactive"} className="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shadow-sm bg-[#a81c1c]">
+                  <span title={tBadges?.inactive ?? "Inactive"} className="w-7 h-7 rounded-full text-white text-[11px] font-black flex items-center justify-center shadow bg-loop-coral">
                     {badgeCounts[1]}
                   </span>
-                  <span title={tBadges?.vacation ?? "Vacation"} className="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shadow-sm bg-[#d68936]">
+                  <span title={tBadges?.vacation ?? "Vacation"} className="w-7 h-7 rounded-full text-loop-navy text-[11px] font-black flex items-center justify-center shadow bg-loop-mustard">
                     {badgeCounts[2]}
                   </span>
-                  <span title={tBadges?.absent ?? "Absent"} className="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shadow-sm bg-[#c026d3]">
+                  <span title={tBadges?.absent ?? "Absent"} className="w-7 h-7 rounded-full text-loop-cream text-[11px] font-black flex items-center justify-center shadow bg-loop-navy">
                     {badgeCounts[3]}
                   </span>
                 </div>
@@ -125,11 +125,11 @@ export function ProjectOverviewModal({
 
           {/* Screenshot-218 fields, read-only */}
           <Card title={t.sections.general}>
-            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <dl className="grid grid-cols-2 sm:grid-cols-4 gap-3 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3.5">
               <Info
                 label={t.code || "Project Code"}
                 value={
-                  <span className="inline-flex items-center gap-1.5 font-mono font-bold text-[#3c6ee6] tracking-wider text-sm bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+                  <span className="inline-flex items-center gap-1.5 font-mono font-black text-loop-cream tracking-wider text-sm bg-loop-navy px-3 py-1 rounded-full">
                     {project.code}
                   </span>
                 }
@@ -155,15 +155,15 @@ export function ProjectOverviewModal({
               </div>
               {project.latitude != null && project.longitude != null ? (
                 /* Map disabled until the Google address API key lands. */
-                <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-6 text-center">
-                  <p className="text-sm font-semibold text-gray-500">{tCard.mapPending}</p>
+                <div className="rounded-[28px] border-2 border-dashed border-loop-cream-dim bg-white/50 px-4 py-10 text-center">
+                  <p className="text-sm font-bold text-loop-ink-soft">{tCard.mapPending}</p>
                 </div>
               ) : null}
             </div>
           </Card>
 
           <Card title={t.sections.pricing}>
-            <dl className="grid grid-cols-3 gap-3">
+            <dl className="grid grid-cols-3 gap-3 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3.5">
               <Info label={t.pricing.units} value={project.unit || "—"} />
               <Info label={t.pricing.pricePer} value={project.price_per != null ? `€ ${project.price_per}` : "—"} />
               <Info label={t.pricing.eurPerHour} value={project.eur_per_hour != null ? `€ ${project.eur_per_hour}` : "—"} />
@@ -171,7 +171,7 @@ export function ProjectOverviewModal({
           </Card>
 
           <Card title={t.sections.dates}>
-            <dl className="grid grid-cols-3 gap-3">
+            <dl className="grid grid-cols-3 gap-3 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3.5">
               <Info label={t.dates.startDate} value={project.start_date ? prettyDate(project.start_date, locale) : "—"} />
               <Info label={t.dates.endDate} value={project.end_date ? prettyDate(project.end_date, locale) : "—"} />
               <Info label={t.dates.reminder} value={project.reminder_date ? prettyDate(project.reminder_date, locale) : "—"} />
@@ -180,13 +180,13 @@ export function ProjectOverviewModal({
 
           <Card title={t.sections.schedule}>
             <div className="flex items-center justify-between gap-3 mb-3">
-              <span className="text-sm font-medium">{t.schedule.timecalculation}</span>
+              <span className="loop-display text-lg">{t.schedule.timecalculation}</span>
               <Pill tone={project.schedule?.timecalculation ? "green" : "gray"}>
                 {project.schedule?.timecalculation ? "✓" : "—"}
               </Pill>
             </div>
             {windows.length === 0 && breaks.length === 0 ? (
-              <p className="text-sm text-gray-400">—</p>
+              <p className="text-sm text-loop-ink-soft/70">—</p>
             ) : (
               <div className="space-y-2">
                 {DAY_KEYS.map((day) => {
@@ -194,12 +194,12 @@ export function ProjectOverviewModal({
                   const dayBreaks = breaks.filter((r) => r.day === day && r.start && r.end);
                   if (dayWindows.length === 0 && dayBreaks.length === 0) return null;
                   return (
-                    <div key={day} className="flex flex-wrap items-baseline justify-between gap-2 text-sm border-b border-gray-100 pb-1.5">
-                      <span className="font-semibold">{t.schedule.days[day]}</span>
-                      <span className="text-gray-600 tabular-nums">
+                    <div key={day} className="flex flex-wrap items-center justify-between gap-2 text-sm rounded-2xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-2.5">
+                      <span className="font-extrabold">{t.schedule.days[day]}</span>
+                      <span className="text-loop-ink-soft tabular-nums">
                         {dayWindows.map((r) => `${prettyTime(r.start, locale)}–${prettyTime(r.end, locale)}`).join(", ")}
                         {dayBreaks.length > 0 && (
-                          <span className="text-gray-400"> · {t.schedule.breaksTitle}: {dayBreaks.map((r) => `${prettyTime(r.start, locale)}–${prettyTime(r.end, locale)}`).join(", ")}</span>
+                          <span className="text-loop-ink-soft/70"> · {t.schedule.breaksTitle}: {dayBreaks.map((r) => `${prettyTime(r.start, locale)}–${prettyTime(r.end, locale)}`).join(", ")}</span>
                         )}
                       </span>
                     </div>
@@ -212,17 +212,17 @@ export function ProjectOverviewModal({
           {/* Members */}
           <Card title={t.people.title}>
             {members.length === 0 && (formerMembers?.length ?? 0) === 0 ? (
-              <p className="text-sm text-gray-400">{tCard.noMembers}</p>
+              <p className="text-sm text-loop-ink-soft/70">{tCard.noMembers}</p>
             ) : (
               <div className="space-y-5">
                 {members.length > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 mb-2">{t.people.current}</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60 mb-2.5">{t.people.current}</p>
                     <div className="flex flex-wrap gap-3">
                       {members.map((m) => (
-                        <span key={m.id} className="inline-flex items-center gap-2 bg-gray-50 rounded-full pl-1 pr-3 py-1 border border-gray-200/80">
+                        <span key={m.id} className="inline-flex items-center gap-2 bg-loop-cream-dim/40 rounded-full pl-1 pr-3 py-1 border border-loop-cream-dim">
                           <Avatar src={m.avatarUrl} name={m.name} size={28} />
-                          <span className="text-sm font-medium">{m.name}</span>
+                          <span className="text-sm font-extrabold">{m.name}</span>
                         </span>
                       ))}
                     </div>
@@ -230,12 +230,12 @@ export function ProjectOverviewModal({
                 )}
                 {(formerMembers?.length ?? 0) > 0 && (
                   <div>
-                    <p className="text-xs font-semibold text-gray-500 mb-2">{t.people.past}</p>
+                    <p className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60 mb-2.5">{t.people.past}</p>
                     <div className="flex flex-wrap gap-3 opacity-70">
                       {formerMembers!.map((m) => (
-                        <span key={m.id} className="inline-flex items-center gap-2 bg-gray-50 rounded-full pl-1 pr-3 py-1 border border-gray-200/80">
+                        <span key={m.id} className="inline-flex items-center gap-2 bg-loop-cream-dim/40 rounded-full pl-1 pr-3 py-1 border border-loop-cream-dim">
                           <Avatar src={m.avatarUrl} name={m.name} size={28} />
-                          <span className="text-sm font-medium">{m.name}</span>
+                          <span className="text-sm font-extrabold">{m.name}</span>
                         </span>
                       ))}
                     </div>
@@ -262,8 +262,8 @@ export function ProjectOverviewModal({
                   print: tCard.printQr,
                 }}
               />
-              <p className="text-xs text-gray-500 text-center max-w-xs break-all">{tCard.qrHint}</p>
-              <p className="text-xs text-gray-400 break-all">{projectDeepLink(project.id)}</p>
+              <p className="text-sm font-semibold text-loop-ink-soft text-center max-w-sm leading-relaxed">{tCard.qrHint}</p>
+              <p className="text-xs text-loop-ink-soft/70 break-all">{projectDeepLink(project.id)}</p>
             </div>
           </Card>
 

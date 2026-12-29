@@ -144,12 +144,12 @@ export function EmployeeDayEditModal({
           {row.entries.map((e) => {
             const isBusy = busy === e.id;
             return (
-              <li key={e.id} className="rounded-2xl border border-gray-200 p-3 flex flex-wrap items-end gap-3">
+              <li key={e.id} className="rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim p-4 flex flex-wrap items-end gap-3">
                 <div className="min-w-[120px] flex-1">
-                  <p className="text-xs font-semibold text-gray-500">{t.editDay.types[e.type]}</p>
-                  <p className="text-sm font-medium truncate">{e.projectName ?? "—"}</p>
+                  <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{t.editDay.types[e.type]}</p>
+                  <p className="text-[15px] font-extrabold truncate mt-0.5">{e.projectName ?? "—"}</p>
                 </div>
-                <label className="text-xs font-semibold text-gray-600">
+                <label className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/60">
                   {t.table.start}
                   <input
                     type="time"
@@ -158,7 +158,7 @@ export function EmployeeDayEditModal({
                     className={`${inputClass} mt-1 w-28`}
                   />
                 </label>
-                <label className="text-xs font-semibold text-gray-600">
+                <label className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/60">
                   {t.table.end}
                   <input
                     type="time"
@@ -193,10 +193,10 @@ export function EmployeeDayEditModal({
         </ul>
 
         {shiftId && (
-          <div className="rounded-2xl border border-dashed border-gray-300 p-3 space-y-3">
-            <p className="text-xs font-semibold text-gray-600">{t.editDay.addSegment}</p>
+          <div className="rounded-[28px] border-2 border-dashed border-loop-mustard bg-loop-mustard/15 p-4 space-y-3">
+            <p className="loop-display text-lg">{t.editDay.addSegment}</p>
             <div className="flex flex-wrap items-end gap-3">
-              <label className="text-xs font-semibold text-gray-600">
+              <label className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/60">
                 {t.editDay.type}
                 <select
                   value={segment.type}
@@ -210,7 +210,7 @@ export function EmployeeDayEditModal({
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-semibold text-gray-600 min-w-[140px] flex-1">
+              <label className="text-xs font-semibold text-loop-ink-soft min-w-[140px] flex-1">
                 {t.editDay.project}
                 <select
                   value={segment.projectId}
@@ -225,11 +225,11 @@ export function EmployeeDayEditModal({
                   ))}
                 </select>
               </label>
-              <label className="text-xs font-semibold text-gray-600">
+              <label className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/60">
                 {t.table.start}
                 <input type="time" value={segment.start} onChange={(ev) => setSegment({ ...segment, start: ev.target.value })} className={`${inputClass} mt-1 w-28`} />
               </label>
-              <label className="text-xs font-semibold text-gray-600">
+              <label className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/60">
                 {t.table.end}
                 <input type="time" value={segment.end} onChange={(ev) => setSegment({ ...segment, end: ev.target.value })} className={`${inputClass} mt-1 w-28`} />
               </label>

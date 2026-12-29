@@ -11,17 +11,17 @@ import { Avatar, Card, Pill, type Tone } from "../../components/ui";
 /** Account status → pill tone for the profile header. */
 const STATUS_TONE: Record<string, Tone> = {
   active: "green",
-  deactivated: "red",
-  pending_approval: "orange",
-  pending_verification: "orange",
-  invited: "blue",
+  deactivated: "coral",
+  pending_approval: "mustard",
+  pending_verification: "mustard",
+  invited: "sky",
 };
 
 function Info({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-semibold text-gray-500">{label}</dt>
-      <dd className="text-sm font-medium text-gray-900 break-words">{value ?? "—"}</dd>
+      <dt className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{label}</dt>
+      <dd className="text-[15px] font-bold text-loop-navy break-words mt-1">{value ?? "—"}</dd>
     </div>
   );
 }
@@ -46,7 +46,7 @@ export function EmployeeDetailView({ user }: { user: UserRow }) {
       <nav aria-label={dict.dashboard.ui.breadcrumb}>
         <Link
           href={listHref}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-white/60 hover:text-white focus-visible:text-white transition"
+          className="admin-focus inline-flex min-h-11 items-center gap-1.5 rounded-full bg-white/10 px-4 text-sm font-extrabold text-loop-cream/85 hover:bg-loop-orange hover:text-loop-navy focus-visible:bg-loop-orange focus-visible:text-loop-navy transition"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
             <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -56,20 +56,22 @@ export function EmployeeDetailView({ user }: { user: UserRow }) {
       </nav>
 
       {/* Profile header: the person first, the timesheet follows next. */}
-      <Card>
-        <div className="flex flex-wrap items-center gap-5">
+      <Card className="relative overflow-hidden">
+        <span aria-hidden="true" className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full border-[24px] border-loop-sky/40" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-4 -bottom-28 h-48 w-48 rounded-full border-[18px] border-dashed border-loop-mustard/50" />
+        <div className="relative flex flex-wrap items-center gap-5">
           <Avatar name={name} src={user.avatarUrl ?? undefined} size={88} />
           <div className="min-w-0">
-            <h1 className="text-2xl font-bold tracking-tight truncate">{name}</h1>
-            <p className="text-sm text-gray-500 mt-1">
+            <h1 className="loop-display text-4xl sm:text-5xl truncate">{name}</h1>
+            <p className="text-[15px] font-bold text-loop-ink-soft mt-2">
               {user.personnel_number ? `#${user.personnel_number}` : null}
               {jobTitle ? ` · ${jobTitle}` : ""}
             </p>
-            <div className="mt-2 flex flex-wrap items-center gap-2">
-              <Pill tone={STATUS_TONE[user.status] ?? "gray"}>{t.accountStatuses[user.status]}</Pill>
+            <div className="mt-3.5 flex flex-wrap items-center gap-2">
+              <Pill dot tone={STATUS_TONE[user.status] ?? "navy"}>{t.accountStatuses[user.status]}</Pill>
               {wtDef && (
                 <span
-                  className="text-[11px] font-bold px-2.5 py-1 rounded-full"
+                  className="text-[11px] font-black uppercase tracking-[0.06em] px-3 py-1.5 rounded-full"
                   style={{ color: wtDef.color, backgroundColor: `color-mix(in srgb, ${wtDef.color} 12%, white)` }}
                 >
                   {wtDef.name}
@@ -79,7 +81,7 @@ export function EmployeeDetailView({ user }: { user: UserRow }) {
           </div>
         </div>
 
-        <dl className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 mt-6 pt-6 border-t border-gray-100">
+        <dl className="relative grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3 mt-7 pt-6 border-t-2 border-loop-cream-dim/70 [&>div]:rounded-3xl [&>div]:bg-white/70 [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3.5">
           <Info label={t.fields.email} value={user.email || "—"} />
           <Info label={t.fields.phone} value={user.phone || "—"} />
           <Info label={t.fields.address} value={user.address || "—"} />

@@ -22,7 +22,14 @@ import {
 } from "../components/ui";
 import { useBadges, useLiveRefresh } from "../components/Providers";
 
-const TYPE_TONE: Record<LeaveType, Tone> = { vacation: "orange", sick: "purple", overtime_compensation: "blue" };
+const TYPE_TONE: Record<LeaveType, Tone> = { vacation: "mustard", sick: "coral", overtime_compensation: "sky" };
+
+/** Tab tiles: pending waits in mustard, approved is green, rejected coral. */
+const TAB_FILL: Record<Tab, { dot: string; darkText: boolean }> = {
+  pending: { dot: "#e9b44c", darkText: true },
+  approved: { dot: "#0e7c4a", darkText: false },
+  rejected: { dot: "#c93b3b", darkText: false },
+};
 type Tab = "pending" | "approved" | "rejected";
 
 const day = (iso: string) => iso.slice(0, 10);
@@ -79,11 +86,21 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
 
   return (
     <div className="space-y-7 animate-fade-in">
-      <PageHeader title={t.title} subtitle={t.subtitle} />
+      <PageHeader tone="mustard" title={t.title} subtitle={t.subtitle} />
 
       <div role="group" aria-label={t.title} className="grid grid-cols-3 gap-2.5 sm:gap-3">
         {(["pending", "approved", "rejected"] as const).map((key) => (
-          <StatTile key={key} label={t.tabs[key]} value={countFor(key)} active={tab === key} onClick={() => setTab(key)} />
+          <StatTile
+            key={key}
+            label={t.tabs[key]}
+            value={countFor(key)}
+            dot={TAB_FILL[key].dot}
+            filled
+            darkText={TAB_FILL[key].darkText}
+            attention={key === "pending" && countFor(key) > 0}
+            active={tab === key}
+            onClick={() => setTab(key)}
+          />
         ))}
       </div>
       <div className="flex justify-end">
@@ -91,7 +108,7 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
           value={typeFilter}
           onChange={(e) => setTypeFilter(e.target.value as LeaveType | "all")}
           aria-label={t.allTypes}
-          className={`${inputClass} border-transparent w-full sm:w-56`}
+          className={`${inputClass} !rounded-full border-transparent shadow-[0_10px_26px_rgba(8,26,42,0.25)] w-full sm:w-64`}
         >
           <option value="all">{t.allTypes}</option>
           {(["vacation", "sick", "overtime_compensation"] as const).map((type) => (
@@ -102,10 +119,10 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
         </select>
       </div>
 
-      {hasMore && <p className="text-xs text-white/50">{t.truncated}</p>}
+      {hasMore && <p className="text-xs font-bold text-loop-cream/60">{t.truncated}</p>}
 
       {visible.length === 0 ? (
-        <p className="py-16 text-center text-white/60 bg-white/5 rounded-2xl border border-white/10">{t.empty}</p>
+        <p className="py-16 px-6 text-center font-bold text-loop-cream/70 bg-white/5 rounded-[28px] border-2 border-dashed border-white/15">{t.empty}</p>
       ) : (
         <ul className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {visible.map((r) => {
@@ -116,62 +133,66 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
             ).length;
 
             return (
-              <li key={r.id} className="bg-white text-gray-900 rounded-2xl border border-gray-200/80 p-5 shadow-[0_6px_18px_rgba(11,18,28,0.10)] flex flex-col gap-4">
+              <li key={r.id} className="bg-loop-cream text-loop-navy rounded-[28px] ring-1 ring-loop-cream-dim p-5 sm:p-6 shadow-[0_14px_36px_rgba(8,26,42,0.18)] flex flex-col gap-4">
                 <div className="flex items-start gap-3">
                   <Avatar name={name} src={r.user?.avatarUrl ?? undefined} size={48} />
                   <div className="flex-1 min-w-0">
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         href={`/${locale}/dashboard/employees/${r.user_id}`}
-                        className="font-bold truncate hover:text-[#3c6ee6] transition"
+                        className="loop-display text-xl truncate hover:text-loop-orange-deep transition"
                       >
                         {name}
                       </Link>
                       <Pill tone={TYPE_TONE[r.type]}>{t.types[r.type]}</Pill>
                     </div>
-                    <p className="text-xs text-gray-500 mt-0.5">{interpolate(t.submitted, { date: fmt(r.created_at) })}</p>
+                    <p className="text-[13px] font-semibold text-loop-ink-soft mt-1">{interpolate(t.submitted, { date: fmt(r.created_at) })}</p>
                   </div>
                 </div>
 
-                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
-                  <dt className="text-gray-500">{t.period}</dt>
-                  <dd className="font-semibold">
-                    {fmt(r.start_date)}
-                    {day(r.end_date) !== day(r.start_date) && <> – {fmt(r.end_date)}</>}{" "}
-                    <span className="text-gray-500 font-normal">({days === 1 ? t.dayOne : interpolate(t.days, { count: days })})</span>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2.5 text-sm rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5 [&>dt]:text-xs [&>dt]:font-extrabold [&>dt]:uppercase [&>dt]:tracking-[0.08em] [&>dt]:text-loop-navy/60 [&>dt]:pt-0.5 [&>dd]:font-semibold">
+                  <dt className="text-xs font-extrabold uppercase tracking-[0.08em] text-loop-navy/60 pt-1">{t.period}</dt>
+                  <dd className="font-extrabold text-[15px] flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    <span>
+                      {fmt(r.start_date)}
+                      {day(r.end_date) !== day(r.start_date) && <> – {fmt(r.end_date)}</>}
+                    </span>
+                    <span className="rounded-full bg-loop-navy px-2.5 py-0.5 text-[11px] font-black text-loop-cream">
+                      {days === 1 ? t.dayOne : interpolate(t.days, { count: days })}
+                    </span>
                   </dd>
                   {r.reason && (
                     <>
-                      <dt className="text-gray-500">{t.note}</dt>
+                      <dt className="text-loop-ink-soft">{t.note}</dt>
                       <dd>{r.reason}</dd>
                     </>
                   )}
                   {r.decision_note && (
                     <>
-                      <dt className="text-gray-500">{t.decisionNote}</dt>
+                      <dt className="text-loop-ink-soft">{t.decisionNote}</dt>
                       <dd>{r.decision_note}</dd>
                     </>
                   )}
                   {r.status === "cancelled" && (
                     <>
-                      <dt className="text-gray-500" />
-                      <dd className="text-gray-500">{t.cancelledByEmployee}</dd>
+                      <dt className="text-loop-ink-soft" />
+                      <dd className="text-loop-ink-soft">{t.cancelledByEmployee}</dd>
                     </>
                   )}
                 </dl>
 
                 {r.status === "pending" && overlapCount > 0 && (
-                  <p className="text-xs font-medium text-[#b46c1f] bg-[#d68936]/10 rounded-lg px-3 py-2">
+                  <p className="text-sm font-bold text-loop-navy bg-loop-mustard rounded-2xl px-4 py-3">
                     ⚠ {interpolate(t.overlap, { count: overlapCount })}
                   </p>
                 )}
 
                 {r.status === "pending" && (
                   <div className="grid grid-cols-2 gap-3 mt-auto">
-                    <button type="button" disabled={busyId === r.id} onClick={() => setRejecting(r)} className={buttonClass.secondary}>
+                    <button type="button" disabled={busyId === r.id} onClick={() => setRejecting(r)} className={`${buttonClass.quiet} !text-loop-coral`}>
                       {t.reject}
                     </button>
-                    <button type="button" disabled={busyId === r.id} onClick={() => decide(r, "approve")} className={buttonClass.primary}>
+                    <button type="button" disabled={busyId === r.id} onClick={() => decide(r, "approve")} className={buttonClass.success}>
                       {t.approve}
                     </button>
                   </div>
@@ -190,7 +211,7 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
             )}
           </Field>
           <div className="grid grid-cols-2 gap-3">
-            <button type="button" onClick={() => setRejecting(null)} className={buttonClass.secondary}>
+            <button type="button" onClick={() => setRejecting(null)} className={buttonClass.quiet}>
               {ui.cancel}
             </button>
             <button type="submit" disabled={busyId !== null} className={buttonClass.danger}>

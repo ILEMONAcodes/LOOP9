@@ -199,18 +199,18 @@ export function EmployeeEditModal({
           </Field>
         </div>
         <div className="pt-1">
-          <label className="flex items-center gap-2.5 cursor-pointer text-xs font-semibold text-gray-700">
+          <label className="flex min-h-11 items-center gap-3 cursor-pointer rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3 text-sm font-bold text-loop-navy">
             <input
               type="checkbox"
               checked={form.driverLicense}
               onChange={(e) => update({ driverLicense: e.target.checked })}
-              className="w-4 h-4 rounded text-[#3c6ee6] focus:ring-[#3c6ee6] cursor-pointer"
+              className="h-5 w-5 shrink-0 rounded-md accent-[#0e7c4a] focus:ring-loop-orange cursor-pointer"
             />
             <span>{pm.driverLicense}</span>
           </label>
         </div>
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1 inline-flex items-center justify-center gap-2`}>

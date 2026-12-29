@@ -77,32 +77,32 @@ export function CostRatesModal({
   return (
     <Modal open onClose={onClose} closeLabel={ui.close} title={`${t.title} · ${name}`} maxWidth="max-w-lg">
       <div className="space-y-5">
-        <p className="text-xs text-gray-500 text-center -mt-3">{t.hint}</p>
+        <p className="text-sm font-semibold text-loop-ink-soft -mt-3 leading-relaxed">{t.hint}</p>
         {rates === null ? (
-          <p className="text-sm text-gray-500">{dict.common.loading}</p>
+          <p className="py-8 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
         ) : rates.length === 0 ? (
-          <p className="text-sm text-[#b46c1f] bg-[#d68936]/12 rounded-lg px-3 py-2">{t.none}</p>
+          <p className="text-sm font-bold text-loop-navy bg-loop-mustard rounded-2xl px-4 py-3">{t.none}</p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="space-y-2.5">
             {rates.map((r) => (
-              <li key={r.id} className="py-2 flex items-center gap-3">
+              <li key={r.id} className="flex items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3">
                 <div className="flex-1 min-w-0 text-sm">
                   <p className="font-semibold">
                     {t.labor} {money.format(Number(r.labor_rate_per_hour))} · {t.travel} {money.format(Number(r.travel_rate_per_hour))}
                   </p>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-loop-ink-soft">
                     {fmt(r.valid_from)} – {r.valid_to ? fmt(r.valid_to) : t.openEnded}
                   </p>
                 </div>
-                <button type="button" onClick={() => edit(r)} aria-label={ui.edit} className={`${buttonClass.secondary} px-3`}>
+                <button type="button" onClick={() => edit(r)} aria-label={ui.edit} className={`${buttonClass.quiet} !px-3.5`}>
                   {icons.pencil}
                 </button>
               </li>
             ))}
           </ul>
         )}
-        <form onSubmit={submit} className="space-y-3 border-t border-gray-100 pt-4">
-          <p className="text-xs font-semibold text-gray-600">{editingId ? t.editRate : t.newRate}</p>
+        <form onSubmit={submit} className="space-y-3 border-t-2 border-loop-cream-dim/70 pt-5">
+          <p className="loop-display text-lg">{editingId ? t.editRate : t.newRate}</p>
           <div className="grid grid-cols-1 min-[420px]:grid-cols-2 gap-3">
             <Field label={`${t.labor} (€/h)`}>
               {(id) => <input id={id} required inputMode="decimal" value={form.labor} onChange={(e) => setForm({ ...form, labor: e.target.value })} className={inputClass} />}
@@ -125,7 +125,7 @@ export function CostRatesModal({
                   setEditingId(null);
                   setForm(EMPTY);
                 }}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>

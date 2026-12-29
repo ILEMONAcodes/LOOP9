@@ -151,7 +151,7 @@ export function ProjectLeafletMap({
     .pulse-dot {
       width: 16px;
       height: 16px;
-      background: #3c6ee6;
+      background: #e85d26;
       border: 3px solid #ffffff;
       border-radius: 50%;
       box-shadow: 0 3px 8px rgba(0,0,0,0.35);
@@ -230,8 +230,8 @@ export function ProjectLeafletMap({
       if (!circle) {
         circle = L.circle([lat, lng], {
           radius: radius,
-          color: '#3c6ee6',
-          fillColor: '#3c6ee6',
+          color: '#e85d26',
+          fillColor: '#e85d26',
           fillOpacity: 0.18,
           weight: 2
         }).addTo(map);
@@ -286,13 +286,13 @@ export function ProjectLeafletMap({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder={searchPlaceholder}
-                className="w-full text-xs sm:text-sm h-9 px-3 rounded-lg border border-gray-300 bg-white shadow-xs focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30 focus:border-[#3c6ee6]"
+                className="w-full text-sm min-h-11 px-5 rounded-full border-2 border-loop-cream-dim bg-white font-semibold text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:ring-4 focus:ring-loop-orange/20 focus:border-loop-orange"
               />
               {searchQuery && (
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-loop-ink-soft/70 hover:text-loop-ink-soft text-xs"
                 >
                   ✕
                 </button>
@@ -301,7 +301,7 @@ export function ProjectLeafletMap({
             <button
               type="submit"
               disabled={searching || !searchQuery.trim()}
-              className="h-9 px-3 text-xs font-semibold rounded-lg bg-[#3c6ee6] text-white hover:bg-[#3460cc] transition-colors disabled:opacity-50 cursor-pointer shrink-0 flex items-center gap-1"
+              className="admin-focus min-h-11 px-5 text-sm font-extrabold rounded-full bg-loop-navy text-loop-cream hover:bg-loop-orange hover:text-loop-navy transition disabled:opacity-50 cursor-pointer shrink-0 flex items-center gap-1.5"
             >
               {searching ? (
                 <span className="animate-spin text-sm">⟳</span>
@@ -318,10 +318,10 @@ export function ProjectLeafletMap({
             type="button"
             onClick={handleLocateMe}
             disabled={locating}
-            className="h-9 px-3 text-xs font-semibold rounded-lg border border-gray-300 bg-white hover:bg-gray-50 text-gray-700 transition-colors shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
+            className="admin-focus min-h-11 px-5 text-sm font-extrabold rounded-full bg-loop-cream-dim hover:bg-loop-sky text-loop-navy transition shrink-0 flex items-center justify-center gap-1.5 cursor-pointer"
             title="Use current GPS position"
           >
-            <svg className="w-3.5 h-3.5 text-[#3c6ee6]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+            <svg className="w-3.5 h-3.5 text-loop-orange-deep" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-5.444-7-11a7 7 0 1114 0c0 5.556-7 11-7 11zm0-8.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z" />
             </svg>
             <span>{locating ? "Locating…" : "Current GPS"}</span>
@@ -330,12 +330,12 @@ export function ProjectLeafletMap({
       )}
 
       {searchError && (
-        <p className="text-xs text-red-600 font-medium px-1">{searchError}</p>
+        <p className="rounded-2xl bg-loop-coral/10 px-4 py-2.5 text-sm font-bold text-loop-coral">{searchError}</p>
       )}
 
       {/* Map Card */}
       <div
-        className="relative w-full rounded-xl overflow-hidden border border-gray-200/90 shadow-xs bg-gray-50"
+        className="relative w-full rounded-[28px] overflow-hidden ring-1 ring-loop-cream-dim bg-loop-cream-dim/40"
         style={{ height }}
       >
         <iframe
@@ -348,18 +348,18 @@ export function ProjectLeafletMap({
 
         {/* Floating coordinates badge */}
         {hasCoords ? (
-          <div className="absolute bottom-2 left-2 pointer-events-none z-10 bg-white/95 backdrop-blur-xs px-2.5 py-1.5 rounded-lg border border-gray-200/90 shadow-xs flex items-center gap-3 text-[11px] font-mono text-gray-700">
+          <div className="absolute bottom-3 left-3 pointer-events-none z-10 bg-loop-navy/90 backdrop-blur px-3.5 py-2 rounded-full shadow flex items-center gap-3 text-[11px] font-mono font-bold text-loop-cream">
             <span className="flex items-center gap-1">
-              <span className="w-2 h-2 rounded-full bg-[#3c6ee6]" />
+              <span className="w-2 h-2 rounded-full bg-loop-navy" />
               {numLat!.toFixed(6)}, {numLng!.toFixed(6)}
             </span>
-            <span className="text-gray-400">|</span>
-            <span className="font-sans font-medium text-gray-600">
+            <span className="text-loop-ink-soft/70">|</span>
+            <span className="font-sans font-medium text-loop-ink-soft">
               Radius: {numRadius}m
             </span>
           </div>
         ) : !readOnly ? (
-          <div className="absolute top-2 left-1/2 -translate-x-1/2 pointer-events-none z-10 bg-black/75 text-white text-xs px-3 py-1.5 rounded-full shadow-md backdrop-blur-xs">
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 pointer-events-none z-10 bg-loop-navy/90 text-loop-cream text-xs font-bold px-4 py-2 rounded-full shadow backdrop-blur">
             📍 Click map or search address to place pin
           </div>
         ) : null}

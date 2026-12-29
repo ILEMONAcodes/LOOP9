@@ -195,7 +195,7 @@ export function ProjectMaterialsModal({
         title={`${isDe ? "Materialverwaltung" : isZh ? "材料管理" : "Materials Management"} · ${project.name}`}
         maxWidth="max-w-5xl"
       >
-        <div className="space-y-6 text-gray-900">
+        <div className="space-y-6 text-loop-navy">
           {/* Top Row: Left (Search/Input + Green Dropdown Button) | Right (Employee Request Format) */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 items-center">
             {/* Top-Left: Input with Green Dropdown Button (Screenshot 221) */}
@@ -205,7 +205,7 @@ export function ProjectMaterialsModal({
                 placeholder={isDe ? "Material suchen oder eingeben..." : "Search or enter material..."}
                 value={newMaterialName}
                 onChange={(e) => setNewMaterialName(e.target.value)}
-                className="flex-1 h-11 px-4 rounded-xl bg-white border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0ead69] shadow-xs"
+                className="flex-1 min-h-11 px-5 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20"
               />
 
               {/* The Green Checkmark Dropdown Button (User requested: "the green mark should be the dropdown button in green") */}
@@ -214,7 +214,7 @@ export function ProjectMaterialsModal({
                   type="button"
                   onClick={() => setGreenDropdownOpen((v) => !v)}
                   title={isDe ? "Gelieferte Materialien anzeigen" : "View supplied materials"}
-                  className="h-11 px-3.5 rounded-xl bg-[#0ead69] hover:bg-[#0c9a5c] text-white flex items-center justify-center gap-1.5 shadow-sm transition active:scale-95 cursor-pointer font-bold text-xs"
+                  className="admin-focus min-h-11 px-5 rounded-full bg-loop-green hover:bg-[#0a6339] text-white flex items-center justify-center gap-1.5 shadow transition active:scale-95 cursor-pointer font-extrabold text-sm"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -226,9 +226,9 @@ export function ProjectMaterialsModal({
 
                 {/* Dropdown Menu of Supplied Materials */}
                 {greenDropdownOpen && (
-                  <div className="absolute left-0 sm:right-0 sm:left-auto top-12 z-30 w-64 bg-white rounded-2xl shadow-xl border border-gray-200 py-2 animate-in fade-in zoom-in-95 duration-100">
-                    <div className="px-3 py-1.5 border-b border-gray-100">
-                      <p className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                  <div className="absolute left-0 sm:right-0 sm:left-auto top-12 z-30 w-64 bg-white rounded-3xl shadow-[0_20px_44px_rgba(8,26,42,0.28)] ring-1 ring-loop-cream-dim p-2 animate-fade-in">
+                    <div className="px-3 py-1.5 border-b border-loop-cream-dim">
+                      <p className="text-[10px] font-bold text-loop-ink-soft/70 uppercase tracking-wider">
                         {isDe ? "Gelieferte Materialien" : "Supplied Materials"} ({suppliedMaterials.length})
                       </p>
                     </div>
@@ -242,10 +242,10 @@ export function ProjectMaterialsModal({
                             setFilterMaterial(mat);
                             setGreenDropdownOpen(false);
                           }}
-                          className="w-full text-left px-3.5 py-2 text-xs font-semibold text-gray-800 hover:bg-emerald-50 hover:text-emerald-800 flex items-center justify-between transition cursor-pointer"
+                          className="admin-focus w-full min-h-11 text-left px-3.5 rounded-full text-sm font-bold text-loop-navy hover:bg-loop-sky flex items-center justify-between transition cursor-pointer"
                         >
                           <span className="truncate">{mat}</span>
-                          <span className="text-[10px] text-emerald-600 font-bold ml-2">✓</span>
+                          <span className="text-[10px] text-loop-green font-bold ml-2">✓</span>
                         </button>
                       ))}
                     </div>
@@ -255,8 +255,8 @@ export function ProjectMaterialsModal({
             </div>
 
             {/* Top-Right: Material Requests Status */}
-            <div className="flex items-center gap-2 bg-white p-3 rounded-xl border border-gray-200 shadow-xs">
-              <div className="w-full text-center py-0.5 text-xs text-gray-400 font-medium">
+            <div className="flex items-center gap-2 bg-white/70 p-3 rounded-3xl ring-1 ring-loop-cream-dim">
+              <div className="w-full text-center py-0.5 text-xs text-loop-ink-soft/70 font-medium">
                 {isDe
                   ? "Keine offenen Materialanfragen"
                   : isZh
@@ -269,13 +269,13 @@ export function ProjectMaterialsModal({
           {/* Row 2: Delete dropdown + Delete Icon | Add Inputs | Material Filter Dropdown */}
           <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr_auto] gap-3 items-center">
             {/* Delete Dropdown + Delete Icon (Screenshot 221 Row 2 Left) */}
-            <div className="flex items-center gap-1.5 bg-white p-1 rounded-xl border border-gray-200">
+            <div className="flex items-center gap-1.5 bg-white/70 p-1.5 rounded-full ring-1 ring-loop-cream-dim">
               <button
                 type="button"
                 disabled={!materialToDelete}
                 onClick={() => setConfirmDeleteOpen(true)}
                 title={isDe ? "Material löschen" : "Delete material"}
-                className="w-9 h-9 rounded-lg bg-[#d01414] hover:bg-[#b01010] disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow-xs transition active:scale-95 cursor-pointer"
+                className="admin-focus w-11 h-11 rounded-full bg-loop-coral hover:bg-[#a92f2f] disabled:opacity-30 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow transition active:scale-95 cursor-pointer"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -284,7 +284,7 @@ export function ProjectMaterialsModal({
               <select
                 value={materialToDelete}
                 onChange={(e) => setMaterialToDelete(e.target.value)}
-                className="h-9 px-2 pr-7 rounded-lg bg-gray-50 border border-gray-200 text-xs font-semibold text-gray-700 focus:outline-none focus:ring-1 focus:ring-red-400 cursor-pointer"
+                className="min-h-11 px-3.5 pr-8 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange cursor-pointer"
               >
                 <option value="">{isDe ? "Löschen..." : "Delete..."}</option>
                 {suppliedMaterials.map((m) => (
@@ -300,7 +300,7 @@ export function ProjectMaterialsModal({
               <select
                 value={newMaterialName}
                 onChange={(e) => setNewMaterialName(e.target.value)}
-                className="flex-1 min-w-28 h-10 px-3 rounded-xl bg-white border border-gray-300 text-xs font-medium text-gray-800 focus:outline-none focus:border-[#0ead69] cursor-pointer"
+                className="flex-1 min-w-28 min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold text-loop-navy focus:outline-none focus:border-loop-orange cursor-pointer"
               >
                 <option value="">{isDe ? "Material wählen..." : "Choose material..."}</option>
                 {suppliedMaterials.map((m) => (
@@ -315,7 +315,7 @@ export function ProjectMaterialsModal({
                 placeholder={isDe ? "Art.-Nr." : "Item No."}
                 value={newMaterialSku}
                 onChange={(e) => setNewMaterialSku(e.target.value)}
-                className="w-24 h-10 px-2.5 rounded-xl bg-white border border-gray-300 text-xs font-medium focus:outline-none focus:border-[#0ead69]"
+                className="w-24 min-h-11 px-3.5 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold focus:outline-none focus:border-loop-orange"
               />
 
               <input
@@ -325,13 +325,13 @@ export function ProjectMaterialsModal({
                 min="0"
                 value={newMaterialQty}
                 onChange={(e) => setNewMaterialQty(e.target.value)}
-                className="w-16 h-10 px-2 rounded-xl bg-white border border-gray-300 text-xs font-medium text-center focus:outline-none focus:border-[#0ead69]"
+                className="w-16 min-h-11 px-2 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold text-center focus:outline-none focus:border-loop-orange"
               />
 
               <select
                 value={newMaterialUnit}
                 onChange={(e) => setNewMaterialUnit(e.target.value)}
-                className="w-20 h-10 px-2 rounded-xl bg-white border border-gray-300 text-xs font-medium focus:outline-none focus:border-[#0ead69] cursor-pointer"
+                className="w-20 min-h-11 px-3 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold focus:outline-none focus:border-loop-orange cursor-pointer"
               >
                 {DEFAULT_UNITS.map((u) => (
                   <option key={u} value={u}>
@@ -344,7 +344,7 @@ export function ProjectMaterialsModal({
                 type="submit"
                 disabled={!newMaterialName.trim()}
                 title={isDe ? "Hinzufügen" : "Add"}
-                className="w-10 h-10 rounded-xl bg-[#0ead69] hover:bg-[#0c9a5c] disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow-sm transition active:scale-95 cursor-pointer font-bold"
+                className="admin-focus w-11 h-11 rounded-full bg-loop-green hover:bg-[#0a6339] disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow transition active:scale-95 cursor-pointer font-bold"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -357,7 +357,7 @@ export function ProjectMaterialsModal({
               <select
                 value={filterMaterial}
                 onChange={(e) => setFilterMaterial(e.target.value)}
-                className="h-10 px-3.5 pr-8 rounded-xl bg-white border border-gray-300 text-xs font-bold text-gray-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30 cursor-pointer"
+                className="min-h-11 px-4 pr-9 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-extrabold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
               >
                 {filterOptions.map((opt) => (
                   <option key={opt} value={opt}>
@@ -369,49 +369,49 @@ export function ProjectMaterialsModal({
           </div>
 
           {/* Table Section: Clean, spacious columns matching Screenshot 221 */}
-          <div className="bg-white rounded-2xl border border-gray-300 overflow-hidden shadow-xs">
+          <div className="bg-white/70 rounded-[28px] ring-1 ring-loop-cream-dim overflow-hidden">
             <div className="overflow-x-auto">
-              <table className="w-full text-left text-xs border-collapse">
+              <table className="w-full text-left text-sm border-collapse">
                 <thead>
-                  <tr className="bg-[#f9fafb] border-b border-gray-300 font-bold text-gray-700">
-                    <th className="py-3.5 px-4 border-r border-gray-300">{isDe ? "Vorname" : "First Name"}</th>
-                    <th className="py-3.5 px-4 border-r border-gray-300">{isDe ? "Name" : "Last Name"}</th>
-                    <th className="py-3.5 px-4 border-r border-gray-300">{isDe ? "Material" : "Material"}</th>
-                    <th className="py-3.5 px-4 border-r border-gray-300 text-center">{isDe ? "Art.-Nr" : "Item No"}</th>
-                    <th className="py-3.5 px-4 border-r border-gray-300 text-center">{isDe ? "Anzahl" : "Quantity"}</th>
-                    <th className="py-3.5 px-4 border-r border-gray-300 text-center">{isDe ? "Einheit" : "Unit"}</th>
-                    <th className="py-3.5 px-4 text-center">{isDe ? "Datum" : "Date"}</th>
+                  <tr className="bg-loop-navy text-loop-cream text-[11px] uppercase tracking-[0.08em]">
+                    <th className="py-3.5 px-4 font-black">{isDe ? "Vorname" : "First Name"}</th>
+                    <th className="py-3.5 px-4 font-black">{isDe ? "Name" : "Last Name"}</th>
+                    <th className="py-3.5 px-4 font-black">{isDe ? "Material" : "Material"}</th>
+                    <th className="py-3.5 px-4 text-center font-black">{isDe ? "Art.-Nr" : "Item No"}</th>
+                    <th className="py-3.5 px-4 text-center font-black">{isDe ? "Anzahl" : "Quantity"}</th>
+                    <th className="py-3.5 px-4 text-center font-black">{isDe ? "Einheit" : "Unit"}</th>
+                    <th className="py-3.5 px-4 text-center font-black">{isDe ? "Datum" : "Date"}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-200">
+                <tbody className="divide-y-2 divide-loop-cream-dim/60">
                   {displayedRows.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-12 text-center text-gray-400 font-medium">
+                      <td colSpan={7} className="py-12 text-center text-loop-ink-soft/70 font-medium">
                         {isDe ? "Keine Einträge für diese Auswahl vorhanden." : "No entries found for this selection."}
                       </td>
                     </tr>
                   ) : (
                     displayedRows.map((row) => (
-                      <tr key={row.id} className="hover:bg-blue-50/30 transition">
-                        <td className="py-3.5 px-4 border-r border-gray-200 font-medium text-gray-900">
+                      <tr key={row.id} className="hover:bg-loop-sky/30 transition">
+                        <td className="py-3.5 px-4 font-semibold text-loop-navy">
                           {row.firstName}
                         </td>
-                        <td className="py-3.5 px-4 border-r border-gray-200 font-medium text-gray-900">
+                        <td className="py-3.5 px-4 font-semibold text-loop-navy">
                           {row.lastName}
                         </td>
-                        <td className="py-3.5 px-4 border-r border-gray-200 font-bold text-gray-800">
+                        <td className="py-3.5 px-4 font-extrabold text-loop-navy">
                           {row.material}
                         </td>
-                        <td className="py-3.5 px-4 border-r border-gray-200 text-center font-mono text-gray-600">
+                        <td className="py-3.5 px-4 text-center font-mono font-semibold text-loop-ink-soft">
                           {row.sku}
                         </td>
-                        <td className="py-3.5 px-4 border-r border-gray-200 text-center font-bold text-gray-900 tabular-nums">
+                        <td className="py-3.5 px-4 text-center font-black text-loop-navy tabular-nums">
                           {row.quantity}
                         </td>
-                        <td className="py-3.5 px-4 border-r border-gray-200 text-center font-medium text-gray-600">
+                        <td className="py-3.5 px-4 border-r border-loop-cream-dim text-center font-medium text-loop-ink-soft">
                           {row.unit}
                         </td>
-                        <td className="py-3.5 px-4 text-center text-gray-500 tabular-nums">
+                        <td className="py-3.5 px-4 text-center text-loop-ink-soft tabular-nums">
                           {row.date}
                         </td>
                       </tr>
@@ -424,7 +424,7 @@ export function ProjectMaterialsModal({
 
           {/* Close button */}
           <div className="pt-2">
-            <button type="button" onClick={onClose} className={`${buttonClass.secondary} w-full`}>
+            <button type="button" onClick={onClose} className={`${buttonClass.quiet} w-full`}>
               {ui.close}
             </button>
           </div>
@@ -441,30 +441,30 @@ export function ProjectMaterialsModal({
           maxWidth="max-w-sm"
         >
           <div className="space-y-4 text-center">
-            <div className="w-12 h-12 mx-auto rounded-full bg-red-100 text-red-600 flex items-center justify-center">
+            <div className="w-12 h-12 mx-auto rounded-full bg-loop-coral/15 text-loop-coral flex items-center justify-center">
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
               </svg>
             </div>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-loop-ink-soft">
               {isDe ? (
-                <>Möchten Sie das Material <strong className="text-gray-900 font-bold">&quot;{materialToDelete}&quot;</strong> wirklich für dieses Projekt löschen?</>
+                <>Möchten Sie das Material <strong className="text-loop-navy font-bold">&quot;{materialToDelete}&quot;</strong> wirklich für dieses Projekt löschen?</>
               ) : (
-                <>Are you sure you want to delete <strong className="text-gray-900 font-bold">&quot;{materialToDelete}&quot;</strong> for this project?</>
+                <>Are you sure you want to delete <strong className="text-loop-navy font-bold">&quot;{materialToDelete}&quot;</strong> for this project?</>
               )}
             </p>
             <div className="flex gap-2 justify-end pt-2">
               <button
                 type="button"
                 onClick={() => setConfirmDeleteOpen(false)}
-                className={`${buttonClass.secondary} flex-1`}
+                className={`${buttonClass.quiet} flex-1`}
               >
                 {ui.cancel}
               </button>
               <button
                 type="button"
                 onClick={confirmDeleteMaterial}
-                className="flex-1 min-h-11 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow transition active:scale-95 cursor-pointer"
+                className="admin-focus flex-1 min-h-11 px-4 rounded-full bg-loop-coral hover:bg-[#a92f2f] text-white font-extrabold text-sm shadow transition active:scale-95 cursor-pointer"
               >
                 {isDe ? "Löschen" : "Delete"}
               </button>

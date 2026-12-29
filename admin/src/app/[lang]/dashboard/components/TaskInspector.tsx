@@ -315,29 +315,29 @@ export function TaskInspector({
 
   return (
     <>
-      <div className="w-full bg-[#f8f9fa] rounded-3xl p-4 sm:p-7 space-y-6 text-gray-900 border border-gray-200 shadow-sm">
+      <div className="w-full bg-loop-cream rounded-[28px] sm:rounded-[32px] p-4 sm:p-7 space-y-6 text-loop-navy ring-1 ring-loop-cream-dim shadow-[0_18px_44px_rgba(8,26,42,0.3)]">
         {/* Top Header: Selected Date & Day of Week as Header + Date Range Dropdown */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-gray-200">
+        <div className="flex flex-wrap items-center justify-between gap-4 pb-5 border-b-2 border-loop-cream-dim/70">
           <div>
-            <h2 className="text-base sm:text-xl font-extrabold text-gray-900 tracking-tight">
+            <h2 className="loop-display text-3xl sm:text-4xl text-loop-navy">
               {selectedDay === "all"
                 ? (isDe ? "Alle Aufgaben" : isZh ? "所有任务" : "All Tasks")
                 : formatDayAndDateHeader(selectedDay, locale)}
             </h2>
-            <p className="text-xs text-gray-500 mt-0.5">
+            <p className="text-sm font-bold text-loop-ink-soft mt-1.5">
               {isDe ? "Aufgaben & To-Dos für dieses Projekt" : isZh ? "该项目的任务与待办事项" : "Tasks & To-Dos for this project"}
             </p>
           </div>
 
           {/* Date Filter Dropdown */}
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-gray-600">
+            <span className="text-xs font-bold text-loop-ink-soft">
               {isDe ? "Filter:" : "Filter:"}
             </span>
             <select
               value={selectedDay}
               onChange={(e) => setSelectedDay(e.target.value)}
-              className="h-10 px-3.5 pr-8 rounded-xl bg-white border border-gray-300 text-xs font-bold text-gray-800 shadow-xs focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30 cursor-pointer"
+              className="min-h-11 px-4 pr-9 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-extrabold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
             >
               <option value="all">{isDe ? "Alle Daten" : isZh ? "全部日期" : "All dates"}</option>
               {dateOptions.map((d) => (
@@ -361,13 +361,13 @@ export function TaskInspector({
                 value={newTaskTitle}
                 onChange={(e) => setNewTaskTitle(e.target.value)}
                 disabled={submitting}
-                className="flex-1 h-11 px-3.5 rounded-xl bg-white border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#0ead69] shadow-xs"
+                className="flex-1 min-h-11 px-5 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20"
               />
               <button
                 type="submit"
                 disabled={!newTaskTitle.trim() || submitting}
                 title={isDe ? "Aufgabe hinzufügen" : "Add task"}
-                className="w-11 h-11 rounded-xl bg-[#0ead69] hover:bg-[#0c9a5c] disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow-sm transition active:scale-95 cursor-pointer"
+                className="admin-focus w-11 h-11 rounded-full bg-loop-green hover:bg-[#0a6339] disabled:opacity-40 disabled:cursor-not-allowed text-white flex items-center justify-center shrink-0 shadow transition active:scale-95 cursor-pointer"
               >
                 <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -378,7 +378,7 @@ export function TaskInspector({
             {/* Task list with red dots and delete icons (Screenshot 222 left) */}
             <div className="space-y-2.5 max-h-[550px] overflow-y-auto no-scrollbar pr-0.5">
               {visibleTasks.length === 0 ? (
-                <div className="p-8 text-center bg-white rounded-2xl border border-dashed border-gray-200 text-xs text-gray-400">
+                <div className="p-10 text-center bg-white/50 rounded-[28px] border-2 border-dashed border-loop-cream-dim text-sm font-bold text-loop-ink-soft">
                   {isDe ? "Keine Aufgaben vorhanden." : "No tasks found."}
                 </div>
               ) : (
@@ -389,23 +389,23 @@ export function TaskInspector({
                     <div
                       key={t.id}
                       onClick={() => setActiveTaskId(t.id)}
-                      className={`group p-3 rounded-2xl border transition-all flex items-center justify-between gap-3 cursor-pointer ${
+                      className={`group p-3 rounded-[28px] border transition-all flex items-center justify-between gap-3 cursor-pointer ${
                         isSelected
-                          ? "bg-white border-[#3c6ee6] shadow-md ring-2 ring-[#3c6ee6]/20"
-                          : "bg-white/80 hover:bg-white border-gray-200/90 shadow-xs"
+                          ? "bg-loop-cream border-loop-orange shadow-md ring-2 ring-loop-orange/20"
+                          : "bg-white/80 hover:bg-loop-cream border-loop-cream-dim shadow-xs"
                       }`}
                     >
                       <div className="flex items-center gap-3 min-w-0 flex-1">
                         {/* Red Dot (exact style from Screenshot 222; green if done) */}
                         <span
                           className={`w-3 h-3 rounded-full shrink-0 shadow-xs transition ${
-                            isDone ? "bg-[#0ead69]" : "bg-[#d01414]"
+                            isDone ? "bg-loop-green" : "bg-loop-coral"
                           }`}
                         />
                         <span
                           className={`text-xs font-bold truncate ${
-                            isSelected ? "text-[#1e2328]" : "text-gray-700"
-                          } ${isDone ? "line-through text-gray-400" : ""}`}
+                            isSelected ? "text-loop-navy" : "text-loop-ink-soft"
+                          } ${isDone ? "line-through text-loop-ink-soft/70" : ""}`}
                         >
                           {t.title}
                         </span>
@@ -419,7 +419,7 @@ export function TaskInspector({
                           handleCancelTask(t);
                         }}
                         title={isDe ? "Aufgabe löschen" : "Delete task"}
-                        className="w-8 h-8 rounded-lg bg-[#a30b0b] hover:bg-[#850909] text-white flex items-center justify-center shrink-0 shadow-xs transition active:scale-95 cursor-pointer"
+                        className="admin-focus w-11 h-11 rounded-full bg-loop-coral hover:bg-[#a92f2f] text-white flex items-center justify-center shrink-0 shadow transition active:scale-95 cursor-pointer"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -435,9 +435,9 @@ export function TaskInspector({
           {/* Right Column: Shows active task details, assigned employee, checklist, media, description */}
           <div className="space-y-6">
             {activeTask ? (
-              <div className="bg-white rounded-3xl border border-gray-200 p-5 sm:p-6 shadow-sm space-y-5">
+              <div className="bg-white/70 rounded-[28px] ring-1 ring-loop-cream-dim p-5 sm:p-6 space-y-5">
                 {/* Header: Employee Avatar & Name (Left) + Status & Date on Right */}
-                <div className="flex items-center justify-between gap-3 pb-3 border-b border-gray-100 flex-wrap">
+                <div className="flex items-center justify-between gap-3 pb-3 border-b border-loop-cream-dim flex-wrap">
                   {/* Clickable Employee Profile */}
                   {activeAssignee ? (
                     <button
@@ -450,7 +450,7 @@ export function TaskInspector({
                         })
                       }
                       title={isDe ? "Mitarbeiterprofil anzeigen" : "View employee profile"}
-                      className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-gray-100 transition cursor-pointer text-left"
+                      className="flex items-center gap-2.5 p-1 rounded-xl hover:bg-loop-cream-dim/60 transition cursor-pointer text-left"
                     >
                       <Avatar
                         name={`${activeAssignee.first_name} ${activeAssignee.last_name}`}
@@ -458,10 +458,10 @@ export function TaskInspector({
                         size={36}
                       />
                       <div className="min-w-0">
-                        <span className="block text-xs font-bold text-gray-900 hover:text-[#3c6ee6] truncate">
+                        <span className="block text-xs font-bold text-loop-navy hover:text-loop-orange-deep truncate">
                           {activeAssignee.first_name} {activeAssignee.last_name}
                         </span>
-                        <span className="block text-[10px] text-gray-400 font-medium">
+                        <span className="block text-[10px] text-loop-ink-soft/70 font-medium">
                           {isDe ? "Zugewiesen (Mobile)" : "Assigned (Mobile)"}
                         </span>
                       </div>
@@ -471,7 +471,7 @@ export function TaskInspector({
                       <select
                         onChange={(e) => handleAssign(e.target.value || null)}
                         defaultValue=""
-                        className="text-xs font-medium text-gray-600 bg-gray-50 border border-gray-200 rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/20 cursor-pointer"
+                        className="min-h-11 text-sm font-bold text-loop-navy bg-white border-2 border-loop-cream-dim rounded-full px-3.5 focus:outline-none focus:border-loop-orange cursor-pointer"
                       >
                         <option value="">{isDe ? "+ Mitarbeiter zuweisen" : "+ Assign employee"}</option>
                         {employees.map((emp) => (
@@ -488,12 +488,12 @@ export function TaskInspector({
                     <button
                       type="button"
                       onClick={() => handleToggleStatus(activeTask)}
-                      className={`text-xs font-bold px-3 py-1.5 rounded-lg border transition cursor-pointer ${
+                      className={`admin-focus min-h-11 text-sm font-extrabold px-4 rounded-full transition cursor-pointer ${
                         activeTask.status === "done"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-300 hover:bg-emerald-100"
+                          ? "bg-loop-green text-white hover:bg-[#0a6339]"
                           : activeTask.status === "in_progress"
-                            ? "bg-blue-50 text-blue-700 border-blue-300 hover:bg-blue-100"
-                            : "bg-gray-50 text-gray-700 border-gray-300 hover:bg-gray-100"
+                            ? "bg-loop-sky text-loop-navy hover:bg-loop-mustard"
+                            : "bg-loop-cream-dim/40 text-loop-ink-soft border-loop-cream-dim hover:bg-loop-cream-dim/60"
                       }`}
                     >
                       {activeTask.status === "done"
@@ -504,7 +504,7 @@ export function TaskInspector({
                     </button>
 
                     {activeDateDisplay && (
-                      <span className="text-xs font-bold text-gray-600 bg-gray-50 border border-gray-200 px-3 py-1.5 rounded-lg tabular-nums">
+                      <span className="inline-flex min-h-11 items-center text-sm font-extrabold text-loop-navy bg-loop-cream-dim px-4 rounded-full tabular-nums">
                         {activeDateDisplay}
                       </span>
                     )}
@@ -514,17 +514,17 @@ export function TaskInspector({
                 {/* Task Title */}
                 <div>
                   <div className="flex items-center justify-between gap-2">
-                    <h3 className="text-base sm:text-lg font-bold text-gray-900">
+                    <h3 className="loop-display text-2xl text-loop-navy">
                       {activeTask.title}
                     </h3>
                     {loadingDetails && (
-                      <span className="text-[11px] text-gray-400 font-medium animate-pulse">
+                      <span className="text-[11px] text-loop-ink-soft/70 font-medium animate-pulse">
                         {isDe ? "Lade Details..." : "Loading details..."}
                       </span>
                     )}
                   </div>
                   {activeTask.description && (
-                    <p className="text-xs text-gray-600 mt-1 leading-relaxed bg-gray-50/80 p-3 rounded-xl border border-gray-100">
+                    <p className="text-sm font-medium text-loop-ink-soft mt-2 leading-relaxed bg-loop-cream p-4 rounded-3xl ring-1 ring-loop-cream-dim">
                       {activeTask.description}
                     </p>
                   )}
@@ -533,7 +533,7 @@ export function TaskInspector({
                 {/* Real Media Images (Photos from mobile technicians) */}
                 {displayedMedia.length > 0 && (
                   <div className="space-y-2">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60">
                       {isDe ? "Dokumentationsfotos" : "Documentation Photos"}
                     </h4>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -541,7 +541,7 @@ export function TaskInspector({
                         m.url ? (
                           <div
                             key={m.id}
-                            className="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-gray-100 border border-gray-200 shadow-xs"
+                            className="relative w-full h-48 sm:h-56 rounded-2xl overflow-hidden bg-loop-cream-dim/60 border border-loop-cream-dim shadow-xs"
                           >
                             <Image
                               src={m.url}
@@ -558,12 +558,12 @@ export function TaskInspector({
                 )}
 
                 {/* Checklist / Sub-steps */}
-                <div className="space-y-3 pt-2 border-t border-gray-100">
+                <div className="space-y-3 pt-4 border-t-2 border-loop-cream-dim/70">
                   <div className="flex items-center justify-between">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-gray-500">
+                    <h4 className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60">
                       {isDe ? "Checkliste & Teilschritte" : "Checklist & Steps"}
                     </h4>
-                    <span className="text-[11px] font-semibold text-gray-400 tabular-nums">
+                    <span className="text-[11px] font-semibold text-loop-ink-soft/70 tabular-nums">
                       {displayedChecklist.filter((c) => c.is_done).length} / {displayedChecklist.length}
                     </span>
                   </div>
@@ -573,18 +573,18 @@ export function TaskInspector({
                     {displayedChecklist.map((item) => (
                       <div
                         key={item.id}
-                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-gray-50/80 hover:bg-gray-100/80 border border-gray-200/80 transition"
+                        className="flex items-center justify-between gap-3 p-2.5 rounded-xl bg-loop-cream-dim/40 hover:bg-loop-cream-dim/60/80 border border-loop-cream-dim transition"
                       >
                         <label className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer">
                           <input
                             type="checkbox"
                             checked={item.is_done}
                             onChange={() => handleToggleChecklist(item)}
-                            className="w-4 h-4 rounded text-[#0ead69] focus:ring-[#0ead69] cursor-pointer"
+                            className="h-5 w-5 shrink-0 rounded-md accent-[#0e7c4a] focus:ring-loop-orange cursor-pointer"
                           />
                           <span
                             className={`text-xs font-medium truncate ${
-                              item.is_done ? "line-through text-gray-400" : "text-gray-800"
+                              item.is_done ? "line-through text-loop-ink-soft/70" : "text-loop-navy"
                             }`}
                           >
                             {item.label}
@@ -593,7 +593,7 @@ export function TaskInspector({
                         <button
                           type="button"
                           onClick={() => handleDeleteChecklist(item.id)}
-                          className="text-gray-400 hover:text-red-600 transition p-1"
+                          className="text-loop-ink-soft/70 hover:text-loop-coral transition p-1"
                           title={isDe ? "Schritt entfernen" : "Delete step"}
                         >
                           <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -611,12 +611,12 @@ export function TaskInspector({
                       placeholder={isDe ? "+ Neuen Teilschritt hinzufügen..." : "+ Add new step..."}
                       value={newChecklistLabel}
                       onChange={(e) => setNewChecklistLabel(e.target.value)}
-                      className="flex-1 h-9 px-3 rounded-lg bg-gray-50 border border-gray-200 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#3c6ee6]"
+                      className="flex-1 min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-semibold text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none focus:border-loop-orange"
                     />
                     <button
                       type="submit"
                       disabled={!newChecklistLabel.trim()}
-                      className="h-9 px-3 rounded-lg bg-[#3c6ee6] hover:bg-[#4d7ef2] disabled:opacity-40 text-white text-xs font-bold transition cursor-pointer"
+                      className="admin-focus min-h-11 px-5 rounded-full bg-loop-orange hover:bg-loop-mustard disabled:opacity-40 text-loop-navy text-sm font-extrabold transition cursor-pointer"
                     >
                       {isDe ? "Hinzufügen" : "Add"}
                     </button>
@@ -624,7 +624,7 @@ export function TaskInspector({
                 </div>
               </div>
             ) : (
-              <div className="p-12 text-center bg-white rounded-3xl border border-dashed border-gray-200 text-sm text-gray-400">
+              <div className="p-14 px-6 text-center bg-white/50 rounded-[28px] border-2 border-dashed border-loop-cream-dim text-sm font-bold text-loop-ink-soft">
                 {isDe
                   ? "Wählen Sie eine Aufgabe auf der linken Seite aus oder fügen Sie eine neue hinzu."
                   : "Select a task on the left or add a new one."}

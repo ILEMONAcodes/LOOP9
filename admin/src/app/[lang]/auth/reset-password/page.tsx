@@ -10,7 +10,7 @@ import { confirmPasswordResetAction } from "@/lib/actions/auth";
 import { errorMessage } from "@/lib/api/errors";
 
 const fieldClass =
-  "w-full px-5 py-3.5 bg-white text-gray-800 placeholder-gray-400 text-[15px] rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent focus:border-[#52b9ee] focus:outline-none focus:ring-2 focus:ring-[#52b9ee]/20 transition";
+  "w-full px-5 py-3.5 bg-white text-gray-800 placeholder-gray-400 text-[15px] rounded-full shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent focus:border-[#e85d26] focus:outline-none focus:ring-2 focus:ring-[#e85d26]/20 transition";
 
 const MIN_PASSWORD = 12;
 
@@ -126,7 +126,7 @@ function ResetPasswordForm() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 px-4 bg-[#212529] hover:bg-[#15181b] active:scale-[0.99] text-white font-semibold text-[16px] rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+            className="w-full py-3.5 px-4 bg-[#0d2438] hover:bg-[#e85d26] active:scale-[0.99] text-white font-semibold text-[16px] rounded-full shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
           >
             {isLoading && (
               <svg className="animate-spin h-5 w-5 text-white" viewBox="0 0 24 24" fill="none">
@@ -138,7 +138,7 @@ function ResetPasswordForm() {
           </button>
         </div>
 
-        <div className="pt-1 text-center text-[13.5px] text-[#212529]">
+        <div className="pt-1 text-center text-[13.5px] text-[#0d2438]">
           <Link
             href={`/${locale}/auth/login`}
             className="text-[#4198ff] font-medium hover:underline underline-offset-2 transition"

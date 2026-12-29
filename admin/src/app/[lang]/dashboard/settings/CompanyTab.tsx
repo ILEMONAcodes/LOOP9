@@ -154,12 +154,14 @@ export function CompanyTab({
               />
             )}
           </Field>
-          <Toggle
-            checked={form.geofenceEnabled}
-            onChange={(checked) => update({ geofenceEnabled: checked })}
-            label={t.geofence}
-            disabled={!canEdit}
-          />
+          <div className="rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5">
+            <Toggle
+              checked={form.geofenceEnabled}
+              onChange={(checked) => update({ geofenceEnabled: checked })}
+              label={t.geofence}
+              disabled={!canEdit}
+            />
+          </div>
         </fieldset>
         {canEdit && (
           <button type="submit" disabled={saving} className={`${buttonClass.primary} w-full sm:w-auto sm:min-w-48 py-3 flex items-center justify-center gap-2`}>
