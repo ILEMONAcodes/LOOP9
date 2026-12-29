@@ -118,7 +118,7 @@ export default function LoginPage() {
           <div className="flex justify-end">
             <Link
               href={`/${locale}/auth/forgot-password`}
-              className="text-[13px] font-extrabold text-loop-navy hover:text-loop-orange-deep hover:underline underline-offset-4 transition"
+              className="admin-focus -my-2 inline-flex min-h-11 items-center rounded-full px-2 text-[13px] font-extrabold text-loop-navy hover:text-loop-orange-deep hover:underline underline-offset-4 transition"
             >
               {dict.auth.login.forgotPassword}
             </Link>

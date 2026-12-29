@@ -120,7 +120,7 @@ export function LanguageSwitcher({
               role="menuitemradio"
               aria-checked={l === locale}
               onClick={() => switchLocale(l)}
-              className={`w-full text-left px-3.5 py-2 flex items-center justify-between hover:bg-white/10 transition cursor-pointer ${
+              className={`w-full min-h-11 text-left px-3.5 py-2 flex items-center justify-between hover:bg-white/10 transition cursor-pointer ${
                 l === locale ? "text-loop-mustard font-bold bg-white/5" : "text-loop-cream/85"
               }`}
             >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useI18n } from "@/context/I18nContext";
 import { errorMessage } from "@/lib/api/errors";
 import type { TimesheetRow } from "@/lib/api/types";
@@ -24,6 +24,13 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
   const [rows, setRows] = useState<TimesheetRow[] | null>(null);
   const [filter, setFilter] = useState<Filter>("toFinalize");
   const [busy, setBusy] = useState<string | null>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = stripRef.current;
+    const active = strip?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
+    if (!strip || !active || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
+  }, [filter]);
   const dateTime = new Intl.DateTimeFormat(locale, { dateStyle: "medium", timeStyle: "short" });
   const monthFmt = new Intl.DateTimeFormat(locale, { month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -59,7 +66,8 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
 
   return (
     <Card title={t.title} description={t.description}>
-      <div role="tablist" aria-label={t.title} className="mb-5 flex gap-1.5 p-1.5 rounded-full bg-loop-cream-dim overflow-x-auto no-scrollbar">
+      <div className="relative mb-5">
+      <div ref={stripRef} role="tablist" aria-label={t.title} className="flex gap-1.5 p-1.5 rounded-full bg-loop-cream-dim overflow-x-auto no-scrollbar">
         {(["toFinalize", "waiting", "finalized", "all"] as const).map((key) => (
           <button
             key={key}
@@ -75,6 +83,8 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
             </span>
           </button>
         ))}
+      </div>
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-full bg-gradient-to-l from-loop-cream-dim to-transparent" />
       </div>
       {rows === null ? (
         <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>

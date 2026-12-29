@@ -4,6 +4,7 @@ import type { Locale } from "@/i18n.config";
 import { LoopMark, LoopWordmark } from "@/components/LoopMark";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { Reveal } from "@/components/Reveal";
+import { StackScroll } from "@/components/StackScroll";
 import { landingCopy } from "./landing-copy";
 
 /**
@@ -99,6 +100,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
 
   return (
     <div className="bg-loop-navy-deep text-loop-navy">
+      <StackScroll />
       {/* ---------- Hero: burnt orange, stacked shift cards ---------- */}
       <section className="stack-section z-10 overflow-hidden bg-loop-orange">
         <div className="mx-auto flex min-h-svh w-full max-w-7xl flex-col px-5 pb-16 pt-6 sm:px-8 lg:px-12">
@@ -114,7 +116,7 @@ export function LandingPage({ lang }: { lang: Locale }) {
               <LanguageSwitcher tone="light" compact />
               <Link
                 href={loginHref}
-                className="admin-focus inline-flex min-h-11 items-center rounded-full px-5 py-2.5 text-[15px] font-extrabold text-loop-navy ring-2 ring-inset ring-loop-navy/70 transition hover:bg-loop-navy hover:text-loop-cream"
+                className="admin-focus inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full px-4 py-2.5 text-[15px] font-extrabold text-loop-navy ring-2 sm:px-5 ring-inset ring-loop-navy/70 transition hover:bg-loop-navy hover:text-loop-cream"
               >
                 {t.login}
               </Link>
@@ -353,12 +355,12 @@ export function LandingPage({ lang }: { lang: Locale }) {
               <LoopWordmark size={42} tone="cream" />
               <p className="mt-4 max-w-sm text-lg font-semibold text-loop-cream/75">{t.footer.tagline}</p>
             </div>
-            <nav className="flex flex-col gap-2.5 text-base font-bold text-loop-cream/85" aria-label="LOOP9">
-              <a className="hover:text-loop-mustard" href="#how">{t.nav.how}</a>
-              <a className="hover:text-loop-mustard" href="#states">{t.nav.states}</a>
-              <a className="hover:text-loop-mustard" href="#visibility">{t.nav.visibility}</a>
-              <a className="hover:text-loop-mustard" href="#pricing">{t.nav.pricing}</a>
-              <Link className="hover:text-loop-mustard" href={loginHref}>{t.login}</Link>
+            <nav className="flex flex-col text-base font-bold text-loop-cream/85" aria-label="LOOP9">
+              <a className="admin-focus inline-flex min-h-11 items-center rounded-full pr-3 hover:text-loop-mustard" href="#how">{t.nav.how}</a>
+              <a className="admin-focus inline-flex min-h-11 items-center rounded-full pr-3 hover:text-loop-mustard" href="#states">{t.nav.states}</a>
+              <a className="admin-focus inline-flex min-h-11 items-center rounded-full pr-3 hover:text-loop-mustard" href="#visibility">{t.nav.visibility}</a>
+              <a className="admin-focus inline-flex min-h-11 items-center rounded-full pr-3 hover:text-loop-mustard" href="#pricing">{t.nav.pricing}</a>
+              <Link className="admin-focus inline-flex min-h-11 items-center rounded-full pr-3 hover:text-loop-mustard" href={loginHref}>{t.login}</Link>
             </nav>
             <LanguageSwitcher />
           </div>
