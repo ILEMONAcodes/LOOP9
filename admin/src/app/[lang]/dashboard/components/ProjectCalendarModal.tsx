@@ -160,26 +160,26 @@ export function ProjectCalendarModal({
               type="button"
               onClick={prevMonth}
               aria-label={t.prevMonth}
-              className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition cursor-pointer"
+              className="admin-focus w-11 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center transition cursor-pointer shadow"
             >
               ‹
             </button>
-            <span className="text-sm font-bold text-gray-900">
+            <span className="loop-display text-2xl text-loop-navy">
               {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(viewDate)}
             </span>
             <button
               type="button"
               onClick={nextMonth}
               aria-label={t.nextMonth}
-              className="w-8 h-8 rounded-lg border border-gray-200 hover:bg-gray-100 flex items-center justify-center text-gray-600 transition cursor-pointer"
+              className="admin-focus w-11 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center transition cursor-pointer shadow"
             >
               ›
             </button>
           </div>
 
           {/* Calendar Grid */}
-          <div className="rounded-2xl border border-gray-200 p-3 bg-white">
-            <div className="grid grid-cols-7 gap-1 text-center text-xs font-semibold text-gray-400 mb-2">
+          <div className="rounded-[28px] ring-1 ring-loop-cream-dim p-4 bg-white/70">
+            <div className="grid grid-cols-7 gap-1 text-center text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/50 mb-2">
               {weekdayHeaders(locale).map((w) => (
                 <span key={w} className="py-1">
                   {w}
@@ -189,16 +189,16 @@ export function ProjectCalendarModal({
 
             <div className="grid grid-cols-7 gap-1">
               {calendarCells.map((cell, idx) => {
-                let styling = "bg-white text-gray-400 hover:bg-gray-50 border border-gray-100";
+                let styling = "bg-loop-cream text-loop-ink-soft hover:bg-loop-sky hover:text-loop-navy ring-1 ring-loop-cream-dim";
                 let label: string | null = null;
 
                 if (cell.type === "start") {
-                  styling = "bg-emerald-500 text-white font-bold shadow-sm";
+                  styling = "bg-loop-green text-white font-black shadow";
                   label = t.startDay;
                 } else if (cell.type === "today") {
-                  styling = "bg-white text-gray-900 font-bold border border-[#3c6ee6]";
+                  styling = "bg-loop-mustard text-loop-navy font-black ring-2 ring-loop-orange";
                 } else if (cell.type === "before") {
-                  styling = "text-gray-300";
+                  styling = "text-loop-ink-soft/50";
                 }
 
                 const selected = cell.ymd === selectedYMD;
@@ -209,9 +209,9 @@ export function ProjectCalendarModal({
                     type="button"
                     onClick={() => setSelectedYMD(cell.ymd)}
                     title={cell.ymd}
-                    className={`h-11 rounded-lg flex flex-col items-center justify-center transition text-xs relative cursor-pointer ${styling} ${
+                    className={`admin-focus h-11 rounded-2xl flex flex-col items-center justify-center transition text-[13px] font-bold relative cursor-pointer ${styling} ${
                       !cell.isCurrentMonth ? "opacity-30" : ""
-                    } ${selected ? "ring-2 ring-[#3c6ee6] ring-offset-1" : ""}`}
+                    } ${selected ? "ring-4 ring-loop-navy ring-offset-2 ring-offset-loop-cream" : ""}`}
                   >
                     <span className="leading-none">{cell.day}</span>
                     {label && (
@@ -226,13 +226,13 @@ export function ProjectCalendarModal({
           </div>
 
           {/* Legend */}
-          <div className="flex items-center justify-center gap-5 text-xs text-gray-600 pt-1">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] font-bold text-loop-ink-soft pt-1">
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded bg-emerald-500" />
+              <span className="w-3.5 h-3.5 rounded-full bg-loop-green" />
               {t.legendStart}
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded border border-gray-300 bg-white" />
+              <span className="w-3.5 h-3.5 rounded-full ring-1 ring-loop-cream-dim bg-loop-cream" />
               {t.legendUnused}
             </span>
           </div>
@@ -242,41 +242,39 @@ export function ProjectCalendarModal({
         <div className="w-full lg:w-72 shrink-0 flex flex-col gap-3">
           {/* Semi header: Requests */}
           <div>
-            <p className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-              {t.requests}
-            </p>
+            <p className="loop-display text-xl text-loop-navy">{t.requests}</p>
           </div>
 
           <div className="min-h-16 flex flex-col gap-1.5 max-h-72 overflow-y-auto no-scrollbar">
             {projectRequests.length === 0 ? (
-              <p className="text-xs text-gray-400 border border-dashed border-gray-200 rounded-xl p-3">
+              <p className="text-sm font-bold text-loop-ink-soft border-2 border-dashed border-loop-cream-dim bg-white/50 rounded-3xl p-4 text-center">
                 {t.empty}
               </p>
             ) : (
               projectRequests.map((r) => (
                 <div
                   key={r.id}
-                  className="rounded-xl bg-gray-50 border border-gray-200 px-3 py-2"
+                  className="rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3"
                 >
                   <div className="flex items-center gap-2">
                     <span
-                      className={`text-[10px] font-bold uppercase tracking-wide rounded-md px-1.5 py-0.5 ${
+                      className={`text-[11px] font-black uppercase tracking-[0.06em] rounded-full px-2.5 py-1 ${
                         r.type === "vacation"
-                          ? "bg-orange-100 text-orange-700"
+                          ? "bg-loop-mustard text-loop-navy"
                           : r.type === "absence"
-                            ? "bg-purple-100 text-purple-700"
+                            ? "bg-loop-coral text-white"
                             : r.type === "materials"
-                              ? "bg-blue-100 text-blue-700"
-                              : "bg-gray-200 text-gray-700"
+                              ? "bg-loop-sky text-loop-navy"
+                              : "bg-loop-navy text-loop-cream"
                       }`}
                     >
                       {t.types[r.type]}
                     </span>
-                    <span className="text-[10px] font-semibold text-gray-500 tabular-nums whitespace-nowrap">
+                    <span className="text-xs font-bold text-loop-ink-soft tabular-nums whitespace-nowrap">
                       {formatDateDisplay(r.ymd, locale)}
                     </span>
                   </div>
-                  {r.note && <p className="text-xs text-gray-700 mt-1 break-words">{r.note}</p>}
+                  {r.note && <p className="text-sm font-medium text-loop-ink-soft mt-1.5 break-words">{r.note}</p>}
                 </div>
               ))
             )}
@@ -284,7 +282,7 @@ export function ProjectCalendarModal({
         </div>
       </div>
 
-      <button type="button" onClick={onClose} className={`${buttonClass.secondary} w-full mt-5`}>
+      <button type="button" onClick={onClose} className={`${buttonClass.quiet} w-full mt-5`}>
         {ui.close}
       </button>
     </Modal>

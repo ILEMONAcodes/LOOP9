@@ -43,22 +43,27 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
       maxWidth="max-w-4xl"
       variant="bare"
     >
-      <div className="bg-white rounded-t-[24px] sm:rounded-[24px] text-gray-900 sm:h-[85dvh] overflow-y-auto no-scrollbar sm:p-8 p-6 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+      <div className="bg-loop-navy-deep rounded-t-[28px] sm:rounded-[32px] text-loop-cream sm:h-[85dvh] overflow-y-auto no-scrollbar sm:p-8 p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
+        <div className="relative overflow-hidden rounded-[28px] bg-loop-cream px-6 py-6 sm:px-8 mb-6 pr-16">
+          <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full border-[18px] border-loop-sky/50" />
+          <h2 className="relative loop-display text-4xl sm:text-5xl text-loop-navy">{dict.dashboard.settings.title}</h2>
+          <p className="relative text-[15px] font-bold text-loop-navy/75 mt-2">{dict.dashboard.settings.subtitle}</p>
+        </div>
         {data ? (
           <SettingsView embedded company={data.company} users={data.users} />
         ) : (
           <div className="h-[50dvh] flex flex-col items-center justify-center gap-3">
             {failed ? (
               <>
-                <p className="text-sm text-gray-500">{dict.errors.UNKNOWN}</p>
+                <p className="rounded-3xl bg-loop-coral/15 px-5 py-4 text-sm font-bold text-loop-cream">{dict.errors.UNKNOWN}</p>
                 <button type="button" onClick={retry} className={buttonClass.secondary}>
                   {dict.common.loading}
                 </button>
               </>
             ) : (
               <>
-                <span className="w-8 h-8 rounded-full border-2 border-gray-200 border-t-[#3c6ee6] animate-spin" aria-hidden />
-                <p className="text-sm text-gray-500">{dict.common.loading}</p>
+                <span className="w-10 h-10 rounded-full border-4 border-white/15 border-t-loop-orange animate-spin" aria-hidden />
+                <p className="text-sm font-bold text-loop-cream/70">{dict.common.loading}</p>
               </>
             )}
           </div>

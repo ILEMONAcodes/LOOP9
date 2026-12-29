@@ -128,26 +128,26 @@ export function ExportsTab({ onError }: { onError: (msg: string) => void }) {
 
       <Card title={t.history} className="lg:col-span-3">
         {jobs === null ? (
-          <p className="text-sm text-gray-500">{dict.common.loading}</p>
+          <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
         ) : jobs.length === 0 ? (
-          <p className="text-sm text-gray-500">{t.empty}</p>
+          <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.empty}</p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="space-y-2.5">
             {jobs.map((job) => (
-              <li key={job.id} className="py-3 flex items-start gap-3">
+              <li key={job.id} className="flex flex-wrap items-start gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5">
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-semibold">
+                  <p className="text-[15px] font-extrabold">
                     {t.types[job.type]} · {job.period.start} – {job.period.end}
                   </p>
-                  <p className="text-xs text-gray-400 mt-0.5">{dateTime.format(new Date(job.created_at))}</p>
-                  {job.error_code && <p className="text-xs text-[#a30b0b] mt-1">{errorMessage(dict.errors, job.error_code, job.error_code)}</p>}
+                  <p className="text-[13px] font-semibold text-loop-ink-soft/80 mt-0.5">{dateTime.format(new Date(job.created_at))}</p>
+                  {job.error_code && <p className="mt-2 rounded-2xl bg-loop-coral/10 px-3 py-2 text-[13px] font-bold text-loop-coral">{errorMessage(dict.errors, job.error_code, job.error_code)}</p>}
                   {job.warnings?.length > 0 && (
-                    <p className="text-xs text-[#b46c1f] mt-1">{job.warnings.map((w) => t.warnings[w as keyof typeof t.warnings] ?? w).join(" · ")}</p>
+                    <p className="mt-2 rounded-2xl bg-loop-mustard/30 px-3 py-2 text-[13px] font-bold text-loop-navy">{job.warnings.map((w) => t.warnings[w as keyof typeof t.warnings] ?? w).join(" · ")}</p>
                   )}
                 </div>
                 <Pill tone={STATUS_TONE[job.status]}>{t.statuses[job.status]}</Pill>
                 {job.status === "succeeded" && (
-                  <a href={`/api/exports/${job.id}/download`} className={`${buttonClass.secondary} px-3 py-1.5 text-xs`}>
+                  <a href={`/api/exports/${job.id}/download`} className={`${buttonClass.secondary} !px-4`}>
                     {t.download}
                   </a>
                 )}

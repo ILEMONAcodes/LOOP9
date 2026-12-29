@@ -1,29 +1,81 @@
 @import "tailwindcss";
 
+/*
+ * LOOP9 design system — "bold, grown up".
+ * Saturated colour-blocked sections, heavy geometric type, chunky rounded
+ * cards and pill buttons, tuned mature for a work product: deep navy ink on
+ * warm cream, burnt orange as the action colour, mustard/sky/coral as
+ * section and state colours. No mascot, no character motif — the geometric
+ * loop/9 mark, time-rings and shift-state cards carry the identity.
+ *
+ * Contrast: navy text on cream/orange/mustard/sky; cream/white text on
+ * navy/coral/green. Orange is an accent/action fill with navy text, never
+ * small text on white.
+ */
 :root {
-  --background: #212529;
-  --foreground: #f8fafc;
-  --admin-bg: #212529;
-  --admin-bg-raised: #2b3036;
+  --loop-navy: #0d2438;
+  --loop-navy-deep: #081a2a;
+  --loop-navy-raised: #16334d;
+  --loop-cream: #fff6e9;
+  --loop-cream-dim: #f3e8d5;
+  --loop-orange: #e85d26;
+  --loop-orange-deep: #c44a1a;
+  --loop-coral: #c93b3b;
+  --loop-mustard: #e9b44c;
+  --loop-sky: #8ecfe8;
+  --loop-sky-deep: #1d6f9f;
+  --loop-green: #0e7c4a;
+  --loop-ink-soft: #43566a;
+
+  --background: var(--loop-navy-deep);
+  --foreground: var(--loop-cream);
+  --admin-bg: var(--loop-navy-deep);
+  --admin-bg-raised: var(--loop-navy-raised);
   --admin-surface: #ffffff;
-  --admin-surface-muted: #f4f6f8;
-  --admin-primary: #3c6ee6;
-  --admin-primary-hover: #4d7ef2;
-  --admin-success: #0ead69;
-  --admin-warning: #d68936;
-  --admin-danger: #a30b0b;
-  --admin-border: rgba(255, 255, 255, 0.1);
+  --admin-surface-muted: #faf3e7;
+  --admin-primary: var(--loop-orange);
+  --admin-primary-hover: var(--loop-orange-deep);
+  --admin-success: var(--loop-green);
+  --admin-warning: #b97a14;
+  --admin-danger: var(--loop-coral);
+  --admin-border: rgba(255, 246, 233, 0.14);
   --admin-content-max: 1440px;
+
+  --radius-card: 24px;
+  --radius-chunk: 32px;
+  --shadow-chunk: 0 18px 40px rgba(8, 26, 42, 0.22);
+  --shadow-card: 0 10px 28px rgba(8, 26, 42, 0.16);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-loop-navy: var(--loop-navy);
+  --color-loop-navy-deep: var(--loop-navy-deep);
+  --color-loop-navy-raised: var(--loop-navy-raised);
+  --color-loop-cream: var(--loop-cream);
+  --color-loop-cream-dim: var(--loop-cream-dim);
+  --color-loop-orange: var(--loop-orange);
+  --color-loop-orange-deep: var(--loop-orange-deep);
+  --color-loop-coral: var(--loop-coral);
+  --color-loop-mustard: var(--loop-mustard);
+  --color-loop-sky: var(--loop-sky);
+  --color-loop-sky-deep: var(--loop-sky-deep);
+  --color-loop-green: var(--loop-green);
+  --color-loop-ink-soft: var(--loop-ink-soft);
+  --font-sans: var(--font-urbanist), "Urbanist", ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
 }
 
 body {
-  background-color: #212529;
-  color: #f8fafc;
-  font-family: "Urbanist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  background-color: var(--loop-navy-deep);
+  color: var(--loop-cream);
+  font-family: var(--font-urbanist), "Urbanist", ui-sans-serif, system-ui,
+    -apple-system, sans-serif;
 }
 
 ::selection {
-  background: rgba(60, 110, 230, 0.35);
+  background: var(--loop-mustard);
+  color: var(--loop-navy);
 }
 
 button,
@@ -34,8 +86,22 @@ textarea {
   font-family: inherit;
 }
 
-/* Shared dashboard foundations. The visual language stays charcoal/blue/white,
- * while the PIA system supplies the spacing, radius and interaction rhythm. */
+/* Display type: the heavy end of Urbanist, tight and confident. */
+.loop-display {
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
+.loop-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Shared dashboard foundations. */
 .admin-content {
   width: min(100%, var(--admin-content-max));
   margin-inline: auto;
@@ -43,13 +109,13 @@ textarea {
 
 .admin-surface {
   background: var(--admin-surface);
-  border: 1px solid #e8ebef;
-  border-radius: 16px;
-  box-shadow: 0 6px 18px rgba(11, 18, 28, 0.1);
+  border: 1px solid #ead9c2;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
 }
 
 .admin-focus:focus-visible {
-  outline: 3px solid rgba(77, 126, 242, 0.45);
+  outline: 3px solid rgba(232, 93, 38, 0.65);
   outline-offset: 2px;
 }
 
@@ -68,9 +134,64 @@ textarea {
   animation: fade-in 200ms ease-out backwards;
 }
 
+/*
+ * Landing scroll choreography (CSS-first, no animation library):
+ * - Sections stack: each colour block sticks under the next on large
+ *   screens, so the page reads as layers sliding over one another.
+ *   Sticky is desktop-only; on phones sections are taller than the
+ *   viewport and simply overlap with rounded tops.
+ * - .reveal elements rise in when they enter the viewport
+ *   (IntersectionObserver adds .is-in). Content is visible by default
+ *   when JS is off — the hidden state only applies once .js-reveal is
+ *   set on <html> by the observer component.
+ */
+@media (min-width: 1024px) {
+  .stack-section {
+    position: sticky;
+    top: 0;
+  }
+}
+
+.js-reveal .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 700ms var(--ease-out-expo),
+    transform 700ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.js-reveal .reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slow rotation for the decorative time-ring (a clock, not a character). */
+@keyframes ring-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-ring-turn {
+  animation: ring-turn 60s linear infinite;
+  transform-origin: center;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-fade-in {
+  .animate-fade-in,
+  .animate-ring-turn {
     animation: none;
+  }
+
+  .js-reveal .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .stack-section {
+    position: static;
   }
 }
 

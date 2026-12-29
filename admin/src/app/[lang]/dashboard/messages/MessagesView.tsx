@@ -392,16 +392,16 @@ export function MessagesView({
       className={
         embedded
           ? "flex flex-col h-full lg:grid lg:grid-cols-[minmax(280px,340px)_1fr] overflow-hidden"
-          : "animate-fade-in lg:h-[calc(100dvh-4rem)] lg:grid lg:grid-cols-[minmax(280px,360px)_1fr] lg:bg-white lg:rounded-2xl lg:overflow-hidden lg:border lg:border-white/10 lg:shadow-[0_20px_50px_rgba(0,0,0,0.35)]"
+          : "animate-fade-in lg:h-[calc(100dvh-4rem)] lg:grid lg:grid-cols-[minmax(280px,360px)_1fr] lg:bg-loop-cream lg:rounded-[32px] lg:overflow-hidden lg:ring-1 lg:ring-loop-cream-dim lg:shadow-[0_24px_56px_rgba(8,26,42,0.4)]"
       }
     >
       {/* ================= CHAT LIST ================= */}
-      <aside className={`${embedded && selectedRoomId ? "hidden lg:flex" : "flex"} flex-col min-h-0 ${embedded ? "border-r border-gray-100" : ""} lg:border-r lg:border-gray-200`}>
+      <aside className={`${embedded && selectedRoomId ? "hidden lg:flex" : "flex"} flex-col min-h-0 bg-loop-cream ${embedded ? "border-r-2 border-loop-cream-dim/70" : ""} lg:border-r-2 lg:border-loop-cream-dim/70`}>
         <div className="space-y-3 pb-4 lg:p-5 lg:pb-3">
           {!embedded && (
             <div>
-              <h1 className="text-2xl sm:text-3xl font-black text-white lg:text-gray-900 tracking-tight">{t.title}</h1>
-              <p className="text-sm text-white/60 lg:text-gray-500 mt-1 mb-2">{t.subtitle}</p>
+              <h1 className="loop-display text-4xl sm:text-5xl text-loop-cream lg:text-loop-navy">{t.title}</h1>
+              <p className="text-[15px] font-bold text-loop-cream/70 lg:text-loop-ink-soft mt-2 mb-2">{t.subtitle}</p>
             </div>
           )}
           <input
@@ -410,13 +410,13 @@ export function MessagesView({
             onChange={(e) => setQuery(e.target.value)}
             placeholder={t.searchPlaceholder}
             aria-label={t.searchPlaceholder}
-            className="w-full px-4 py-2.5 rounded-xl bg-white lg:bg-gray-100 text-sm text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#3c6ee6]/30"
+            className="w-full min-h-11 px-5 py-2.5 rounded-full bg-loop-cream lg:bg-white text-sm font-semibold text-loop-navy placeholder-loop-ink-soft/60 border-2 border-transparent lg:border-loop-cream-dim focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20"
           />
         </div>
 
-        <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-white rounded-2xl lg:rounded-none divide-y divide-gray-100">
+        <ul className="flex-1 min-h-0 overflow-y-auto no-scrollbar bg-loop-cream rounded-[28px] lg:rounded-none p-2 space-y-1">
           {roster === null ? (
-            <li className="px-4 py-10 text-center text-sm text-gray-500">{dict.common.loading}</li>
+            <li className="px-4 py-10 text-center text-sm text-loop-ink-soft">{dict.common.loading}</li>
           ) : (
             <>
               {filteredItems.map((item) => {
@@ -428,24 +428,24 @@ export function MessagesView({
                       type="button"
                       onClick={item.onClick}
                       aria-current={isSelected ? "true" : undefined}
-                      className={`w-full flex items-center gap-3 px-4 py-3 text-left transition cursor-pointer hover:bg-gray-50 ${isSelected ? "lg:bg-[#3c6ee6]/8" : ""}`}
+                      className={`admin-focus w-full flex items-center gap-3 px-3.5 py-3 rounded-3xl text-left transition cursor-pointer hover:bg-white/80 ${isSelected ? "lg:bg-loop-sky/50 lg:ring-1 lg:ring-loop-sky" : ""}`}
                     >
                       <Avatar name={item.name} src={item.avatarUrl} size={48} />
                       <span className="flex-1 min-w-0">
                         <span className="flex items-baseline justify-between gap-2">
-                          <span className="truncate text-[15px] font-semibold text-gray-900">{item.name}</span>
+                          <span className="truncate text-[15px] font-extrabold text-loop-navy">{item.name}</span>
                           {item.lastMessage && (
-                            <span className={`shrink-0 text-[11px] ${unread ? "text-[#3c6ee6] font-semibold" : "text-gray-400"}`}>
+                            <span className={`shrink-0 text-[11px] font-bold ${unread ? "text-loop-orange-deep" : "text-loop-ink-soft/70"}`}>
                               {timeLabel(item.lastMessage.created_at)}
                             </span>
                           )}
                         </span>
                         <span className="flex items-center justify-between gap-2 mt-0.5">
-                          <span className={`truncate text-[13px] ${unread ? "text-gray-900 font-medium" : "text-gray-500"}`}>
+                          <span className={`truncate text-[13px] ${unread ? "text-loop-navy font-bold" : "text-loop-ink-soft font-medium"}`}>
                             {item.room ? lastPreview(item.room) : t.noMessages}
                           </span>
                           {unread && (
-                            <span className="shrink-0 min-w-5 h-5 px-1.5 rounded-full bg-[#3c6ee6] text-white text-[11px] font-bold flex items-center justify-center">
+                            <span className="shrink-0 min-w-6 h-6 px-1.5 rounded-full bg-loop-coral text-white text-[11px] font-black flex items-center justify-center shadow">
                               {item.unreadCount}
                             </span>
                           )}
@@ -456,7 +456,7 @@ export function MessagesView({
                 );
               })}
               {filteredItems.length === 0 && (
-                <li className="px-4 py-10 text-center text-sm text-gray-500">{t.noChats}</li>
+                <li className="px-4 py-10 text-center text-sm text-loop-ink-soft">{t.noChats}</li>
               )}
             </>
           )}
@@ -477,14 +477,14 @@ export function MessagesView({
               : isChatOpenOnMobile
                 ? "fixed inset-0 z-[55] flex"
                 : "hidden"
-          } lg:static lg:z-auto lg:flex flex-col min-h-0 bg-[#f0f2f5]`}
+          } lg:static lg:z-auto lg:flex flex-col min-h-0 bg-[#f7ecd9]`}
         >
-          <header className="flex items-center gap-3 px-3 sm:px-5 py-2.5 pt-[max(0.625rem,env(safe-area-inset-top))] bg-white border-b border-gray-200 shrink-0">
+          <header className="flex items-center gap-3 px-3 sm:px-5 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] bg-loop-cream border-b-2 border-loop-cream-dim/70 shrink-0">
             <button
               type="button"
               onClick={closeChat}
               aria-label={t.back}
-              className="lg:hidden w-10 h-10 -ml-1 rounded-full hover:bg-gray-100 text-gray-700 flex items-center justify-center cursor-pointer"
+              className="admin-focus lg:hidden w-11 h-11 -ml-1 rounded-full bg-loop-cream-dim hover:bg-loop-sky text-loop-navy flex items-center justify-center cursor-pointer"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
@@ -492,17 +492,17 @@ export function MessagesView({
             </button>
             <Avatar name={activeName} src={roomAvatar(activeRoom)} size={42} />
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[15px] font-semibold text-gray-900">{activeName}</p>
+              <p className="loop-display truncate text-xl text-loop-navy">{activeName}</p>
             </div>
           </header>
 
           <div
             ref={scrollRef}
             className="flex-1 min-h-0 overflow-y-auto overscroll-contain no-scrollbar px-3 sm:px-6 py-4"
-            style={{ backgroundImage: "radial-gradient(rgba(60,110,230,0.07) 1px, transparent 1px)", backgroundSize: "18px 18px" }}
+            style={{ backgroundImage: "radial-gradient(rgba(13,36,56,0.08) 1.5px, transparent 1.5px)", backgroundSize: "20px 20px" }}
           >
             {messages.length === 0 && pending.length === 0 ? (
-              <p className="h-full flex items-center justify-center text-sm text-gray-500">{t.noMessages}</p>
+              <p className="h-full flex items-center justify-center text-sm font-bold text-loop-ink-soft">{t.noMessages}</p>
             ) : (
               <>
                 {messages.map((msg, idx) => {
@@ -514,8 +514,8 @@ export function MessagesView({
                     <div key={msg.id} className={`group/msg flex items-center gap-1 ${mine ? "justify-end" : "justify-start"} ${startsGroup ? "mt-3" : "mt-1"}`}>
                       {mine && <DeleteMessageButton label={t.deleteMessage} onClick={() => setDeletingMessage(msg)} />}
                       <div
-                        className={`relative max-w-[85%] sm:max-w-[70%] rounded-2xl shadow-sm ${images.length ? "p-1" : "px-3.5 py-2"} ${
-                          mine ? "bg-[#3c6ee6] text-white" : "bg-white text-gray-900"
+                        className={`relative max-w-[85%] sm:max-w-[70%] rounded-[24px] shadow-[0_8px_20px_rgba(8,26,42,0.14)] ${images.length ? "p-1.5" : "px-4 py-2.5"} ${
+                          mine ? "bg-loop-orange text-loop-navy" : "bg-white text-loop-navy ring-1 ring-loop-cream-dim"
                         }                         ${startsGroup ? (mine ? "rounded-tr-md" : "rounded-tl-md") : ""}`}
                       >
                         {images.map((a) => (
@@ -524,7 +524,7 @@ export function MessagesView({
                             type="button"
                             onClick={() => setLightboxImage(a.url ?? null)}
                             aria-label={t.photo}
-                            className="block relative w-60 sm:w-72 aspect-[4/3] rounded-xl overflow-hidden bg-gray-100 cursor-zoom-in"
+                            className="block relative w-60 sm:w-72 aspect-[4/3] rounded-xl overflow-hidden bg-loop-cream-dim/60 cursor-zoom-in"
                           >
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img decoding="async" src={a.url} alt={t.photo} className="absolute inset-0 w-full h-full object-cover" loading="lazy" />
@@ -537,7 +537,7 @@ export function MessagesView({
                           </p>
                         )}
                         <span
-                          className={`absolute bottom-1 right-2.5 flex items-center gap-0.5 text-[10.5px] ${mine ? "text-white/75" : "text-gray-400"} ${
+                          className={`absolute bottom-1 right-3 flex items-center gap-0.5 text-[10.5px] font-bold ${mine ? "text-loop-navy/60" : "text-loop-ink-soft/70"} ${
                             hideBody ? "bottom-2 right-3 px-1.5 rounded bg-black/40 text-white" : ""
                           }`}
                         >
@@ -550,7 +550,7 @@ export function MessagesView({
                 })}
                 {pending.map((p) => (
                   <div key={p.clientMessageId} className="flex justify-end mt-1 opacity-70">
-                    <div className="max-w-[85%] sm:max-w-[70%] rounded-2xl px-3.5 py-2 bg-[#3c6ee6] text-white text-[14.5px]">
+                    <div className="max-w-[85%] sm:max-w-[70%] rounded-[24px] px-4 py-2.5 bg-loop-orange text-loop-navy text-[14.5px] font-medium">
                       {p.previewUrl && (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img decoding="async" src={p.previewUrl} alt={t.photo} className="w-40 rounded-lg mb-1" />
@@ -564,16 +564,16 @@ export function MessagesView({
           </div>
 
           {/* Composer */}
-          <div className="shrink-0 px-2 sm:px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#f0f2f5]">
+          <div className="shrink-0 px-2 sm:px-4 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] bg-[#f7ecd9]">
             {filePreview && (
-              <div className="mb-2 ml-1 inline-flex items-center gap-2 p-1.5 pr-2 bg-white rounded-xl shadow-sm animate-fade-in">
+              <div className="mb-2 ml-1 inline-flex items-center gap-2 p-1.5 pr-2 bg-white rounded-3xl shadow animate-fade-in">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img decoding="async" src={filePreview} alt={t.photo} className="w-14 h-14 rounded-lg object-cover" />
                 <button
                   type="button"
                   onClick={clearFile}
                   aria-label={t.removeAttachment}
-                  className="w-7 h-7 rounded-full hover:bg-gray-100 text-gray-500 flex items-center justify-center cursor-pointer"
+                  className="w-7 h-7 rounded-full hover:bg-loop-cream-dim/60 text-loop-ink-soft flex items-center justify-center cursor-pointer"
                 >
                   ✕
                 </button>
@@ -586,13 +586,13 @@ export function MessagesView({
               }}
               className="flex items-end gap-2"
             >
-              <div className="flex-1 flex items-end gap-1 bg-white rounded-3xl px-2 py-1.5 shadow-sm">
+              <div className="flex-1 flex items-end gap-1 bg-white rounded-[28px] px-2 py-1.5 shadow-[0_10px_26px_rgba(8,26,42,0.14)] ring-1 ring-loop-cream-dim">
                 <button
                   type="button"
                   onClick={() => fileInputRef.current?.click()}
                   aria-label={t.attachImage}
                   title={t.attachImage}
-                  className="w-9 h-9 shrink-0 rounded-full text-gray-500 hover:text-[#3c6ee6] hover:bg-gray-100 flex items-center justify-center transition cursor-pointer"
+                  className="admin-focus w-11 h-11 shrink-0 rounded-full text-loop-ink-soft hover:text-loop-navy hover:bg-loop-sky flex items-center justify-center transition cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
@@ -610,7 +610,7 @@ export function MessagesView({
                   onKeyDown={handleKeyDown}
                   placeholder={t.inputPlaceholder}
                   aria-label={t.typeMessage}
-                  className="flex-1 resize-none bg-transparent py-1.5 text-[15px] sm:text-sm text-gray-900 placeholder-gray-400 focus:outline-none max-h-32 no-scrollbar"
+                  className="flex-1 resize-none bg-transparent px-2 py-2.5 text-[15px] font-medium text-loop-navy placeholder-loop-ink-soft/60 focus:outline-none max-h-32 no-scrollbar"
                 />
                 <input type="file" ref={fileInputRef} onChange={handleFileChange} accept={ACCEPTED} className="hidden" />
               </div>
@@ -619,7 +619,7 @@ export function MessagesView({
                 disabled={sending || (!inputValue.trim() && !file)}
                 aria-label={t.send}
                 title={t.send}
-                className="w-12 h-12 shrink-0 rounded-full bg-[#3c6ee6] hover:bg-[#325ec8] text-white flex items-center justify-center shadow transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+                className="admin-focus w-12 h-12 shrink-0 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy flex items-center justify-center shadow-[0_10px_24px_rgba(232,93,38,0.4)] transition hover:-translate-y-0.5 active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 <svg className="w-5 h-5 translate-x-0.5" fill="currentColor" viewBox="0 0 24 24" aria-hidden>
                   <path d="M3.4 20.4l17.45-7.48a1 1 0 000-1.84L3.4 3.6a.993.993 0 00-1.39.91L2 9.12c0 .5.37.93.87.99L17 12 2.87 13.88c-.5.07-.87.5-.87 1l.01 4.61c0 .71.73 1.2 1.39.91z" />
@@ -629,12 +629,12 @@ export function MessagesView({
           </div>
         </section>
       ) : (
-        <section className="hidden lg:flex items-center justify-center bg-[#f0f2f5] text-sm text-gray-500">
+        <section className="hidden lg:flex items-center justify-center bg-[#f7ecd9] text-sm text-loop-ink-soft">
           <div className="text-center max-w-xs px-6">
-            <div className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-[#3c6ee6]/10 text-[#3c6ee6] flex items-center justify-center">
+            <div className="mx-auto mb-4 w-16 h-16 rounded-[24px] bg-loop-sky text-loop-navy flex items-center justify-center shadow">
               <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" /></svg>
             </div>
-            <p className="font-bold text-gray-700">{t.selectChat}</p>
+            <p className="loop-display text-xl text-loop-navy">{t.selectChat}</p>
           </div>
         </section>
       )}
@@ -668,7 +668,7 @@ function DeleteMessageButton({ label, onClick }: { label: string; onClick: () =>
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="shrink-0 opacity-0 group-hover/msg:opacity-100 focus:opacity-100 w-8 h-8 rounded-full text-gray-400 hover:text-[#a30b0b] hover:bg-white flex items-center justify-center transition cursor-pointer [&_svg]:w-4 [&_svg]:h-4"
+      className="admin-focus shrink-0 opacity-0 group-hover/msg:opacity-100 focus:opacity-100 w-9 h-9 rounded-full text-loop-ink-soft/70 hover:text-white hover:bg-loop-coral flex items-center justify-center transition cursor-pointer [&_svg]:w-4 [&_svg]:h-4"
     >
       {icons.trash}
     </button>

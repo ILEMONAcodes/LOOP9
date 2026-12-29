@@ -27,8 +27,8 @@ function pad(n: number) {
 function Info({ label, value }: { label: string; value: React.ReactNode }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs font-semibold text-gray-500 underline underline-offset-2">{label}</dt>
-      <dd className="text-[15px] font-medium text-gray-900 break-words mt-0.5">{value || "—"}</dd>
+      <dt className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-loop-navy/55">{label}</dt>
+      <dd className="text-[15px] font-bold text-loop-navy break-words mt-1">{value || "—"}</dd>
     </div>
   );
 }
@@ -45,10 +45,10 @@ function ProjectPickerPopover({
   onPick: (projectId: string) => void;
 }) {
   return (
-    <div className="absolute top-full left-0 z-20 mt-2 w-64 max-w-[80vw] rounded-xl bg-white border border-gray-200 shadow-xl p-2 animate-fade-in">
-      <p className="text-[11px] font-bold uppercase tracking-wide text-gray-500 px-2 pb-1">{title}</p>
+    <div className="absolute top-full left-0 z-20 mt-2 w-64 max-w-[80vw] rounded-3xl bg-white ring-1 ring-loop-cream-dim shadow-[0_20px_44px_rgba(8,26,42,0.28)] p-2 animate-fade-in">
+      <p className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60 px-3 pt-1.5 pb-1">{title}</p>
       {projects.length === 0 ? (
-        <p className="text-xs text-gray-400 px-2 py-2">{empty}</p>
+        <p className="text-xs text-loop-ink-soft/70 px-2 py-2">{empty}</p>
       ) : (
         <ul className="max-h-44 overflow-y-auto no-scrollbar">
           {projects.map((p) => (
@@ -56,7 +56,7 @@ function ProjectPickerPopover({
               <button
                 type="button"
                 onClick={() => onPick(p.id)}
-                className="w-full text-left px-2 py-2 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-100 hover:text-gray-900 transition truncate cursor-pointer"
+                className="admin-focus w-full min-h-11 text-left px-3.5 rounded-full text-sm font-bold text-loop-ink-soft hover:bg-loop-sky hover:text-loop-navy transition truncate cursor-pointer"
               >
                 {p.name}
               </button>
@@ -72,7 +72,7 @@ function IdentitySkeleton() {
   return (
     <div className="mt-4 space-y-4" aria-busy="true">
       {[30, 24, 24, 24, 38].map((h, i) => (
-        <div key={i} className="rounded bg-gray-100 animate-pulse" style={{ height: h }} />
+        <div key={i} className="rounded-3xl bg-loop-cream-dim/70 animate-pulse" style={{ height: h }} />
       ))}
     </div>
   );
@@ -201,16 +201,16 @@ export function EmployeeProfileModal({
   return (
     <Modal open={open} onClose={onClose} closeLabel={ui.close} title={name} maxWidth="max-w-6xl">
       {failed ? (
-        <p className="py-10 text-center text-sm text-gray-400">
+        <p className="py-12 px-6 text-center text-sm font-bold text-loop-coral bg-loop-coral/10 rounded-3xl">
           {dict.errors.UNKNOWN}
-          <button type="button" onClick={retry} className="block mx-auto mt-3 text-[#3c6ee6] font-semibold hover:underline cursor-pointer">
+          <button type="button" onClick={retry} className="admin-focus mx-auto mt-4 flex min-h-11 items-center rounded-full bg-loop-orange px-5 font-extrabold text-loop-navy hover:bg-loop-mustard transition cursor-pointer">
             {dict.dashboard.members.retryFetch}
           </button>
         </p>
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-4 sm:gap-5">
           {/* ===== Identity card (screenshot left) ===== */}
-          <aside className="relative min-w-0 bg-white rounded-[24px] border border-gray-200/80 shadow-[0_4px_18px_rgba(11,18,28,0.08)] p-4 sm:p-5 text-gray-900 self-start">
+          <aside className="relative min-w-0 bg-white/70 rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.14)] p-4 sm:p-5 text-loop-navy self-start">
             {/* Action row per employee_controls.png: move (dark) + trash (red)
                 rounded squares grouped left, edit (blue pencil) right. */}
             <div className="relative flex items-center justify-between gap-2">
@@ -224,7 +224,7 @@ export function EmployeeProfileModal({
                     title={pm.move}
                     aria-label={pm.move}
                     onClick={() => setMenu((m) => (m === "move" ? null : "move"))}
-                    className="relative z-20 w-9 h-9 rounded-[10px] bg-[#1e2328] hover:bg-[#2c333a] text-white flex items-center justify-center shadow transition active:scale-95 cursor-pointer"
+                    className="admin-focus relative z-20 w-11 h-11 rounded-full bg-loop-navy hover:bg-loop-sky hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition active:scale-95 cursor-pointer"
                   >
                     <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                       <path strokeLinecap="round" strokeLinejoin="round" d="M3 8h13m0 0-3-3m3 3-3 3" />
@@ -238,7 +238,7 @@ export function EmployeeProfileModal({
                     title={pm.remove}
                     aria-label={pm.remove}
                     onClick={() => setMenu((m) => (m === "remove" ? null : "remove"))}
-                    className="relative z-20 w-9 h-9 rounded-[10px] bg-[#a30b0b] hover:bg-[#c01010] text-white flex items-center justify-center shadow transition active:scale-95 cursor-pointer"
+                    className="admin-focus relative z-20 w-11 h-11 rounded-full bg-loop-coral hover:bg-[#a92f2f] text-white flex items-center justify-center shadow transition active:scale-95 cursor-pointer"
                   >
                     {icons.trash}
                   </button>
@@ -256,7 +256,7 @@ export function EmployeeProfileModal({
                 aria-label={ts.actions.edit}
                 disabled={!user}
                 onClick={() => setEditOpen(true)}
-                className="relative z-20 w-9 h-9 rounded-[10px] bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                className="admin-focus relative z-20 w-11 h-11 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy flex items-center justify-center shadow transition active:scale-95 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
               >
                 <svg className="w-[18px] h-[18px]" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -278,7 +278,7 @@ export function EmployeeProfileModal({
                 switch, no text (mock, localStorage-backed). */}
             <div className="mt-5 flex flex-col gap-3.5">
               <span className="flex items-center gap-3.5">
-                <svg className="w-[18px] h-[18px] text-gray-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-[18px] h-[18px] text-loop-navy shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <rect x="6" y="2.5" width="12" height="19" rx="2.5" />
                   <path strokeLinecap="round" d="M10.5 18.5h3" />
                 </svg>
@@ -297,7 +297,7 @@ export function EmployeeProfileModal({
                 />
               </span>
               <span className="flex items-center gap-3.5">
-                <svg className="w-[18px] h-[18px] text-gray-800 shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
+                <svg className="w-[18px] h-[18px] text-loop-navy shrink-0" fill="none" stroke="currentColor" strokeWidth="1.8" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M12 21s-7-5.5-7-11a7 7 0 0114 0c0 5.5-7 11-7 11z" />
                   <circle cx="12" cy="10" r="2.5" />
                 </svg>
@@ -320,7 +320,7 @@ export function EmployeeProfileModal({
             {/* Contact fields, stacked per the screenshot. Vacation stays in the
                 legend on the timesheet card. */}
             {user ? (
-              <dl className="mt-4 space-y-4">
+              <dl className="mt-5 space-y-2.5 [&>div]:rounded-3xl [&>div]:bg-loop-cream [&>div]:ring-1 [&>div]:ring-loop-cream-dim [&>div]:px-4 [&>div]:py-3">
                 <Info label={ts.fields.firstName} value={firstName} />
                 <Info label={ts.fields.lastName} value={lastName} />
                 <Info label={ts.fields.phone} value={user.phone || ""} />

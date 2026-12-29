@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="LOOP9 app icon">
+  <title>LOOP9 app icon</title>
+  <rect width="512" height="512" rx="114" fill="#081a2a"/>
+  <g transform="translate(79.64 74.81) scale(1.372)">
+    <path d="M192.71 133.87 A74.50 74.50 0 1 1 192.71 42.13 A14.50 14.50 0 0 1 169.85 59.99 A45.50 45.50 0 1 0 169.85 116.01 A14.50 14.50 0 0 1 192.71 133.87 Z" fill="#fff6e9" fill-rule="evenodd"/>
+    <path d="M167.00 53.50 L196.00 48.00 C210.00 130.00 200.00 220.00 122.00 241.00 L113.00 214.00 C172.00 198.00 180.00 128.00 167.00 53.50 Z" fill="#e85d26" fill-rule="evenodd"/>
+  </g>
+</svg>

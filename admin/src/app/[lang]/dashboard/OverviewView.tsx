@@ -26,9 +26,9 @@ import { Modal, StatTile, inputClass, buttonClass, useToast } from "./components
 /** Which stat tile opened the member modal; drives the member list and its deep link. */
 type MemberBucket = "all" | "active" | "inactive" | "vacation" | "absent";
 
-/** Compact solid-blue action button behind the three header CTAs. */
+/** Burnt-orange pill behind the three header CTAs. */
 const ctaClass =
-  "admin-focus inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-2 sm:px-5 py-2.5 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white text-[10px] sm:text-sm font-bold shadow-[0_6px_14px_rgba(60,110,230,0.25)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "admin-focus inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-2 sm:px-5 py-2.5 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy text-[10px] sm:text-sm font-extrabold shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 export function OverviewView({
   projects,
@@ -286,9 +286,9 @@ export function OverviewView({
         : absentIds.has(id)
           ? "#c026d3"
           : activeIds.has(id)
-            ? "#0ead69"
+            ? "#0e7c4a"
             : inactiveIds.has(id)
-              ? "#a81c1c"
+              ? "#c93b3b"
               : "#6b7280",
     [onVacationIds, absentIds, activeIds, inactiveIds],
   );
@@ -701,7 +701,25 @@ export function OverviewView({
   );
 
   return (
-    <div className="space-y-7 animate-fade-in">
+    <div className="space-y-6 animate-fade-in">
+      {/* Colour-block header band: the overview in the landing language. */}
+      <div className="relative overflow-hidden rounded-[32px] bg-loop-orange px-6 py-7 text-loop-navy shadow-[0_18px_44px_rgba(8,26,42,0.4)] sm:px-8">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-10 -top-16 h-56 w-56 rounded-full border-[14px] border-loop-navy/15"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -right-2 top-16 h-28 w-28 rounded-full border-[10px] border-dashed border-loop-navy/20"
+        />
+        <p className="loop-eyebrow text-loop-navy/70">LOOP9</p>
+        <h1 className="loop-display relative mt-2 text-5xl sm:text-6xl">
+          {dict.dashboard.sidebar.overview}
+        </h1>
+        <p className="relative mt-3 text-base font-extrabold text-loop-navy/85">
+          {activeEmployees.length} {tBadges.active} · {employees.length} {tBadges.employees}
+        </p>
+      </div>
       {/* Mobile action bar — on md+ the CTAs and search host in the shell top bar next to the logo. */}
       <div className="md:hidden space-y-3">
 
@@ -744,7 +762,7 @@ export function OverviewView({
               </svg>
               <span className="truncate">{dict.dashboard.sidebar.messages}</span>
               {unreadMessages > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-[10px] font-bold flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-loop-coral text-[10px] font-extrabold flex items-center justify-center">
                   {unreadMessages}
                 </span>
               )}
@@ -753,7 +771,7 @@ export function OverviewView({
 
           {/* Search: mobile/tablet only — from md up the shell top bar owns it (results counter stays here). */}
           <div className="relative w-full sm:w-72 sm:ml-auto">
-            <svg className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+            <svg className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-loop-ink-soft" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
             <input
@@ -765,7 +783,7 @@ export function OverviewView({
               className={`${inputClass} !pl-10 !pr-14 border-transparent`}
             />
             <span
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-semibold text-gray-400 tabular-nums whitespace-nowrap"
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[10px] font-extrabold text-loop-ink-soft tabular-nums whitespace-nowrap"
               aria-live="polite"
             >
               {filteredProjects.length} / {projectList.length}
@@ -779,32 +797,39 @@ export function OverviewView({
         <StatTile
           label={tBadges.employees}
           value={employees.length}
-          dot="#6d95f5"
+          dot="#8ecfe8"
+          filled
+          darkText
           onClick={() => setMemberModal("all")}
         />
         <StatTile
           label={tBadges.active}
           value={activeEmployees.length}
-          dot="#0ead69"
+          dot="#0e7c4a"
+          filled
           onClick={() => setMemberModal("active")}
         />
         <StatTile
           label={tBadges.inactive}
           value={inactiveEmployees.length}
-          dot="#a81c1c"
+          dot="#c93b3b"
+          filled
           onClick={() => setMemberModal("inactive")}
         />
         <StatTile
           label={tBadges.vacation}
           value={vacationPeople.length}
-          dot="#d68936"
+          dot="#e9b44c"
+          filled
+          darkText
           attention={vacationPeople.some((l) => l.status === "pending")}
           onClick={() => setMemberModal("vacation")}
         />
         <StatTile
           label={tBadges.absent}
           value={absentPeople.length}
-          dot="#c026d3"
+          dot="#16334d"
+          filled
           attention={absentPeople.some((l) => l.status === "pending")}
           onClick={() => setMemberModal("absent")}
         />
@@ -841,22 +866,22 @@ export function OverviewView({
                   e.dataTransfer.getData("application/x-counted-employee") || e.dataTransfer.getData("text/plain");
                 if (employeeId) handleDropEmployee(project, employeeId);
               }}
-              className={`bg-white rounded-2xl p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 cursor-pointer text-gray-900 border border-gray-200/80 shadow-[0_4px_16px_rgba(0,0,0,0.10)] hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.18)] hover:ring-4 hover:ring-[#4169e1]/20 ${
-                dropTargetId === project.id ? "!ring-4 !ring-[#3c6ee6]/60 !border-[#3c6ee6]/60" : ""
+              className={`bg-loop-cream rounded-[28px] p-5 sm:p-6 flex flex-col justify-between transition-all duration-200 cursor-pointer text-loop-navy ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.35)] hover:-translate-y-1 hover:shadow-[0_22px_48px_rgba(8,26,42,0.45)] hover:ring-4 hover:ring-loop-orange/50 ${
+                dropTargetId === project.id ? "!ring-4 !ring-loop-orange" : ""
               }`}
             >
               <div className="flex flex-wrap items-start justify-between gap-3 mb-4">
                 {projectTasks.length > 0 ? (
-                  <div className="inline-flex items-center rounded-lg overflow-hidden font-bold text-white text-sm shadow-sm">
-                    <span title={tCard.openTasks} className="bg-[#9c0d0d] px-3.5 py-1.5">
+                  <div className="inline-flex items-center rounded-full overflow-hidden font-extrabold text-white text-sm shadow-sm">
+                    <span title={tCard.openTasks} className="bg-loop-coral px-3.5 py-1.5">
                       {open}
                     </span>
-                    <span title={tCard.doneTasks} className="bg-[#0ead69] px-3.5 py-1.5 tracking-wider">
+                    <span title={tCard.doneTasks} className="bg-loop-green px-3.5 py-1.5 tracking-wider">
                       {project.code}
                     </span>
                   </div>
                 ) : (
-                  <div className="inline-flex items-center bg-[#8f969d] text-white font-bold text-sm px-3.5 py-1.5 rounded-lg shadow-sm tracking-wider">
+                  <div className="inline-flex items-center bg-loop-navy text-loop-cream font-extrabold text-sm px-3.5 py-1.5 rounded-full shadow-sm tracking-wider">
                     {project.code}
                   </div>
                 )}
@@ -864,10 +889,10 @@ export function OverviewView({
                 {(() => {
                   const [aC, iC, vC, abC] = cardBucketCounts(project.id);
                   const cfgs = [
-                    { bucket: "active", count: aC, bg: "#0ead69", label: tBadges.active },
-                    { bucket: "inactive", count: iC, bg: "#a81c1c", label: tBadges.inactive },
-                    { bucket: "vacation", count: vC, bg: "#d68936", label: tBadges.vacation },
-                    { bucket: "absent", count: abC, bg: "#c026d3", label: tBadges.absent },
+                    { bucket: "active", count: aC, bg: "#0e7c4a", label: tBadges.active },
+                    { bucket: "inactive", count: iC, bg: "#c93b3b", label: tBadges.inactive },
+                    { bucket: "vacation", count: vC, bg: "#e9b44c", label: tBadges.vacation },
+                    { bucket: "absent", count: abC, bg: "#16334d", label: tBadges.absent },
                   ] as const;
                   return (
                     <div className="flex items-center gap-1.5">
@@ -881,7 +906,7 @@ export function OverviewView({
                             e.stopPropagation();
                             setCardBucketModal({ projectId: project.id, bucket: cfg.bucket });
                           }}
-                          className="w-6 h-6 rounded-md text-white text-[10px] font-bold flex items-center justify-center shadow-sm transition-transform active:scale-95 cursor-pointer"
+                          className="admin-focus w-8 h-8 rounded-full text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                           style={{ backgroundColor: cfg.bg }}
                         >
                           {cfg.count}
@@ -892,11 +917,11 @@ export function OverviewView({
                 })()}
               </div>
 
-              <div className="w-full border-t border-gray-200/80 mb-4" />
+              <div className="w-full border-t-2 border-loop-cream-dim mb-4" />
 
-              <div className="text-center py-2 mb-4 flex-1">
-                <span className="block text-base sm:text-lg font-bold tracking-tight">{project.name}</span>
-                <span className="block text-sm text-gray-500 mt-0.5">{project.address || tCard.streetPlaceholder}</span>
+              <div className="py-2 mb-4 flex-1">
+                <span className="loop-display block text-2xl sm:text-[1.7rem]">{project.name}</span>
+                <span className="block text-sm font-semibold text-loop-ink-soft mt-1">{project.address || tCard.streetPlaceholder}</span>
               </div>
 
               {/* Screenshot 219, bottom strip left to right: chat · materials · overview · edit · calendar. */}
@@ -909,13 +934,13 @@ export function OverviewView({
                     e.stopPropagation();
                     void openProjectChat(project);
                   }}
-                  className="relative flex-1 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-pointer"
+                  className="admin-focus relative flex-1 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                   {unreadMessages > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#a30b0b] border-2 border-white rounded-full text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-loop-coral border-2 border-loop-cream rounded-full text-[9px] font-bold flex items-center justify-center">
                       {unreadMessages}
                     </span>
                   )}
@@ -928,7 +953,7 @@ export function OverviewView({
                     e.stopPropagation();
                     void openProjectMaterials(project);
                   }}
-                  className="relative flex-1 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-pointer"
+                  className="admin-focus relative flex-1 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
@@ -942,14 +967,14 @@ export function OverviewView({
                     e.stopPropagation();
                     setOverviewProjectId(project.id);
                   }}
-                  className="relative flex-1 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-pointer"
+                  className="admin-focus relative flex-1 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                   </svg>
                   {open > 0 && (
-                    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-[#a30b0b] border-2 border-white rounded-full text-[9px] font-bold flex items-center justify-center">
+                    <span className="absolute -top-1 -right-1 min-w-4 h-4 px-1 bg-loop-coral border-2 border-loop-cream rounded-full text-[9px] font-bold flex items-center justify-center">
                       {open}
                     </span>
                   )}
@@ -962,7 +987,7 @@ export function OverviewView({
                     e.stopPropagation();
                     setTasksProject(project);
                   }}
-                  className="flex-1 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-pointer [&_svg]:w-5 [&_svg]:h-5"
+                  className="admin-focus flex-1 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer [&_svg]:w-5 [&_svg]:h-5"
                 >
                   {/* Checklist / tasks icon */}
                   <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -979,7 +1004,7 @@ export function OverviewView({
                     e.stopPropagation();
                     setCalendarProject(project);
                   }}
-                  className="flex-1 h-10 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow transition-transform active:scale-95 cursor-pointer [&_svg]:w-5 [&_svg]:h-5"
+                  className="admin-focus flex-1 h-11 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-loop-cream flex items-center justify-center shadow transition-all hover:-translate-y-0.5 active:scale-95 cursor-pointer [&_svg]:w-5 [&_svg]:h-5"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
@@ -991,8 +1016,8 @@ export function OverviewView({
         })}
 
         {filteredProjects.length === 0 && (
-          <div className="col-span-full py-16 text-center text-white/60 bg-white/5 rounded-2xl border border-white/10">
-            <p className="text-base font-medium">{tCard.noProjects}</p>
+          <div className="col-span-full py-16 text-center text-loop-cream/70 bg-white/5 rounded-[28px] border border-white/10">
+            <p className="loop-display text-2xl">{tCard.noProjects}</p>
           </div>
         )}
       </div>

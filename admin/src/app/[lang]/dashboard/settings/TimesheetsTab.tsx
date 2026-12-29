@@ -59,7 +59,7 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
 
   return (
     <Card title={t.title} description={t.description}>
-      <div role="tablist" aria-label={t.title} className="mb-4 flex gap-1 p-1 rounded-xl bg-gray-100 overflow-x-auto no-scrollbar">
+      <div role="tablist" aria-label={t.title} className="mb-5 flex gap-1.5 p-1.5 rounded-full bg-loop-cream-dim overflow-x-auto no-scrollbar">
         {(["toFinalize", "waiting", "finalized", "all"] as const).map((key) => (
           <button
             key={key}
@@ -67,26 +67,29 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
             role="tab"
             aria-selected={filter === key}
             onClick={() => setFilter(key)}
-            className={`shrink-0 px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer ${filter === key ? "bg-white shadow text-gray-900" : "text-gray-500"}`}
+            className={`admin-focus shrink-0 min-h-11 px-4 rounded-full text-sm font-extrabold transition cursor-pointer ${filter === key ? "bg-loop-navy shadow text-loop-cream" : "text-loop-navy/60 hover:text-loop-navy"}`}
           >
-            {t.filters[key]} <span className="text-gray-400">{count(key)}</span>
+            {t.filters[key]}{" "}
+            <span className={`ml-1 rounded-full px-2 py-0.5 text-[11px] font-black tabular-nums ${filter === key ? "bg-loop-orange text-loop-navy" : "bg-loop-cream-dim text-loop-navy/60"}`}>
+              {count(key)}
+            </span>
           </button>
         ))}
       </div>
       {rows === null ? (
-        <p className="text-sm text-gray-500">{dict.common.loading}</p>
+        <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
       ) : list.length === 0 ? (
-        <p className="text-sm text-gray-500">{t.empty}</p>
+        <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.empty}</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="space-y-2.5">
           {list.map((r) => (
-            <li key={r.id} className="py-3 flex flex-wrap items-center gap-3">
+            <li key={r.id} className="flex flex-wrap items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5">
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-sm">
+                <p className="font-extrabold text-[15px]">
                   {r.first_name} {r.last_name} · {monthFmt.format(new Date(`${String(r.period_month).slice(0, 7)}-01T00:00:00Z`))}
-                  {r.revision > 1 && <span className="text-xs text-gray-400"> · {t.revision} {r.revision}</span>}
+                  {r.revision > 1 && <span className="text-xs text-loop-ink-soft/70"> · {t.revision} {r.revision}</span>}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-[13px] font-semibold text-loop-ink-soft mt-0.5">
                   {r.finalized_at
                     ? `${t.finalizedAt} ${dateTime.format(new Date(r.finalized_at))}`
                     : r.employee_confirmed_at
@@ -98,7 +101,7 @@ export function TimesheetsTab({ onSuccess, onError }: { onSuccess: (msg: string)
               </div>
               <Pill tone={STATUS_TONE[r.status] ?? "gray"}>{statuses[r.status] ?? r.status}</Pill>
               {r.status === "employee_confirmed" && (
-                <button type="button" disabled={busy !== null} onClick={() => finalize(r)} className={buttonClass.primary}>
+                <button type="button" disabled={busy !== null} onClick={() => finalize(r)} className={buttonClass.success}>
                   {t.finalize}
                 </button>
               )}

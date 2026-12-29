@@ -35,15 +35,22 @@ export function ProjectCreatedView({ projectId }: { projectId: string }) {
 
   return (
     <div className="max-w-xl mx-auto animate-fade-in space-y-5">
-      <header className="text-center">
-        <h1 className="text-2xl font-bold tracking-tight">{project?.name ?? tCard.qrTitle}</h1>
-        {project && <p className="text-sm text-gray-500 mt-1">{project.address || tCard.streetPlaceholder}</p>}
+      <header className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-loop-green px-6 py-8 text-center text-white shadow-[0_18px_44px_rgba(8,26,42,0.35)]">
+        <span aria-hidden="true" className="pointer-events-none absolute -left-12 -top-16 h-44 w-44 rounded-full border-[18px] border-white/15" />
+        <span aria-hidden="true" className="pointer-events-none absolute -right-8 -bottom-20 h-40 w-40 rounded-full border-[14px] border-dashed border-white/15" />
+        <span aria-hidden="true" className="relative mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-white text-loop-green shadow">
+          <svg className="h-7 w-7" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </span>
+        <h1 className="relative loop-display text-4xl sm:text-5xl">{project?.name ?? tCard.qrTitle}</h1>
+        {project && <p className="relative text-[15px] font-bold text-white/85 mt-2.5">{project.address || tCard.streetPlaceholder}</p>}
       </header>
 
       <Card title={tCard.qrTitle}>
         <div className="flex flex-col items-center gap-5">
           {failed ? (
-            <p className="text-sm text-gray-400">{tCard.noProjects}</p>
+            <p className="rounded-3xl bg-loop-coral/10 px-5 py-4 text-sm font-bold text-loop-coral">{tCard.noProjects}</p>
           ) : project ? (
             <>
               <ProjectQR
@@ -60,17 +67,17 @@ export function ProjectCreatedView({ projectId }: { projectId: string }) {
                   print: tCard.printQr,
                 }}
               />
-              <div className="w-full max-w-sm rounded-xl bg-blue-50/70 border border-blue-200/80 p-3 text-center">
-                <p className="text-xs text-blue-900 font-medium">
+              <div className="w-full max-w-sm rounded-3xl bg-loop-sky px-5 py-4 text-center">
+                <p className="text-sm text-loop-navy font-bold leading-relaxed">
                   {tCard.codeRegistrationHint ||
                     "Give this code or QR to employees during mobile registration so they are automatically added to this project."}
                 </p>
               </div>
             </>
           ) : (
-            <div className="w-[220px] h-[220px] rounded-2xl bg-gray-100 animate-pulse" aria-hidden="true" />
+            <div className="w-[220px] h-[220px] rounded-[28px] bg-loop-cream-dim animate-pulse" aria-hidden="true" />
           )}
-          <p className="text-xs text-gray-500 text-center max-w-xs">{tCard.qrHint}</p>
+          <p className="text-sm font-semibold text-loop-ink-soft text-center max-w-sm leading-relaxed">{tCard.qrHint}</p>
         </div>
       </Card>
 

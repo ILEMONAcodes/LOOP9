@@ -133,8 +133,8 @@ export function ProjectQR({
         await navigator.share({
           title: projectName,
           text: projectCode
-            ? `Open ${projectName} in Counted-Tech (Code: ${projectCode})`
-            : `Open ${projectName} in Counted-Tech`,
+            ? `Open ${projectName} in LOOP9 (Code: ${projectCode})`
+            : `Open ${projectName} in LOOP9`,
           url: deepLink,
         });
         return;
@@ -205,7 +205,7 @@ export function ProjectQR({
                 ? `<div class="code-box">Code: ${projectCode}</div>`
                 : ""
             }
-            <p>Scan with Counted-Tech mobile app or enter the project code during registration to join this project automatically.</p>
+            <p>Scan with the LOOP9 mobile app or enter the project code during registration to join this project automatically.</p>
             <img src="${dataUrl}" alt="QR code" />
             <div class="link">${deepLink}</div>
           </div>
@@ -224,7 +224,7 @@ export function ProjectQR({
   if (!dataUrl) {
     return (
       <div
-        className="w-[220px] h-[220px] rounded-2xl bg-gray-100 animate-pulse"
+        className="w-[220px] h-[220px] rounded-[28px] bg-loop-cream-dim animate-pulse"
         aria-hidden="true"
       />
     );
@@ -233,7 +233,7 @@ export function ProjectQR({
   return (
     <div className="flex flex-col items-center gap-4 w-full max-w-xs mx-auto">
       {/* QR Code Container with subtle frame & Project Code Pill */}
-      <div className="p-3 bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col items-center justify-center w-full">
+      <div className="p-4 bg-white rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.14)] flex flex-col items-center justify-center w-full">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={dataUrl}
@@ -244,19 +244,19 @@ export function ProjectQR({
         />
 
         {projectCode && (
-          <div className="mt-3 w-full flex items-center justify-between gap-2 px-3 py-1.5 bg-gray-50 border border-gray-200/80 rounded-xl">
+          <div className="mt-3 w-full flex items-center justify-between gap-2 px-4 py-2.5 bg-loop-navy rounded-full">
             <div className="flex items-center gap-1.5 min-w-0">
-              <span className="text-[11px] font-semibold text-gray-500 uppercase tracking-wider">
+              <span className="text-[11px] font-black text-loop-cream/60 uppercase tracking-[0.1em]">
                 Code:
               </span>
-              <span className="font-mono font-bold text-sm text-[#1e293b] tracking-wider truncate">
+              <span className="font-mono font-black text-sm text-loop-cream tracking-wider truncate">
                 {projectCode}
               </span>
             </div>
             <button
               type="button"
               onClick={handleCopyCode}
-              className="text-xs font-semibold text-[#3c6ee6] hover:text-[#2d55b8] transition-colors cursor-pointer shrink-0"
+              className="admin-focus inline-flex min-h-11 items-center rounded-full bg-loop-orange px-3.5 text-[13px] font-extrabold text-loop-navy hover:bg-loop-mustard transition cursor-pointer shrink-0"
             >
               {copiedCode ? tCopied : tCopyCode}
             </button>
@@ -270,7 +270,7 @@ export function ProjectQR({
         <button
           type="button"
           onClick={handleShare}
-          className={`${buttonClass.primary} py-2 px-4 text-xs font-semibold`}
+          className={`${buttonClass.primary} !px-4`}
           title={tShare}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -283,15 +283,15 @@ export function ProjectQR({
         <button
           type="button"
           onClick={handleCopyLink}
-          className={`${buttonClass.secondary} py-2 px-3 text-xs`}
+          className={`${buttonClass.quiet} !px-4`}
           title={tCopy}
         >
           {copied ? (
             <>
-              <svg className="w-4 h-4 text-green-600" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-loop-green" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
               </svg>
-              <span className="text-green-600">{tCopied}</span>
+              <span className="text-loop-green">{tCopied}</span>
             </>
           ) : (
             <>
@@ -307,7 +307,7 @@ export function ProjectQR({
         <a
           href={dataUrl}
           download={`${projectName || "project"}-qr.png`}
-          className={`${buttonClass.secondary} py-2 px-3 text-xs inline-flex items-center gap-1.5`}
+          className={`${buttonClass.quiet} !px-4`}
           title={tDownload}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
@@ -320,7 +320,7 @@ export function ProjectQR({
         <button
           type="button"
           onClick={handlePrint}
-          className={`${buttonClass.secondary} py-2 px-3 text-xs`}
+          className={`${buttonClass.quiet} !px-4`}
           title={tPrint}
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

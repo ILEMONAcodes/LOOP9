@@ -70,19 +70,19 @@ export function VehiclesTab({
       }
     >
       {vehicles === null ? (
-        <p className="text-sm text-gray-500">{dict.common.loading}</p>
+        <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
       ) : vehicles.length === 0 ? (
-        <p className="text-sm text-gray-500">{t.empty}</p>
+        <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.empty}</p>
       ) : (
-        <ul className="divide-y divide-gray-100">
+        <ul className="space-y-2.5">
           {vehicles.map((v) => (
-            <li key={v.id} className="py-3 flex flex-wrap items-center gap-3">
+            <li key={v.id} className="flex flex-wrap items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3.5">
               <div className="min-w-0 flex-1">
-                <p className="font-semibold text-sm">
-                  <span className="font-mono">{v.plate}</span>
-                  {v.label && <span className="text-gray-500 font-normal"> · {v.label}</span>}
+                <p className="flex flex-wrap items-center gap-2">
+                  <span className="rounded-lg bg-loop-navy px-2.5 py-1 font-mono text-sm font-black tracking-wider text-loop-cream">{v.plate}</span>
+                  {v.label && <span className="font-extrabold text-[15px]">{v.label}</span>}
                 </p>
-                <p className="text-xs text-gray-500">
+                <p className="text-[13px] font-semibold text-loop-ink-soft mt-1.5">
                   {v.assigned_user_id
                     ? `${t.driver}: ${userName(v.assigned_user_id)}${v.valid_to ? ` (${t.until} ${fmt(v.valid_to)})` : ""}`
                     : t.unassigned}
@@ -93,10 +93,10 @@ export function VehiclesTab({
               </button>
               {isOwner && (
                 <>
-                  <button type="button" onClick={() => setEditing(v)} aria-label={`${ui.edit} ${v.plate}`} className={`${buttonClass.secondary} px-3`}>
+                  <button type="button" onClick={() => setEditing(v)} aria-label={`${ui.edit} ${v.plate}`} className={`${buttonClass.quiet} !px-3.5`}>
                     {icons.pencil}
                   </button>
-                  <button type="button" onClick={() => setDeleting(v)} aria-label={`${ui.delete} ${v.plate}`} className={`${buttonClass.secondary} px-3 text-[#a30b0b]`}>
+                  <button type="button" onClick={() => setDeleting(v)} aria-label={`${ui.delete} ${v.plate}`} className={`${buttonClass.quiet} !px-3.5 !text-loop-coral`}>
                     {icons.trash}
                   </button>
                 </>
@@ -208,7 +208,7 @@ function VehicleFormModal({
           )}
         </Field>
         <div className="flex gap-3 pt-2">
-          <button type="button" onClick={onClose} className={`${buttonClass.secondary} flex-1`}>
+          <button type="button" onClick={onClose} className={`${buttonClass.quiet} flex-1`}>
             {ui.cancel}
           </button>
           <button type="submit" disabled={saving} className={`${buttonClass.primary} flex-1 inline-flex items-center justify-center gap-2`}>
@@ -295,20 +295,20 @@ function AssignmentsModal({
     <Modal open onClose={onClose} closeLabel={ui.close} title={interpolate(t.assignmentsTitle, { plate: vehicle.plate })} maxWidth="max-w-lg">
       <div className="space-y-5">
         {rows === null ? (
-          <p className="text-sm text-gray-500">{dict.common.loading}</p>
+          <p className="py-10 text-center text-sm font-bold text-loop-ink-soft">{dict.common.loading}</p>
         ) : rows.length === 0 ? (
-          <p className="text-sm text-gray-500">{t.noAssignments}</p>
+          <p className="rounded-3xl border-2 border-dashed border-loop-cream-dim bg-white/50 px-6 py-10 text-center text-sm font-bold text-loop-ink-soft">{t.noAssignments}</p>
         ) : (
-          <ul className="divide-y divide-gray-100">
+          <ul className="space-y-2.5">
             {rows.map((a) => {
               const open = !a.valid_to || a.valid_to.slice(0, 10) >= today();
               return (
-                <li key={a.id} className="py-2 flex items-center gap-3">
+                <li key={a.id} className="flex items-center gap-3 rounded-3xl bg-white/70 ring-1 ring-loop-cream-dim px-4 py-3">
                   <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold truncate">
+                    <p className="text-[15px] font-extrabold truncate">
                       {a.first_name} {a.last_name}
                     </p>
-                    <p className="text-xs text-gray-500">
+                    <p className="text-xs text-loop-ink-soft">
                       {fmt(a.valid_from)} – {a.valid_to ? fmt(a.valid_to) : t.openEnded}
                     </p>
                   </div>
@@ -322,8 +322,8 @@ function AssignmentsModal({
             })}
           </ul>
         )}
-        <form onSubmit={assign} noValidate className="space-y-3 border-t border-gray-100 pt-4">
-          <p className="text-xs font-semibold text-gray-600">{t.newAssignment}</p>
+        <form onSubmit={assign} noValidate className="space-y-3 border-t-2 border-loop-cream-dim/70 pt-5">
+          <p className="loop-display text-lg">{t.newAssignment}</p>
           <Field label={t.driver} error={errors.userId}>
             {(id) => (
               <select

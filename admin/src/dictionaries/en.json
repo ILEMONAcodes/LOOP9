@@ -15,6 +15,8 @@
   },
   "auth": {
     "login": {
+      "heading": "Welcome back.",
+      "subheading": "Sign in to see the day as it happens.",
       "emailPlaceholder": "Email",
       "passwordPlaceholder": "Password",
       "forgotPassword": "Forgot password",
@@ -84,7 +86,7 @@
       "noMaterials": "No material consumption for this project yet",
       "noMembers": "No members assigned yet",
       "qrTitle": "Share project QR code",
-      "qrHint": "Scan or share this code to open the project in the Counted-Tech app.",
+      "qrHint": "Scan or share this code to open the project in the LOOP9 app.",
       "shareQr": "Share QR code",
       "copyLink": "Copy link",
       "copied": "Copied!",

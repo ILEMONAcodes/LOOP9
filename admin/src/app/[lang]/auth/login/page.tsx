@@ -17,15 +17,15 @@ function LuluLoginError({ message }: { message: string }) {
   if (!error) return null;
   const detail = error.length > 300 ? error.slice(0, 300) : error;
   return (
-    <div role="alert" className="mb-4 w-full rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700">
+    <div role="alert" className="mb-4 w-full rounded-[20px] border border-loop-coral/30 bg-loop-coral/10 px-4 py-3 text-[13.5px] text-loop-coral">
       <p className="font-medium">{message}</p>
-      <p className="mt-1 break-words text-red-600">{detail}</p>
+      <p className="mt-1 break-words">{detail}</p>
     </div>
   );
 }
 
 const fieldClass =
-  "w-full px-5 py-3.5 bg-white text-gray-800 placeholder-gray-400 text-[15px] rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] border border-transparent focus:border-[#52b9ee] focus:outline-none focus:ring-2 focus:ring-[#52b9ee]/20 transition aria-[invalid=true]:border-red-500";
+  "w-full min-h-13 px-5 py-3.5 bg-loop-cream text-loop-navy placeholder-loop-ink-soft/60 text-[15px] font-semibold rounded-full border-2 border-transparent focus:border-loop-orange focus:outline-none focus:ring-4 focus:ring-loop-orange/20 transition aria-[invalid=true]:border-loop-coral";
 
 export default function LoginPage() {
   const { locale, dict } = useI18n();
@@ -79,6 +79,8 @@ export default function LoginPage() {
 
   return (
     <AuthCardLayout>
+      <h1 className="loop-display text-4xl text-loop-navy">{dict.auth.login.heading}</h1>
+      <p className="mb-7 mt-2 font-semibold text-loop-ink-soft">{dict.auth.login.subheading}</p>
       <Suspense fallback={null}>
         <LuluLoginError message={dict.auth.login.luluError} />
       </Suspense>
@@ -116,7 +118,7 @@ export default function LoginPage() {
           <div className="flex justify-end">
             <Link
               href={`/${locale}/auth/forgot-password`}
-              className="text-[13px] font-semibold text-[#1e2328] hover:underline underline-offset-2 transition"
+              className="text-[13px] font-extrabold text-loop-navy hover:text-loop-orange-deep hover:underline underline-offset-4 transition"
             >
               {dict.auth.login.forgotPassword}
             </Link>
@@ -124,7 +126,7 @@ export default function LoginPage() {
         </div>
 
         {error && (
-          <p role="alert" className="text-[13.5px] text-red-600 font-medium animate-fade-in">
+          <p role="alert" className="text-[13.5px] text-loop-coral font-bold animate-fade-in">
             {error}
           </p>
         )}
@@ -133,7 +135,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3.5 px-4 bg-[#212529] hover:bg-[#15181b] active:scale-[0.99] text-white font-semibold text-[16px] rounded-xl shadow-[0_4px_12px_rgba(0,0,0,0.2)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
+            className="admin-focus w-full min-h-13 py-3.5 px-4 bg-loop-navy hover:bg-loop-orange hover:text-loop-navy active:scale-[0.99] text-loop-cream font-extrabold text-[16px] rounded-full shadow-[0_12px_28px_rgba(8,26,42,0.28)] transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75"
           >
             {isLoading && (
               <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">

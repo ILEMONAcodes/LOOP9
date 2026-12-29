@@ -9,7 +9,7 @@ export function interpolate(template: string, vars: Record<string, string | numb
 }
 
 export const inputClass =
-  "w-full min-h-11 px-4 py-2.5 bg-white text-gray-900 placeholder-gray-400 text-sm rounded-xl border border-gray-200 focus:border-[#3c6ee6] focus:outline-none focus:ring-4 focus:ring-[#3c6ee6]/15 transition disabled:bg-gray-50 disabled:text-gray-700 disabled:cursor-not-allowed";
+  "w-full min-h-11 px-4 py-2.5 bg-white text-loop-navy placeholder-loop-ink-soft/60 text-sm font-semibold rounded-2xl border-2 border-loop-cream-dim focus:border-loop-orange focus:outline-none focus:ring-4 focus:ring-loop-orange/20 transition disabled:bg-loop-cream disabled:text-loop-ink-soft disabled:cursor-not-allowed";
 
 /** Shared inline busy spinner for buttons and rows. */
 export function Spinner({ className = "w-4 h-4" }: { className?: string }) {
@@ -23,31 +23,61 @@ export function Spinner({ className = "w-4 h-4" }: { className?: string }) {
 
 export const buttonClass = {
   primary:
-    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white text-sm font-bold shadow-[0_6px_14px_rgba(60,110,230,0.25)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy text-sm font-extrabold shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
   danger:
-    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-xl bg-[#a30b0b] hover:bg-[#850909] text-white text-sm font-bold shadow-sm transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50",
+    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-loop-coral hover:bg-[#a92f2f] text-white text-sm font-extrabold shadow-[0_10px_24px_rgba(201,59,59,0.3)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+  /** Navy pill — the default companion to the orange primary on cream surfaces. */
   secondary:
-    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 text-sm font-bold transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer",
+    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-loop-navy hover:bg-loop-navy-raised text-loop-cream text-sm font-extrabold shadow-[0_10px_24px_rgba(13,36,56,0.28)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+  /** Positive confirm (approve, restore) — green means go, same as the working state. */
+  success:
+    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-loop-green hover:bg-[#0a6339] text-white text-sm font-extrabold shadow-[0_10px_24px_rgba(14,124,74,0.3)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+  /** Quiet pill for cancel/dismiss on cream: cream-dim fill, navy text, no shadow. */
+  quiet:
+    "admin-focus inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-full bg-loop-cream-dim hover:bg-[#ecdcc0] text-loop-navy text-sm font-extrabold transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
   icon:
-    "w-10 h-10 shrink-0 rounded-xl bg-[#3c6ee6] hover:bg-[#4d7ef2] text-white flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
+    "admin-focus w-11 h-11 shrink-0 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy flex items-center justify-center shadow-sm transition active:scale-95 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed",
 };
+
+/** Colour-block page hero, matching the overview's orange block. Light fills take navy text. */
+const HERO_TONE = {
+  orange: "bg-loop-orange text-loop-navy",
+  sky: "bg-loop-sky text-loop-navy",
+  mustard: "bg-loop-mustard text-loop-navy",
+  cream: "bg-loop-cream text-loop-navy",
+  navy: "bg-loop-navy-raised text-loop-cream",
+} as const;
 
 export function PageHeader({
   title,
   subtitle,
   actions,
+  tone = "orange",
 }: {
   title: string;
   subtitle?: string;
   actions?: React.ReactNode;
+  tone?: keyof typeof HERO_TONE;
 }) {
+  const dark = tone === "navy";
   return (
-    <div className="flex items-start justify-between flex-wrap gap-4 pb-1">
-      <div className="min-w-0">
-        <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">{title}</h1>
-        {subtitle && <p className="text-sm text-white/65 mt-1.5 max-w-2xl leading-relaxed">{subtitle}</p>}
+    <div
+      className={`relative overflow-hidden rounded-[28px] sm:rounded-[32px] px-6 py-7 sm:px-9 sm:py-9 shadow-[0_18px_44px_rgba(8,26,42,0.35)] ${HERO_TONE[tone]}`}
+    >
+      {/* Decorative time-rings, cropped by the block edge (a clock face, not a character). */}
+      <span aria-hidden="true" className={`pointer-events-none absolute -right-14 -top-20 h-56 w-56 rounded-full border-[22px] ${dark ? "border-white/10" : "border-loop-navy/10"}`} />
+      <span aria-hidden="true" className={`pointer-events-none absolute -right-2 -bottom-24 h-44 w-44 rounded-full border-[16px] border-dashed ${dark ? "border-white/10" : "border-loop-navy/10"}`} />
+      <div className="relative flex items-center justify-between flex-wrap gap-x-6 gap-y-4">
+        <div className="min-w-0">
+          <h1 className="loop-display text-4xl sm:text-6xl">{title}</h1>
+          {subtitle && (
+            <p className={`text-[15px] font-bold mt-2.5 max-w-2xl leading-relaxed ${dark ? "text-loop-cream/75" : "text-loop-navy/75"}`}>
+              {subtitle}
+            </p>
+          )}
+        </div>
+        {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
       </div>
-      {actions}
     </div>
   );
 }
@@ -67,13 +97,13 @@ export function Card({
 }) {
   return (
     <section
-      className={`bg-white rounded-2xl border border-gray-200/80 shadow-[0_6px_18px_rgba(11,18,28,0.10)] p-5 sm:p-6 text-gray-900 ${className}`}
+      className={`bg-loop-cream rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.2)] p-5 sm:p-7 text-loop-navy ${className}`}
     >
       {(title || actions) && (
         <div className="flex items-start justify-between gap-4 mb-5">
           <div>
-            {title && <h2 className="text-base sm:text-lg font-bold tracking-tight">{title}</h2>}
-            {description && <p className="text-sm text-gray-500 mt-1 leading-relaxed">{description}</p>}
+            {title && <h2 className="loop-display text-2xl sm:text-[28px]">{title}</h2>}
+            {description && <p className="text-sm font-semibold text-loop-ink-soft mt-1.5 leading-relaxed">{description}</p>}
           </div>
           {actions}
         </div>
@@ -100,14 +130,14 @@ export function Field({
   const id = useId();
   return (
     <div className={className}>
-      <label htmlFor={id} className="block text-xs font-semibold text-gray-600 mb-1.5">
+      <label htmlFor={id} className="block text-xs font-extrabold uppercase tracking-[0.08em] text-loop-navy/70 mb-2">
         {label}
       </label>
       {children(id)}
       {error ? (
-        <p className="text-xs text-[#a30b0b] mt-1.5">{error}</p>
+        <p className="text-xs font-bold text-loop-coral mt-1.5">{error}</p>
       ) : (
-        hint && <p className="text-xs text-gray-400 mt-1.5">{hint}</p>
+        hint && <p className="text-xs font-medium text-loop-ink-soft mt-1.5">{hint}</p>
       )}
     </div>
   );
@@ -139,9 +169,9 @@ export function Toggle({
           onChange={(e) => onChange(e.target.checked)}
           className="sr-only peer"
         />
-        <span className="w-12 h-6 bg-gray-300 rounded-full peer-checked:bg-[#3c6ee6] peer-focus-visible:ring-2 peer-focus-visible:ring-[#3c6ee6]/40 transition after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:after:translate-x-6" />
+        <span className="w-14 h-8 bg-loop-navy/20 rounded-full peer-checked:bg-loop-green peer-focus-visible:ring-4 peer-focus-visible:ring-loop-orange/40 transition after:content-[''] after:absolute after:top-1 after:left-1 after:bg-white after:shadow after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:after:translate-x-6" />
       </span>
-      {label ? <span className="text-sm font-medium text-gray-800">{label}</span> : null}
+      {label ? <span className="text-sm font-bold text-loop-navy">{label}</span> : null}
     </label>
   );
 }
@@ -155,7 +185,7 @@ export function Avatar({ src, name, size = 48 }: { src?: string; name: string; s
     .toUpperCase();
   return (
     <span
-      className="relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-[#aeb3b8] text-white font-semibold"
+      className="relative inline-flex shrink-0 items-center justify-center rounded-full overflow-hidden bg-loop-navy text-loop-cream font-black ring-2 ring-white/70"
       style={{ width: size, height: size, fontSize: size / 3 }}
     >
       {src ? <Image src={src} alt={name} fill sizes={`${size}px`} className="object-cover" /> : initials}
@@ -266,7 +296,7 @@ export function Modal({
       className={
         variant === "bare"
           ? "absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition cursor-pointer shadow-lg"
-          : "absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-white/80 hover:bg-gray-100 text-gray-500 hover:text-gray-900 flex items-center justify-center transition cursor-pointer"
+          : "admin-focus absolute top-3 right-3 z-30 w-11 h-11 rounded-full bg-loop-navy hover:bg-loop-coral text-loop-cream flex items-center justify-center transition active:scale-95 cursor-pointer shadow"
       }
     >
       <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
@@ -278,7 +308,7 @@ export function Modal({
   return (
     <div
       className={`fixed inset-0 z-[60] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in ${
-        passThrough ? "bg-black/40 pointer-events-none" : "bg-black/70 backdrop-blur-sm"
+        passThrough ? "bg-loop-navy-deep/50 pointer-events-none" : "bg-loop-navy-deep/75 backdrop-blur-sm"
       } ${ghost ? "invisible" : ""}`}
       // Typing into a form marks the dialog dirty: an accidental backdrop tap then no longer throws the input away.
       onClick={() => !dirtyRef.current && onClose()}
@@ -295,14 +325,19 @@ export function Modal({
           passThrough && !ghost ? "pointer-events-auto " : ""
         }${ghost ? "pointer-events-none " : ""}${
           variant === "bare"
-            ? "rounded-t-[24px] sm:rounded-[28px]"
-            : `bg-white text-gray-900 rounded-t-[24px] sm:rounded-[24px] shadow-2xl ${
+            ? "rounded-t-[28px] sm:rounded-[32px]"
+            : `bg-loop-cream text-loop-navy rounded-t-[28px] sm:rounded-[32px] shadow-2xl ${
                 padding ? "p-6 sm:p-8 pb-[max(1.5rem,env(safe-area-inset-bottom))]" : ""
               }`
         }`}
       >
         {closeButton}
-        {title && variant === "card" && <h2 className="text-lg font-bold text-center px-8 mb-6">{title}</h2>}
+        {title && variant === "card" && (
+          <h2 className="loop-display text-[28px] sm:text-4xl pr-12 mb-6">
+            {title}
+            <span aria-hidden="true" className="mt-3 block h-1.5 w-14 rounded-full bg-loop-orange" />
+          </h2>
+        )}
         {children}
       </div>
     </div>
@@ -331,51 +366,76 @@ export function ImageLightbox({
   );
 }
 
-/** White stat pill per screenshot 219: value + coloured label, cancel-block free of extra copy. */
+/**
+ * Chunky stat tile. Default: cream card with the accent colour on the
+ * number. `filled` turns the whole tile into a colour block (overview),
+ * with `darkText` for light fills (sky/mustard) that need navy text.
+ */
 export function StatTile({
   label,
   value,
   dot,
   attention,
   active,
+  filled = false,
+  darkText = false,
   onClick,
 }: {
   label: string;
   value: number | string;
-  /** Status accent colour — tints the number and label. */
+  /** Status accent colour — tints the number, or fills the tile when `filled`. */
   dot?: string;
   /** Pulses a small dot when there is something to act on (e.g. users waiting for approval). */
   attention?: boolean;
   active?: boolean;
+  filled?: boolean;
+  darkText?: boolean;
   onClick?: () => void;
 }) {
-  const color = active ? "#3c6ee6" : (dot ?? "#1f2937");
+  const color = active && !filled ? "#e85d26" : (dot ?? "#0d2438");
   const body = (
     <>
-      <span className="text-lg sm:text-xl font-black tabular-nums leading-none" style={{ color }}>
-        {value}
+      <span className="flex w-full items-start justify-between gap-2">
+        <span
+          className="loop-display text-4xl sm:text-5xl tabular-nums leading-none"
+          style={filled ? undefined : { color }}
+        >
+          {value}
+        </span>
+        {attention && (
+          <span className="relative flex w-3 h-3 shrink-0 mt-1" aria-hidden="true">
+            <span className="absolute inset-0 rounded-full motion-safe:animate-ping opacity-60 bg-current" />
+            <span className="relative w-3 h-3 rounded-full bg-current" />
+          </span>
+        )}
       </span>
-      <span className="min-w-0 flex-1 text-[11px] sm:text-sm font-bold truncate" style={{ color }}>
+      <span
+        className={`min-w-0 w-full text-[11px] sm:text-xs font-black uppercase tracking-[0.08em] truncate ${filled ? "opacity-90" : ""}`}
+        style={filled ? undefined : { color }}
+      >
         {label}
       </span>
-      {attention && (
-        <span className="relative flex w-2.5 h-2.5 shrink-0" aria-hidden="true" style={{ color }}>
-          <span className="absolute inset-0 rounded-full motion-safe:animate-ping opacity-60 bg-current" />
-          <span className="relative w-2.5 h-2.5 rounded-full bg-current" />
-        </span>
-      )}
     </>
   );
-  const base =
-    "min-w-0 w-full rounded-xl px-3 py-3 sm:py-3.5 flex items-center gap-2 bg-white text-left border shadow-[0_4px_16px_rgba(0,0,0,0.10)] transition";
+  const base = filled
+    ? `min-w-0 w-full rounded-[24px] px-4 py-4 sm:px-5 sm:py-5 flex flex-col items-start gap-2.5 text-left shadow-[0_14px_32px_rgba(8,26,42,0.35)] transition ${darkText ? "text-loop-navy" : "text-white"}`
+    : "min-w-0 w-full rounded-[24px] px-4 py-4 sm:px-5 sm:py-5 flex flex-col items-start gap-2.5 bg-loop-cream text-left ring-1 ring-loop-cream-dim shadow-[0_10px_26px_rgba(8,26,42,0.22)] transition";
+  const style = filled ? { backgroundColor: color } : undefined;
+  const activeRing = active ? "ring-4 ring-loop-cream ring-offset-2 ring-offset-loop-navy-deep" : "";
 
-  if (!onClick) return <div className={`${base} ${active ? "ring-4 ring-[#3c6ee6]/30 border-[#3c6ee6]/40" : "border-transparent"}`}>{body}</div>;
+  if (!onClick)
+    return (
+      <div className={`${base} ${activeRing}`} style={style}>
+        {body}
+      </div>
+    );
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`${base} admin-focus cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(0,0,0,0.16)] ${active ? "ring-4 ring-[#3c6ee6]/30 border-[#3c6ee6]/40" : "border-transparent"}`}
+      style={style}
+      className={`${base} admin-focus cursor-pointer hover:-translate-y-0.5 hover:shadow-[0_18px_38px_rgba(8,26,42,0.4)] active:scale-[0.98] ${activeRing}`}
     >
       {body}
     </button>
@@ -403,12 +463,12 @@ export function ConfirmDialog({
 }) {
   return (
     <Modal open={open} onClose={onCancel} closeLabel={cancelLabel} title={title}>
-      {body && <p className="text-sm text-gray-600 text-center -mt-2 mb-6">{body}</p>}
+      {body && <p className="text-[15px] font-medium text-loop-ink-soft leading-relaxed -mt-2 mb-6">{body}</p>}
       <div className="flex flex-col gap-3">
         <button type="button" onClick={onConfirm} className={tone === "danger" ? buttonClass.danger : buttonClass.primary}>
           {confirmLabel}
         </button>
-        <button type="button" data-autofocus onClick={onCancel} className={buttonClass.secondary}>
+        <button type="button" data-autofocus onClick={onCancel} className={buttonClass.quiet}>
           {cancelLabel}
         </button>
       </div>
@@ -429,8 +489,8 @@ export function useToast() {
   const toast = message && (
     <div
       role="status"
-      className={`fixed bottom-24 lg:bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 z-[70] sm:max-w-sm px-4 py-3 rounded-xl shadow-xl text-sm font-semibold text-white animate-fade-in ${
-        message.tone === "success" ? "bg-[#0ead69]" : "bg-[#a30b0b]"
+      className={`fixed bottom-24 lg:bottom-6 inset-x-4 sm:inset-x-auto sm:right-6 z-[70] sm:max-w-sm px-5 py-3.5 rounded-full shadow-[0_16px_36px_rgba(8,26,42,0.4)] text-sm font-extrabold text-white animate-fade-in ${
+        message.tone === "success" ? "bg-loop-green" : "bg-loop-coral"
       }`}
     >
       {message.text}
@@ -480,21 +540,29 @@ export const icons = {
   ),
 };
 
-/** Status colours shared with the overview filter badges. */
+/**
+ * Solid state colours, shared across the dashboard: working green, break/pending
+ * mustard, driving sky, stopped navy, danger coral. Light fills take navy text.
+ */
 export const toneClass = {
-  green: "bg-[#0ead69]/10 text-[#0b8f57]",
-  red: "bg-[#a81c1c]/10 text-[#a81c1c]",
-  orange: "bg-[#d68936]/12 text-[#b46c1f]",
-  purple: "bg-[#c026d3]/10 text-[#a21caf]",
-  blue: "bg-[#3c6ee6]/10 text-[#2f5bc4]",
-  gray: "bg-gray-100 text-gray-600",
+  green: "bg-loop-green text-white",
+  red: "bg-loop-coral text-white",
+  orange: "bg-loop-mustard text-loop-navy",
+  purple: "bg-loop-navy text-loop-cream",
+  blue: "bg-loop-sky text-loop-navy",
+  gray: "bg-loop-cream-dim text-loop-navy",
+  mustard: "bg-loop-mustard text-loop-navy",
+  sky: "bg-loop-sky text-loop-navy",
+  navy: "bg-loop-navy text-loop-cream",
+  coral: "bg-loop-coral text-white",
 } as const;
 
 export type Tone = keyof typeof toneClass;
 
-export function Pill({ tone, children }: { tone: Tone; children: React.ReactNode }) {
+export function Pill({ tone, dot = false, children }: { tone: Tone; dot?: boolean; children: React.ReactNode }) {
   return (
-    <span className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold whitespace-nowrap ${toneClass[tone]}`}>
+    <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-black uppercase tracking-[0.06em] whitespace-nowrap ${toneClass[tone]}`}>
+      {dot && <span aria-hidden="true" className="h-2 w-2 shrink-0 rounded-full bg-current opacity-80" />}
       {children}
     </span>
   );
@@ -523,8 +591,8 @@ export function FilterChips<K extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(o.key)}
-            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition cursor-pointer ${
-              active ? "bg-[#3c6ee6] text-white shadow" : "bg-white/10 text-white/75 hover:bg-white/15 hover:text-white"
+            className={`admin-focus shrink-0 inline-flex items-center gap-2 min-h-11 px-5 py-2.5 rounded-full text-sm font-extrabold transition cursor-pointer ${
+              active ? "bg-loop-orange text-loop-navy shadow" : "bg-white/10 text-loop-cream/80 hover:bg-white/15 hover:text-loop-cream"
             }`}
           >
             {o.label}

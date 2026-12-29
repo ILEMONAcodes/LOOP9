@@ -12,38 +12,38 @@ import { useBadges, useLiveRefresh } from "../components/Providers";
 
 const CATEGORY_STYLES = {
   leave: {
-    bg: "bg-amber-50 text-amber-600 border border-amber-200/70",
-    badge: "bg-amber-500",
+    bg: "bg-loop-mustard text-loop-navy",
+    badge: "bg-loop-mustard",
     path: "M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z",
   },
   task: {
-    bg: "bg-indigo-50 text-indigo-600 border border-indigo-200/70",
-    badge: "bg-indigo-500",
+    bg: "bg-loop-navy text-loop-cream",
+    badge: "bg-loop-navy",
     path: "M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2",
   },
   chat: {
-    bg: "bg-blue-50 text-[#3c6ee6] border border-blue-200/70",
-    badge: "bg-[#3c6ee6]",
+    bg: "bg-loop-sky text-loop-navy",
+    badge: "bg-loop-sky",
     path: "M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z",
   },
   time: {
-    bg: "bg-rose-50 text-rose-600 border border-rose-200/70",
-    badge: "bg-rose-500",
+    bg: "bg-loop-coral text-white",
+    badge: "bg-loop-coral",
     path: "M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z",
   },
   export: {
-    bg: "bg-emerald-50 text-emerald-600 border border-emerald-200/70",
-    badge: "bg-emerald-500",
+    bg: "bg-loop-green text-white",
+    badge: "bg-loop-green",
     path: "M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5m-5 5V3",
   },
   employee: {
-    bg: "bg-fuchsia-50 text-fuchsia-600 border border-fuchsia-200/70",
-    badge: "bg-fuchsia-500",
+    bg: "bg-loop-orange text-loop-navy",
+    badge: "bg-loop-orange",
     path: "M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z",
   },
   other: {
-    bg: "bg-slate-100 text-slate-600 border border-slate-200/70",
-    badge: "bg-slate-500",
+    bg: "bg-loop-cream-dim text-loop-navy",
+    badge: "bg-loop-cream-dim",
     path: "M12 9v2m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z",
   },
 } as const;
@@ -167,21 +167,21 @@ export function NotificationsView({
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-2xl bg-[#3c6ee6]/10 text-[#3c6ee6] flex items-center justify-center shadow-inner shrink-0">
+          <div className="w-11 h-11 rounded-2xl bg-loop-orange text-loop-navy flex items-center justify-center shadow shrink-0">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h2 className="text-lg font-bold text-gray-900 tracking-tight leading-none">{t.title}</h2>
+              <h2 className="loop-display text-2xl text-loop-navy leading-none">{t.title}</h2>
               {unreadCount > 0 && (
-                <span className="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#3c6ee6] text-white tabular-nums shadow-sm">
+                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-loop-coral text-white tabular-nums shadow">
                   {unreadCount}
                 </span>
               )}
             </div>
-            <p className="text-xs text-gray-500 mt-1">{t.subtitle}</p>
+            <p className="text-[13px] font-semibold text-loop-ink-soft mt-1.5">{t.subtitle}</p>
           </div>
         </div>
 
@@ -189,7 +189,7 @@ export function NotificationsView({
           <button
             type="button"
             onClick={markAll}
-            className="text-xs font-bold text-[#3c6ee6] hover:text-[#2d55b8] bg-[#3c6ee6]/10 hover:bg-[#3c6ee6]/15 active:scale-95 px-3 py-1.5 rounded-xl transition flex items-center gap-1.5 shrink-0 cursor-pointer"
+            className="admin-focus min-h-11 text-sm font-extrabold text-loop-cream bg-loop-navy hover:bg-loop-green active:scale-95 px-4 rounded-full transition flex items-center gap-1.5 shrink-0 cursor-pointer shadow"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -201,36 +201,36 @@ export function NotificationsView({
 
       {/* Segmented Filter Pills */}
       <div className="flex items-center justify-between gap-2 pt-0.5">
-        <div className="inline-flex p-1 rounded-xl bg-gray-100 text-xs font-semibold text-gray-500 gap-1 border border-gray-200/40">
+        <div className="inline-flex p-1.5 rounded-full bg-loop-cream-dim text-sm font-bold text-loop-navy/60 gap-1">
           <button
             type="button"
             onClick={() => setUnreadOnly(false)}
-            className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
-              !unreadOnly ? "bg-white text-gray-900 shadow-sm font-bold" : "hover:text-gray-900"
+            className={`admin-focus min-h-11 px-4 rounded-full transition cursor-pointer flex items-center gap-1.5 ${
+              !unreadOnly ? "bg-loop-navy text-loop-cream shadow font-extrabold" : "hover:text-loop-navy"
             }`}
           >
             <span>{t.all ?? "All"}</span>
-            <span className={`text-[10px] px-1.5 py-0.5 rounded-full tabular-nums ${!unreadOnly ? "bg-gray-100 text-gray-700" : "bg-gray-200/80 text-gray-600"}`}>
+            <span className={`text-[11px] font-black px-2 py-0.5 rounded-full tabular-nums ${!unreadOnly ? "bg-loop-orange text-loop-navy" : "bg-loop-cream-dim text-loop-navy/60"}`}>
               {items.length}
             </span>
           </button>
           <button
             type="button"
             onClick={() => setUnreadOnly(true)}
-            className={`px-3 py-1.5 rounded-lg transition cursor-pointer flex items-center gap-1.5 ${
-              unreadOnly ? "bg-white text-gray-900 shadow-sm font-bold" : "hover:text-gray-900"
+            className={`admin-focus min-h-11 px-4 rounded-full transition cursor-pointer flex items-center gap-1.5 ${
+              unreadOnly ? "bg-loop-navy text-loop-cream shadow font-extrabold" : "hover:text-loop-navy"
             }`}
           >
             <span>{t.unread ?? "Unread"}</span>
             {unreadCount > 0 && (
-              <span className="text-[10px] px-1.5 py-0.5 rounded-full tabular-nums bg-[#3c6ee6] text-white font-bold">
+              <span className="text-[11px] px-2 py-0.5 rounded-full tabular-nums bg-loop-coral text-white font-black">
                 {unreadCount}
               </span>
             )}
           </button>
         </div>
         {unreadOnly && (
-          <span className="text-xs text-gray-400 font-medium">
+          <span className="text-[13px] text-loop-ink-soft font-bold">
             {unreadCount === 0 ? (t.noUnread ?? "0 unread") : `${unreadCount} unread`}
           </span>
         )}
@@ -244,41 +244,41 @@ export function NotificationsView({
         <div className="py-16 sm:py-20 px-6 text-center flex flex-col items-center justify-center">
           {unreadOnly ? (
             <>
-              <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-[#0ead69] flex items-center justify-center mb-3.5 ring-8 ring-emerald-50/50">
+              <div className="w-16 h-16 rounded-[24px] bg-loop-green text-white flex items-center justify-center mb-4 shadow-[0_12px_28px_rgba(14,124,74,0.35)]">
                 <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
-              <h3 className="text-base font-bold text-gray-900">{t.allCaughtUp ?? "All caught up!"}</h3>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-xs">{t.noUnread ?? "No unread notifications at the moment."}</p>
+              <h3 className="loop-display text-2xl text-loop-navy">{t.allCaughtUp ?? "All caught up!"}</h3>
+              <p className="text-xs sm:text-sm text-loop-ink-soft mt-1 max-w-xs">{t.noUnread ?? "No unread notifications at the moment."}</p>
               <button
                 type="button"
                 onClick={() => setUnreadOnly(false)}
-                className="mt-4 px-4 py-2 rounded-xl bg-gray-100 hover:bg-gray-200 text-xs font-bold text-gray-700 transition active:scale-95 cursor-pointer"
+                className="admin-focus mt-5 min-h-11 px-5 rounded-full bg-loop-navy hover:bg-loop-orange hover:text-loop-navy text-sm font-extrabold text-loop-cream transition active:scale-95 cursor-pointer"
               >
                 {t.viewAll ?? "View all notifications"}
               </button>
             </>
           ) : (
             <>
-              <div className="w-14 h-14 rounded-2xl bg-blue-50 text-[#3c6ee6] flex items-center justify-center mb-3.5 ring-8 ring-blue-50/50">
+              <div className="w-16 h-16 rounded-[24px] bg-loop-sky text-loop-navy flex items-center justify-center mb-4 shadow">
                 <svg className="w-7 h-7" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                 </svg>
               </div>
-              <h3 className="text-base font-bold text-gray-900">{t.allCaughtUp ?? t.empty}</h3>
-              <p className="text-xs sm:text-sm text-gray-500 mt-1 max-w-xs">{t.upToDate ?? "No notifications yet."}</p>
+              <h3 className="loop-display text-2xl text-loop-navy">{t.allCaughtUp ?? t.empty}</h3>
+              <p className="text-xs sm:text-sm text-loop-ink-soft mt-1 max-w-xs">{t.upToDate ?? "No notifications yet."}</p>
             </>
           )}
         </div>
       ) : (
         groups.map((group) => (
           <section key={group.label} className="relative">
-            <div className="sticky top-0 z-10 px-5 sm:px-6 py-2 bg-gray-50/95 backdrop-blur-sm border-y border-gray-100 flex items-center justify-between">
-              <span className="text-[11px] font-bold uppercase tracking-wider text-gray-400">{group.label}</span>
-              <span className="text-[11px] font-medium text-gray-400 tabular-nums">{group.items.length}</span>
+            <div className="sticky top-0 z-10 px-5 sm:px-6 py-2.5 bg-loop-navy flex items-center justify-between">
+              <span className="text-[11px] font-black uppercase tracking-[0.12em] text-loop-cream">{group.label}</span>
+              <span className="rounded-full bg-loop-orange px-2 py-0.5 text-[11px] font-black text-loop-navy tabular-nums">{group.items.length}</span>
             </div>
-            <ul className="divide-y divide-gray-100">
+            <ul className="divide-y-2 divide-loop-cream-dim/60">
               {group.items.map((n) => {
                 const style = CATEGORY_STYLES[groupOf(n.type)];
                 const read = !!n.read_at;
@@ -305,14 +305,14 @@ export function NotificationsView({
                           handleClick();
                         }
                       }}
-                      className={`w-full flex items-start gap-3.5 px-5 sm:px-6 py-3.5 sm:py-4 text-left transition cursor-pointer ${
+                      className={`admin-focus w-full flex items-start gap-3.5 px-5 sm:px-6 py-4 text-left transition cursor-pointer border-l-8 ${
                         read
-                          ? "bg-white hover:bg-gray-50/90 text-gray-700"
-                          : "bg-[#3c6ee6]/[0.035] hover:bg-[#3c6ee6]/[0.07] border-l-[3.5px] border-[#3c6ee6] text-gray-900"
+                          ? "bg-loop-cream hover:bg-white/70 border-transparent text-loop-ink-soft"
+                          : "bg-loop-mustard/20 hover:bg-loop-mustard/30 border-loop-orange text-loop-navy"
                       }`}
                     >
                       {/* Category Icon */}
-                      <span className={`w-10 h-10 shrink-0 rounded-xl ${style.bg} flex items-center justify-center transition-transform group-hover:scale-105 shadow-sm`}>
+                      <span className={`w-11 h-11 shrink-0 rounded-2xl ${style.bg} flex items-center justify-center transition-transform group-hover:scale-105 shadow`}>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d={style.path} />
                         </svg>
@@ -321,29 +321,29 @@ export function NotificationsView({
                       {/* Content */}
                       <div className="flex-1 min-w-0 pr-1">
                         <div className="flex items-start justify-between gap-2">
-                          <h4 className={`text-sm leading-snug line-clamp-1 ${read ? "font-medium text-gray-800" : "font-bold text-gray-900 group-hover:text-[#3c6ee6] transition-colors"}`}>
+                          <h4 className={`text-[15px] leading-snug line-clamp-1 ${read ? "font-semibold text-loop-navy" : "font-extrabold text-loop-navy group-hover:text-loop-orange-deep transition-colors"}`}>
                             {copy.title}
                           </h4>
                           {!read && (
                             <span className="relative flex w-2 h-2 shrink-0 mt-1" aria-hidden="true">
-                              <span className="absolute inset-0 rounded-full animate-ping opacity-60 bg-[#3c6ee6]" />
-                              <span className="relative w-2 h-2 rounded-full bg-[#3c6ee6]" />
+                              <span className="absolute inset-0 rounded-full animate-ping opacity-60 bg-loop-coral" />
+                              <span className="relative w-2.5 h-2.5 rounded-full bg-loop-coral" />
                             </span>
                           )}
                         </div>
-                        <p className="text-xs sm:text-[13px] text-gray-500 mt-0.5 line-clamp-2 leading-relaxed">
+                        <p className="text-sm font-medium text-loop-ink-soft mt-1 line-clamp-2 leading-relaxed">
                           {copy.body}
                         </p>
                         <div className="flex items-center justify-between gap-2 mt-2">
-                          <span className="text-[11px] font-medium text-gray-400 flex items-center gap-1.5">
-                            <svg className="w-3 h-3 text-gray-400 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
+                          <span className="text-[11px] font-medium text-loop-ink-soft/70 flex items-center gap-1.5">
+                            <svg className="w-3 h-3 text-loop-ink-soft/70 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                               <circle cx="12" cy="12" r="10" />
                               <path strokeLinecap="round" strokeLinejoin="round" d="M12 6v6l4 2" />
                             </svg>
                             {ago(minutesAgo(n.created_at))}
                           </span>
                           {href && (
-                            <span className="text-xs font-semibold text-[#3c6ee6] group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 opacity-0 group-hover:opacity-100">
+                            <span className="text-xs font-semibold text-loop-orange-deep group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5 opacity-0 group-hover:opacity-100">
                               {t.open ?? "Open"} →
                             </span>
                           )}
@@ -361,7 +361,7 @@ export function NotificationsView({
                           e.stopPropagation();
                           void markRead(n.id);
                         }}
-                        className="absolute right-3.5 top-3.5 opacity-0 group-hover:opacity-100 p-1.5 rounded-lg bg-white/95 hover:bg-gray-100 text-gray-400 hover:text-[#3c6ee6] shadow-sm border border-gray-200/80 transition active:scale-90 cursor-pointer"
+                        className="admin-focus absolute right-3.5 top-3.5 opacity-0 group-hover:opacity-100 focus:opacity-100 flex h-11 w-11 items-center justify-center rounded-full bg-loop-green text-white shadow transition active:scale-90 cursor-pointer"
                       >
                         <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2.5" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -377,12 +377,12 @@ export function NotificationsView({
       )}
 
       {hasMore && (
-        <div className="p-4 border-t border-gray-100 text-center bg-gray-50/50">
+        <div className="p-4 border-t-2 border-loop-cream-dim/70 text-center">
           <button
             type="button"
             disabled={loadingMore}
             onClick={loadMore}
-            className="inline-flex items-center gap-2 px-5 py-2 rounded-xl text-xs font-bold text-[#3c6ee6] hover:bg-[#3c6ee6]/10 transition active:scale-95 disabled:opacity-50 cursor-pointer"
+            className="admin-focus inline-flex min-h-11 items-center gap-2 px-6 rounded-full bg-loop-navy text-sm font-extrabold text-loop-cream hover:bg-loop-orange hover:text-loop-navy transition active:scale-95 disabled:opacity-50 cursor-pointer"
           >
             {loadingMore ? (
               <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -399,9 +399,9 @@ export function NotificationsView({
 
   if (embedded) {
     return (
-      <div className="flex flex-col h-[min(88dvh,680px)] bg-white text-gray-900 rounded-2xl overflow-hidden">
+      <div className="flex flex-col h-[min(88dvh,680px)] bg-loop-cream text-loop-navy rounded-[28px] overflow-hidden">
         {/* Sticky Header with subtle backdrop blur */}
-        <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-md border-b border-gray-100 px-5 sm:px-6 py-4 pr-14 sm:pr-16">
+        <div className="sticky top-0 z-20 bg-loop-cream/95 backdrop-blur-md border-b-2 border-loop-cream-dim/70 px-5 sm:px-6 py-4 pr-14 sm:pr-16">
           {headerControls}
         </div>
         {notificationsList}
@@ -413,12 +413,9 @@ export function NotificationsView({
   // Standalone page layout
   return (
     <div className="max-w-3xl space-y-6 animate-fade-in mx-auto">
-      <PageHeader
-        title={t.title}
-        subtitle={t.subtitle}
-      />
-      <div className="bg-white rounded-2xl border border-gray-200/80 shadow-[0_6px_20px_rgba(0,0,0,0.06)] overflow-hidden flex flex-col">
-        <div className="p-5 sm:p-6 border-b border-gray-100">
+      <PageHeader tone="orange" title={t.title} subtitle={t.subtitle} />
+      <div className="bg-loop-cream rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.2)] overflow-hidden flex flex-col">
+        <div className="p-5 sm:p-6 border-b-2 border-loop-cream-dim/70">
           {headerControls}
         </div>
         {notificationsList}

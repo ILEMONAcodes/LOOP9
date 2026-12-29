@@ -187,7 +187,7 @@ function TimeFields({
           onChange={(e) => onChange({ start: e.target.value })}
           aria-label={t.schedule.timeStart}
           aria-invalid={isInvalid}
-          className={`${inputClass} ${isInvalid ? "!border-red-500 !ring-2 !ring-red-200 bg-red-50/40 text-red-900" : ""}`}
+          className={`${inputClass} ${isInvalid ? "!border-loop-coral !ring-2 !ring-loop-coral/30 bg-loop-coral/10 text-loop-coral" : ""}`}
         />
         <input
           type="time"
@@ -197,7 +197,7 @@ function TimeFields({
           onChange={(e) => onChange({ end: e.target.value })}
           aria-label={t.schedule.timeEnd}
           aria-invalid={isInvalid}
-          className={`${inputClass} ${isInvalid ? "!border-red-500 !ring-2 !ring-red-200 bg-red-50/40 text-red-900" : ""}`}
+          className={`${inputClass} ${isInvalid ? "!border-loop-coral !ring-2 !ring-loop-coral/30 bg-loop-coral/10 text-loop-coral" : ""}`}
         />
         {removable ? (
           <button
@@ -205,16 +205,16 @@ function TimeFields({
             onClick={onRemove}
             aria-label={dict.dashboard.ui.remove}
             title={dict.dashboard.ui.remove}
-            className="w-9 h-9 shrink-0 rounded-lg text-gray-400 hover:text-[#a30b0b] hover:bg-gray-100 flex items-center justify-center transition cursor-pointer [&_svg]:w-4 [&_svg]:h-4"
+            className="admin-focus w-11 h-11 shrink-0 rounded-full bg-loop-cream-dim text-loop-coral hover:bg-loop-coral hover:text-white flex items-center justify-center transition cursor-pointer [&_svg]:w-4 [&_svg]:h-4"
           >
             {icons.trash}
           </button>
         ) : (
-          <span className="w-9" aria-hidden />
+          <span className="w-11" aria-hidden />
         )}
       </div>
       {error && (
-        <p role="alert" className="text-xs font-semibold text-red-600 flex items-center gap-1.5 px-1">
+        <p role="alert" className="text-xs font-semibold text-loop-coral flex items-center gap-1.5 px-1">
           <svg className="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
@@ -548,8 +548,8 @@ export function ProjectForm({
 
             {/* Map placeholder until Google address API lands */}
             <div className="sm:col-span-2 md:col-span-4 mt-1">
-              <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-8 text-center">
-                <p className="text-sm font-semibold text-gray-500">Google API Address Wait</p>
+              <div className="rounded-[28px] border-2 border-dashed border-loop-cream-dim bg-white/50 px-4 py-10 text-center">
+                <p className="text-sm font-bold text-loop-ink-soft">Google API Address Wait</p>
               </div>
             </div>
 
@@ -565,14 +565,14 @@ export function ProjectForm({
                   </svg>
                   {locating ? t.locating : t.useCurrentLocation}
                 </button>
-                {locationError && <p className="text-xs text-[#a30b0b]">{locationError}</p>}
-                {!locationError && errors.location && <p className="text-xs text-[#a30b0b]">{errors.location}</p>}
+                {locationError && <p className="text-xs text-loop-coral">{locationError}</p>}
+                {!locationError && errors.location && <p className="text-xs text-loop-coral">{errors.location}</p>}
                 {hasCoords && (
                   <a
                     href={`https://www.openstreetmap.org/?mlat=${form.latitude}&mlon=${form.longitude}#map=17/${form.latitude}/${form.longitude}`}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-block text-sm font-semibold text-[#3c6ee6] hover:underline underline-offset-2"
+                    className="inline-block text-sm font-semibold text-loop-orange-deep hover:underline underline-offset-2"
                   >
                     {t.openMap} ↗
                   </a>
@@ -604,7 +604,7 @@ export function ProjectForm({
 
         <Card title={t.sections.schedule} description={t.schedule.hint}>
           {errors.schedule && (
-            <p role="alert" className="text-xs font-semibold text-red-600 mb-3 flex items-center gap-1.5">
+            <p role="alert" className="text-xs font-semibold text-loop-coral mb-3 flex items-center gap-1.5">
               <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
@@ -619,7 +619,7 @@ export function ProjectForm({
               return (
                 <div
                   key={day}
-                  className={`rounded-2xl border p-3 ${enabled ? "border-[#3c6ee6]/40 bg-[#3c6ee6]/[0.04]" : "border-gray-200"}`}
+                  className={`rounded-3xl ring-1 p-4 ${enabled ? "ring-loop-orange bg-loop-orange/10" : "ring-loop-cream-dim bg-white/50"}`}
                 >
                   <div className="flex items-center gap-3">
                     {/* Screenshot 218 check-button: blue square with a check when the day works. */}
@@ -630,8 +630,8 @@ export function ProjectForm({
                         aria-label={t.schedule.days[day]}
                         title={t.schedule.days[day]}
                         onClick={() => toggleDay(day)}
-                        className={`w-6 h-6 shrink-0 rounded-md flex items-center justify-center transition cursor-pointer ${
-                          enabled ? "bg-[#3c6ee6] text-white shadow-sm" : "bg-white border-2 border-gray-300 text-transparent hover:border-[#3c6ee6]/60"
+                        className={`admin-focus w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center transition cursor-pointer ${
+                          enabled ? "bg-loop-green text-white shadow" : "bg-white border-2 border-loop-cream-dim text-transparent hover:border-loop-orange"
                         }`}
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24" aria-hidden="true">
@@ -640,13 +640,13 @@ export function ProjectForm({
                       </button>
                     )}
                     {readOnly && (
-                      <span className={`w-6 h-6 shrink-0 rounded-md flex items-center justify-center ${enabled ? "bg-[#3c6ee6] text-white" : "bg-gray-100 text-transparent"}`}>
+                      <span className={`w-11 h-11 shrink-0 rounded-2xl flex items-center justify-center ${enabled ? "bg-loop-green text-white" : "bg-loop-cream-dim/60 text-transparent"}`}>
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24" aria-hidden="true">
                           <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                         </svg>
                       </span>
                     )}
-                    <span className="text-sm font-bold">{t.schedule.days[day]}</span>
+                    <span className="loop-display text-lg">{t.schedule.days[day]}</span>
                   </div>
 
                   {enabled && (
@@ -685,12 +685,12 @@ export function ProjectForm({
                         })}
                       </div>
                       {!readOnly && (
-                        <button type="button" onClick={() => addWindow(day)} className={`${buttonClass.secondary} mt-2 text-xs px-3 py-2`}>
+                        <button type="button" onClick={() => addWindow(day)} className={`${buttonClass.quiet} mt-2 !px-4`}>
                           {t.schedule.addTime}
                         </button>
                       )}
 
-                      <p className="text-xs font-semibold text-gray-600 mt-4 mb-2">{t.schedule.breaksTitle}</p>
+                      <p className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60 mt-4 mb-2">{t.schedule.breaksTitle}</p>
                       {dayBreaks.length > 0 && (
                         <div className="space-y-2">
                           {dayBreaks.map((b) => {
@@ -766,7 +766,7 @@ export function ProjectForm({
                           type="button"
                           onClick={() => addBreak(day)}
                           disabled={!dayWindows.some((w) => w.start && w.end && toMinutes(w.end) > toMinutes(w.start))}
-                          className={`${buttonClass.secondary} mt-2 text-xs px-3 py-2 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100`}
+                          className={`${buttonClass.quiet} mt-2 !px-4 disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:translate-y-0 disabled:active:scale-100`}
                         >
                           {t.schedule.addBreak}
                         </button>
@@ -781,10 +781,10 @@ export function ProjectForm({
         </Card>
 
         {/* Time calculation toggle: on top of the pricing form, controls whether pricing inputs and calculations display */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-white border border-gray-200/80 shadow-[0_6px_18px_rgba(11,18,28,0.06)] flex items-center justify-between">
+        <div className="p-4 sm:p-5 rounded-[28px] bg-loop-navy shadow-[0_14px_36px_rgba(8,26,42,0.3)] flex items-center justify-between gap-4">
           <div>
-            <span className="text-sm font-bold text-gray-900">{t.schedule.timecalculation}</span>
-            <p className="text-xs text-gray-500 mt-0.5">{t.sections.pricing}</p>
+            <span className="loop-display text-xl text-loop-cream">{t.schedule.timecalculation}</span>
+            <p className="text-[13px] font-semibold text-loop-cream/70 mt-1">{t.sections.pricing}</p>
           </div>
           <Toggle checked={form.timecalculation} onChange={(v) => update("timecalculation", v)} label="" />
         </div>
@@ -809,25 +809,25 @@ export function ProjectForm({
               </Field>
             </div>
             {livePrice && (
-              <div className="mt-4 p-3 rounded-xl bg-[#3c6ee6]/[0.06] border border-[#3c6ee6]/20">
-                <p className="text-xs font-semibold text-gray-500">{t.pricing.liveCalculation}</p>
-                <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm font-semibold">
-                  <span className="text-gray-700">{money(livePrice.unitCount)}</span>
-                  <span className="text-gray-500">{t.pricing.units}</span>
-                  <span className="text-gray-400" aria-hidden>
+              <div className="mt-4 p-4 rounded-3xl bg-loop-mustard">
+                <p className="text-[11px] font-black uppercase tracking-[0.1em] text-loop-navy/60">{t.pricing.liveCalculation}</p>
+                <p className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] font-bold text-loop-navy">
+                  <span>{money(livePrice.unitCount)}</span>
+                  <span>{t.pricing.units}</span>
+                  <span className="text-loop-ink-soft/70" aria-hidden>
                     ×
                   </span>
-                  <span className="text-gray-500">(</span>
-                  <span className="text-gray-700">{money(livePrice.pricePer)} €</span>
-                  <span className="text-gray-400" aria-hidden>
+                  <span className="text-loop-ink-soft">(</span>
+                  <span>{money(livePrice.pricePer)} €</span>
+                  <span className="text-loop-ink-soft/70" aria-hidden>
                     ÷
                   </span>
-                  <span className="text-gray-700">{money(livePrice.eurPerHour)} €/h</span>
-                  <span className="text-gray-500">)</span>
-                  <span className="text-gray-400" aria-hidden>
+                  <span>{money(livePrice.eurPerHour)} €/h</span>
+                  <span className="text-loop-ink-soft">)</span>
+                  <span className="text-loop-ink-soft/70" aria-hidden>
                     =
                   </span>
-                  <span className="text-[#3c6ee6]">{money(livePrice.total)} h</span>
+                  <span className="rounded-full bg-loop-navy px-3 py-1 font-black text-loop-cream">{money(livePrice.total)} h</span>
                 </p>
               </div>
             )}
@@ -836,7 +836,7 @@ export function ProjectForm({
       </fieldset>
 
       {errors.submit && (
-        <p role="alert" className="text-sm font-medium text-red-600 flex items-center gap-1.5">
+        <p role="alert" className="text-sm font-medium text-loop-coral flex items-center gap-1.5">
           <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>

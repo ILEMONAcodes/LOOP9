@@ -15,9 +15,9 @@ const ABSENCE_CODE = { vacation: "U", sick: "K", overtime_compensation: "Ü", ab
 const leaveLabel = (type: LeaveCalendarItem["type"], labels: Record<string, string>): string =>
   type === "absence" ? labels.sick : labels[type];
 const ABSENCE_COLOR = {
-  U: "text-[#b58900]",
-  K: "text-[#c026d3]",
-  Ü: "text-[#38a138]",
+  U: "text-[#8a5f10]",
+  K: "text-loop-coral",
+  Ü: "text-loop-green",
 } as const;
 
 function pad(n: number) {
@@ -195,22 +195,22 @@ export function EmployeeTimesheetPanel({
 
   return (
     <section
-      className={`w-full min-w-0 bg-white rounded-[24px] shadow-[0_4px_24px_rgba(0,0,0,0.1)] p-4 sm:p-6 text-[#1e2328] ${loading ? "opacity-60" : ""}`}
+      className={`w-full min-w-0 bg-white/70 rounded-[28px] ring-1 ring-loop-cream-dim shadow-[0_14px_36px_rgba(8,26,42,0.14)] p-4 sm:p-6 text-loop-navy ${loading ? "opacity-60" : ""}`}
       aria-busy={loading}
     >
       {/* Shift clock · legend · month/year + download */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
-          <p className="text-3xl sm:text-5xl font-light tracking-tight tabular-nums text-gray-900" aria-live="off">
+          <p className="loop-display text-5xl sm:text-6xl tabular-nums text-loop-navy" aria-live="off">
             {clock}
           </p>
         </div>
 
-        <ul className="flex flex-col gap-1 text-xs font-semibold px-2">
+        <ul className="flex flex-col gap-1.5 text-[13px] font-bold rounded-3xl bg-loop-cream ring-1 ring-loop-cream-dim px-4 py-3">
           {legend.map((l) => (
             <li key={l.text} className="min-w-0">
               <span style={{ color: l.color }}>{l.text}</span>
-              {l.sub && <span className="block text-gray-500 font-medium">{l.sub}</span>}
+              {l.sub && <span className="block text-loop-ink-soft font-medium">{l.sub}</span>}
             </li>
           ))}
         </ul>
@@ -220,7 +220,7 @@ export function EmployeeTimesheetPanel({
             value={Number(selMonth)}
             onChange={(e) => onMonthChange(`${selYear}-${pad(Number(e.target.value))}`)}
             aria-label={t.selectMonth}
-            className="h-9 rounded-lg bg-[#e8e8e8] text-gray-800 font-medium text-xs sm:text-sm px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c6ee6] cursor-pointer"
+            className="min-h-11 rounded-full bg-loop-cream-dim text-loop-navy font-extrabold text-sm px-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-loop-orange/40 cursor-pointer"
           >
             {monthNames.map((m, i) => (
               <option key={m} value={i + 1}>
@@ -232,7 +232,7 @@ export function EmployeeTimesheetPanel({
             value={selYear}
             onChange={(e) => onMonthChange(`${e.target.value}-${selMonth}`)}
             aria-label={t.selectYear}
-            className="h-9 rounded-lg bg-[#e8e8e8] text-gray-800 font-medium text-xs sm:text-sm px-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#3c6ee6] cursor-pointer"
+            className="min-h-11 rounded-full bg-loop-cream-dim text-loop-navy font-extrabold text-sm px-4 focus:outline-none focus-visible:ring-4 focus-visible:ring-loop-orange/40 cursor-pointer"
           >
             {years.map((y) => (
               <option key={y} value={y}>
@@ -246,7 +246,7 @@ export function EmployeeTimesheetPanel({
             aria-label={t.export.button}
             disabled={exporting || !payload}
             onClick={handleExport}
-            className="inline-flex items-center justify-center w-10 h-9 rounded-lg bg-[#3c6ee6] hover:bg-[#4d7ef2] active:scale-95 text-white shadow transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
+            className="admin-focus inline-flex items-center justify-center w-11 h-11 rounded-full bg-loop-orange hover:bg-loop-mustard active:scale-95 text-loop-navy shadow transition cursor-pointer disabled:opacity-60 disabled:cursor-wait"
           >
             {exporting ? (
               <svg className="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -264,10 +264,10 @@ export function EmployeeTimesheetPanel({
       </div>
 
       {/* Screenshot: the selected month as an underlined line under the clock row. */}
-      <p className="mt-2 text-sm font-semibold text-gray-900 underline underline-offset-4">{monthLabel}</p>
+      <p className="mt-3"><span className="inline-flex rounded-full bg-loop-navy px-4 py-1.5 text-sm font-extrabold text-loop-cream">{monthLabel}</span></p>
 
       {payload?.truncated && (
-        <p className="mt-3 text-xs text-[#b46c1f] bg-[#d68936]/12 rounded-lg px-3 py-2" role="status">
+        <p className="mt-3 text-sm font-bold text-loop-navy bg-loop-mustard rounded-2xl px-4 py-3" role="status">
           {t.truncated}
         </p>
       )}
@@ -278,19 +278,19 @@ export function EmployeeTimesheetPanel({
           <li
             key={row.key}
             aria-current={row.isToday ? "date" : undefined}
-            className={`rounded-xl border p-3 ${
+            className={`rounded-3xl ring-1 p-3.5 ${
               row.isToday
-                ? "border-[#3c6ee6] bg-[#3c6ee6]/[0.06]"
+                ? "ring-2 ring-loop-orange bg-loop-mustard/20"
                 : row.weekend
-                  ? "border-gray-100 bg-gray-50/70 text-gray-400"
-                  : "border-gray-200"
+                  ? "ring-loop-cream-dim bg-loop-cream-dim/40 text-loop-ink-soft/70"
+                  : "ring-loop-cream-dim bg-loop-cream"
             }`}
           >
             <div className="flex items-center gap-3">
-              <span className="w-9 shrink-0 font-bold">{pad(row.day)}</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-loop-navy font-black text-loop-cream">{pad(row.day)}</span>
               <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-900 truncate">{row.location || "—"}</p>
-                <p className="text-xs font-mono text-gray-500">
+                <p className="text-sm font-semibold text-loop-navy truncate">{row.location || "—"}</p>
+                <p className="text-xs font-mono text-loop-ink-soft">
                   {row.start === "-" ? "–" : row.start} → {row.end === "-" ? "–" : row.end}
                 </p>
               </div>
@@ -302,8 +302,8 @@ export function EmployeeTimesheetPanel({
             </div>
             {(row.activeSeconds > 0 || (row.inactiveSeconds ?? 0) > 0) && (
               <p className="mt-1.5 pl-12 flex gap-3 text-xs font-mono">
-                <span className="text-green-700">{t.table.active}: {row.active}</span>
-                <span className="text-gray-500">{row.inactive}</span>
+                <span className="text-loop-green">{t.table.active}: {row.active}</span>
+                <span className="text-loop-ink-soft">{row.inactive}</span>
                 <span>{t.table.overtime}: {row.overtime}</span>
               </p>
             )}
@@ -328,48 +328,48 @@ export function EmployeeTimesheetPanel({
             <col className="w-7" />
           </colgroup>
           <thead>
-            <tr className="border-b border-black text-[13px] font-semibold text-gray-900">
-              <th scope="col" className="py-2 px-2 border-r border-black">{t.table.day}</th>
-              <th scope="col" className="py-2 px-1 border-r border-black text-center">{t.table.absence}</th>
-              <th scope="col" className="py-2 px-2 border-r border-black min-w-0">{t.table.location}</th>
-              <th scope="col" className="py-2 px-1 border-r border-black text-center">{t.table.start}</th>
-              <th scope="col" className="py-2 px-1 border-r border-black text-center">{t.table.end}</th>
-              <th scope="col" className="py-2 px-1 border-r border-black text-center">{t.table.active}</th>
-              <th scope="col" className="py-2 px-1 border-r border-black text-center">{t.table.inactive}</th>
-              <th scope="col" className="py-2 px-1 text-center">{t.table.overtime}</th>
+            <tr className="bg-loop-navy text-loop-cream text-[11px] uppercase tracking-[0.08em]">
+              <th scope="col" className="py-3 pl-3 pr-2 font-black rounded-l-full">{t.table.day}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.absence}</th>
+              <th scope="col" className="py-3 px-2 font-black min-w-0">{t.table.location}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.start}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.end}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.active}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.inactive}</th>
+              <th scope="col" className="py-3 px-1 text-center font-black">{t.table.overtime}</th>
               <th scope="col" className="border-r-0" aria-label={t.actions.edit} />
             </tr>
           </thead>
-          <tbody className="divide-y divide-black text-gray-800 text-[13px]">
+          <tbody className="divide-y-2 divide-loop-cream-dim/60 text-loop-navy text-[13px]">
             {rows.map((row) => (
               <tr
                 key={row.key}
                 aria-current={row.isToday ? "date" : undefined}
-                className={row.isToday ? "bg-[#3c6ee6]/[0.06]" : row.weekend ? "text-gray-400" : ""}
+                className={row.isToday ? "bg-loop-mustard/25 font-semibold" : row.weekend ? "text-loop-ink-soft/70" : ""}
                 style={
                   row.weekend
-                    ? { backgroundImage: "repeating-linear-gradient(45deg, #f5f6f8 0px, #f5f6f8 7px, #eceef2 7px, #eceef2 14px)" }
+                    ? { backgroundImage: "repeating-linear-gradient(45deg, #faf3e7 0px, #faf3e7 7px, #f3e8d5 7px, #f3e8d5 14px)" }
                     : undefined
                 }
               >
-                <td className="py-1.5 px-2 border-r border-black font-semibold">{pad(row.day)}</td>
+                <td className="py-2 pl-3 pr-2 font-extrabold">{pad(row.day)}</td>
                 <td
                   title={row.absenceLabel || undefined}
-                  className={`py-1.5 px-1 border-r border-black text-center ${row.absence ? `${ABSENCE_COLOR[row.absence]} font-bold` : ""}`}
+                  className={`py-1.5 px-1 text-center ${row.absence ? `${ABSENCE_COLOR[row.absence]} font-bold` : ""}`}
                 >
                   {row.absence || " "}
                 </td>
-                <td className="py-1.5 px-2 border-r border-black font-medium min-w-0">
+                <td className="py-1.5 px-2 font-medium min-w-0">
                   <span className="block truncate" title={row.location || undefined}>
                     {row.location || ""}
                   </span>
                 </td>
-                <td className="py-1.5 px-1 border-r border-black text-center font-mono">{row.start === "-" ? "" : row.start}</td>
-                <td className={`py-1.5 px-1 border-r border-black text-center font-mono ${row.end === "…" ? "animate-pulse" : ""}`}>
+                <td className="py-1.5 px-1 text-center font-mono">{row.start === "-" ? "" : row.start}</td>
+                <td className={`py-1.5 px-1 text-center font-mono ${row.end === "…" ? "animate-pulse" : ""}`}>
                   {row.end === "-" ? "" : row.end}
                 </td>
-                <td className="py-1.5 px-1 border-r border-black text-center font-mono text-green-700">{row.activeSeconds > 0 ? row.active : ""}</td>
-                <td className="py-1.5 px-1 border-r border-black text-center font-mono text-gray-500">{(row.inactiveSeconds ?? 0) > 0 ? row.inactive : ""}</td>
+                <td className="py-1.5 px-1 text-center font-mono text-loop-green">{row.activeSeconds > 0 ? row.active : ""}</td>
+                <td className="py-1.5 px-1 text-center font-mono text-loop-ink-soft">{(row.inactiveSeconds ?? 0) > 0 ? row.inactive : ""}</td>
                 <td className="py-1.5 px-1 text-center font-mono">{row.activeSeconds > 0 ? row.overtime : ""}</td>
                 <td className="py-1.5 pr-1 text-center">
                   {!row.weekend && row.entries.length > 0 && (
@@ -378,7 +378,7 @@ export function EmployeeTimesheetPanel({
                       title={t.actions.edit}
                       aria-label={t.actions.edit}
                       onClick={() => setDayEdit(row)}
-                      className="inline-flex h-6 w-6 items-center justify-center rounded-md text-gray-400 hover:bg-gray-100 hover:text-[#3c6ee6] transition cursor-pointer"
+                      className="admin-focus inline-flex h-9 w-9 items-center justify-center rounded-full bg-loop-cream-dim text-loop-navy hover:bg-loop-sky transition cursor-pointer"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                         <path strokeLinecap="round" strokeLinejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -390,14 +390,14 @@ export function EmployeeTimesheetPanel({
             ))}
           </tbody>
           <tfoot>
-            <tr className="font-semibold text-gray-900 text-[13px]">
+            <tr className="border-t-2 border-loop-navy/20 font-extrabold text-loop-navy text-sm">
               <td colSpan={3} className="py-2 px-2 text-right">
                 {t.table.total}
               </td>
               <td />
               <td />
-              <td className="py-2 px-1 text-center font-mono text-green-700">{totals.active}</td>
-              <td className="py-2 px-1 text-center font-mono text-gray-500">{totals.inactive}</td>
+              <td className="py-2 px-1 text-center font-mono text-loop-green">{totals.active}</td>
+              <td className="py-2 px-1 text-center font-mono text-loop-ink-soft">{totals.inactive}</td>
               <td />
               <td />
             </tr>

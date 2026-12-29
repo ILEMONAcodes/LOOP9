@@ -20,7 +20,7 @@ export function PasswordInput({ className = "", ...props }: PasswordInputProps) 
         aria-label={label}
         aria-pressed={visible}
         title={label}
-        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3c6ee6]/40"
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full text-loop-ink-soft/70 hover:text-loop-navy hover:bg-loop-cream flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-loop-orange/50"
       >
         {visible ? (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">

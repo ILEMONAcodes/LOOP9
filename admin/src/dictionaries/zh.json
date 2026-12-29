@@ -15,6 +15,8 @@
   },
   "auth": {
     "login": {
+      "heading": "欢迎回来。",
+      "subheading": "登录后实时查看全天情况。",
       "emailPlaceholder": "电子邮箱",
       "passwordPlaceholder": "登录密码",
       "forgotPassword": "忘记密码",
@@ -84,7 +86,7 @@
       "noMaterials": "该项目暂无材料消耗记录",
       "noMembers": "暂未分配成员",
       "qrTitle": "分享项目二维码",
-      "qrHint": "扫码或分享此二维码，在 Counted-Tech 应用中打开该项目。",
+      "qrHint": "扫码或分享此二维码，在 LOOP9 应用中打开该项目。",
       "shareQr": "分享二维码",
       "copyLink": "复制链接",
       "copied": "已复制！",

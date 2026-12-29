@@ -6,7 +6,7 @@ import { getCurrentUser } from "@/lib/auth";
 // The session is request-time data, so everything under the dashboard streams in behind this boundary.
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#212529]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-loop-navy-deep" />}>
       <AuthedShell>{children}</AuthedShell>
     </Suspense>
   );
