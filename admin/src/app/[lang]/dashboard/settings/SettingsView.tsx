@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useI18n } from "@/context/I18nContext";
 import { PasswordInput } from "@/components/PasswordInput";
@@ -64,6 +64,24 @@ export function SettingsView({
     url.searchParams.set("tab", next);
     window.history.replaceState(null, "", url);
   };
+  // Tab strip is horizontal on phones, vertical from lg — report that to AT,
+  // and keep the active tab scrolled into view inside the strip.
+  const [isDesktopTabs, setIsDesktopTabs] = useState(false);
+  const tabStripRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const update = () => setIsDesktopTabs(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  useEffect(() => {
+    const strip = tabStripRef.current;
+    const active = document.getElementById(`settings-tab-${tab}`);
+    if (!strip || !active || strip.scrollWidth <= strip.clientWidth) return;
+    strip.scrollTo({ left: active.offsetLeft - (strip.clientWidth - active.offsetWidth) / 2, behavior: "smooth" });
+  }, [tab]);
+
   const onTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     const step = e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? -1 : 0;
     const target = e.key === "Home" ? 0 : e.key === "End" ? tabs.length - 1 : step ? (index + step + tabs.length) % tabs.length : -1;
@@ -78,7 +96,8 @@ export function SettingsView({
       {!embedded && <PageHeader tone="cream" title={t.title} subtitle={t.subtitle} />}
 
       <div className="grid grid-cols-1 lg:grid-cols-[220px_minmax(0,1fr)] gap-5 lg:gap-7 items-start">
-        <div aria-label={t.title} role="tablist" aria-orientation="vertical" className="flex lg:flex-col gap-1.5 p-2 rounded-[28px] bg-loop-navy-raised/70 border border-white/10 shadow-[0_14px_36px_rgba(8,26,42,0.3)] overflow-x-auto no-scrollbar lg:sticky lg:top-6">
+        <div className="relative min-w-0 lg:sticky lg:top-6">
+        <div ref={tabStripRef} aria-label={t.title} role="tablist" aria-orientation={isDesktopTabs ? "vertical" : "horizontal"} className="flex lg:flex-col gap-1.5 p-2 rounded-[28px] bg-loop-navy-raised/70 border border-white/10 shadow-[0_14px_36px_rgba(8,26,42,0.3)] overflow-x-auto no-scrollbar">
           {tabs.map((item, index) => (
             <button
               key={item.key}
@@ -97,6 +116,9 @@ export function SettingsView({
               {item.label}
             </button>
           ))}
+        </div>
+        {/* Edge fade: hints the strip scrolls sideways on phones. */}
+        <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-10 rounded-r-[28px] bg-gradient-to-l from-loop-navy-deep to-transparent lg:hidden" />
         </div>
 
         <div role="tabpanel" id="settings-panel" aria-labelledby={`settings-tab-${tab}`} className="min-w-0">

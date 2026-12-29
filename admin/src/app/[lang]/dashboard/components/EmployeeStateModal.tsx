@@ -135,12 +135,12 @@ export function EmployeeStateModal({
     <Modal open={open} onClose={onClose} title={title} closeLabel={ui.close} maxWidth="max-w-xl">
       {/* Toolbar (screenshot 220): month/year + report exports only for Employee div */}
       {showToolbar && (
-        <div className="flex items-center gap-2 mb-4">
+        <div className="flex flex-wrap items-center gap-2 mb-4">
           <select
             value={month}
             onChange={(e) => setMonth(Number(e.target.value))}
             aria-label={t.month}
-            className="min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
+            className="min-h-11 min-w-0 flex-[1_1_9.5rem] px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
           >
             {MONTHS.map((m) => (
               <option key={m} value={m}>
@@ -152,7 +152,7 @@ export function EmployeeStateModal({
             value={year}
             onChange={(e) => setYear(Number(e.target.value))}
             aria-label={t.year}
-            className="min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
+            className="min-h-11 min-w-0 flex-[1_1_6rem] px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange focus:ring-4 focus:ring-loop-orange/20 cursor-pointer"
           >
             {yearOptions.map((y) => (
               <option key={y} value={y}>
@@ -222,13 +222,13 @@ export function EmployeeStateModal({
                   {member.tone && member.statusLabel && <Pill tone={member.tone}>{member.statusLabel}</Pill>}
                 </div>
                 {/* Project assignment dropdown — replaces the address text field. */}
-                <div className="mt-2 flex items-center gap-2 pl-[calc(48px+12px)]">
+                <div className="mt-2 flex items-center gap-2 sm:pl-[calc(48px+12px)]">
                   <select
                     value={projectSelections[member.id] ?? projectSelections[member.userId ?? ""] ?? ""}
                     onChange={(e) => handleSelectProject(member, e.target.value)}
                     disabled={savingProject !== null}
                     aria-label={t.assignProject}
-                    className="flex-1 min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange cursor-pointer"
+                    className="min-w-0 flex-1 min-h-11 px-4 rounded-full bg-white border-2 border-loop-cream-dim text-sm font-bold text-loop-navy focus:outline-none focus:border-loop-orange cursor-pointer"
                   >
                     <option value="">
                       {t.projectsPlaceholder}

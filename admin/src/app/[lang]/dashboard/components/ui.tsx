@@ -295,7 +295,7 @@ export function Modal({
       aria-label={closeLabel}
       className={
         variant === "bare"
-          ? "absolute top-3 right-3 z-30 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition cursor-pointer shadow-lg"
+          ? "admin-focus absolute top-3 right-3 z-30 w-11 h-11 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition cursor-pointer shadow-lg"
           : "admin-focus absolute top-3 right-3 z-30 w-11 h-11 rounded-full bg-loop-navy hover:bg-loop-coral text-loop-cream flex items-center justify-center transition active:scale-95 cursor-pointer shadow"
       }
     >

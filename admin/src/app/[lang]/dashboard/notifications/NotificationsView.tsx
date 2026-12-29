@@ -165,16 +165,16 @@ export function NotificationsView({
 
   const headerControls = (
     <div className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex min-w-0 flex-[1_1_16rem] items-center gap-3">
           <div className="w-11 h-11 rounded-2xl bg-loop-orange text-loop-navy flex items-center justify-center shadow shrink-0">
             <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
               <path strokeLinecap="round" strokeLinejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
             </svg>
           </div>
-          <div>
+          <div className="min-w-0">
             <div className="flex items-center gap-2">
-              <h2 className="loop-display text-2xl text-loop-navy leading-none">{t.title}</h2>
+              <h2 className="loop-display truncate text-2xl text-loop-navy leading-none">{t.title}</h2>
               {unreadCount > 0 && (
                 <span className="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-loop-coral text-white tabular-nums shadow">
                   {unreadCount}
@@ -200,7 +200,7 @@ export function NotificationsView({
       </div>
 
       {/* Segmented Filter Pills */}
-      <div className="flex items-center justify-between gap-2 pt-0.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
         <div className="inline-flex p-1.5 rounded-full bg-loop-cream-dim text-sm font-bold text-loop-navy/60 gap-1">
           <button
             type="button"

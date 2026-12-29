@@ -13,14 +13,14 @@ export function PasswordInput({ className = "", ...props }: PasswordInputProps) 
 
   return (
     <div className="relative">
-      <input {...props} type={visible ? "text" : "password"} className={`${className} pr-12`} />
+      <input {...props} type={visible ? "text" : "password"} className={`${className} pr-14`} />
       <button
         type="button"
         onClick={() => setVisible((v) => !v)}
         aria-label={label}
         aria-pressed={visible}
         title={label}
-        className="absolute right-1.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full text-loop-ink-soft/70 hover:text-loop-navy hover:bg-loop-cream flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-loop-orange/50"
+        className="absolute right-1 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full text-loop-ink-soft/70 hover:text-loop-navy hover:bg-loop-cream flex items-center justify-center transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-loop-orange/50"
       >
         {visible ? (
           <svg className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">

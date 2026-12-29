@@ -37,7 +37,7 @@ export function AuthCardLayout({
   return (
     <div className="flex min-h-svh w-full flex-col bg-loop-cream lg:grid lg:grid-cols-[1.05fr_0.95fr]">
       {/* Brand panel */}
-      <aside className="relative overflow-hidden bg-loop-orange px-5 pb-8 pt-6 sm:px-8 lg:flex lg:flex-col lg:bg-loop-navy lg:px-12 lg:py-10">
+      <aside className="relative z-20 overflow-visible lg:z-auto lg:overflow-hidden bg-loop-orange px-5 pb-8 pt-6 sm:px-8 lg:flex lg:flex-col lg:bg-loop-navy lg:px-12 lg:py-10">
         <div className="flex items-center justify-between gap-4">
           <Link href={`/${locale}`} aria-label="LOOP9" className="admin-focus rounded-full">
             <span className="lg:hidden">

@@ -28,7 +28,7 @@ type MemberBucket = "all" | "active" | "inactive" | "vacation" | "absent";
 
 /** Burnt-orange pill behind the three header CTAs. */
 const ctaClass =
-  "admin-focus inline-flex items-center justify-center gap-1.5 sm:gap-2 min-h-11 px-2 sm:px-5 py-2.5 rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy text-[10px] sm:text-sm font-extrabold shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
+  "admin-focus inline-flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 min-h-14 sm:min-h-11 px-2 sm:px-5 py-2 sm:py-2.5 rounded-[24px] sm:rounded-full bg-loop-orange hover:bg-loop-mustard text-loop-navy text-[11px] sm:text-sm leading-tight text-center font-extrabold shadow-[0_10px_24px_rgba(232,93,38,0.35)] transition hover:-translate-y-0.5 active:scale-[0.98] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed";
 
 export function OverviewView({
   projects,
@@ -739,7 +739,7 @@ export function OverviewView({
                 <circle cx="8.5" cy="11" r="2.2" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6.4 17c.9-1.3 2.1-1.6 2.6-1.6s1.4.3 2.3 1.6M14 9.5h4M14 13.5h4" />
               </svg>
-              <span className="truncate">{dict.dashboard.jobTitles.cta}</span>
+              <span>{dict.dashboard.jobTitles.cta}</span>
             </button>
             <button
               type="button"
@@ -750,7 +750,7 @@ export function OverviewView({
                 <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
                 <path strokeLinecap="round" d="M12 11.5v5M9.5 14h5" />
               </svg>
-              <span className="truncate">{dict.dashboard.sidebar.addProject}</span>
+              <span>{dict.dashboard.sidebar.addProject}</span>
             </button>
             <button
               type="button"
@@ -760,7 +760,7 @@ export function OverviewView({
               <svg className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" aria-hidden="true">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
-              <span className="truncate">{dict.dashboard.sidebar.messages}</span>
+              <span>{dict.dashboard.sidebar.messages}</span>
               {unreadMessages > 0 && (
                 <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-loop-coral text-[10px] font-extrabold flex items-center justify-center">
                   {unreadMessages}
@@ -895,7 +895,7 @@ export function OverviewView({
                     { bucket: "absent", count: abC, bg: "#16334d", label: tBadges.absent },
                   ] as const;
                   return (
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1">
                       {cfgs.map((cfg) => (
                         <button
                           key={cfg.bucket}
@@ -906,7 +906,7 @@ export function OverviewView({
                             e.stopPropagation();
                             setCardBucketModal({ projectId: project.id, bucket: cfg.bucket });
                           }}
-                          className="admin-focus w-8 h-8 rounded-full text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
+                          className="admin-focus w-10 h-10 shrink-0 rounded-full text-white text-[11px] font-extrabold flex items-center justify-center shadow-sm transition-transform hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                           style={{ backgroundColor: cfg.bg }}
                         >
                           {cfg.count}

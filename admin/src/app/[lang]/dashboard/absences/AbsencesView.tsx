@@ -140,7 +140,7 @@ export function AbsencesView({ requests, hasMore }: { requests: LeaveRequestItem
                     <div className="flex items-start justify-between gap-2">
                       <Link
                         href={`/${locale}/dashboard/employees/${r.user_id}`}
-                        className="loop-display text-xl truncate hover:text-loop-orange-deep transition"
+                        className="admin-focus loop-display -my-2 inline-flex min-h-11 min-w-0 items-center truncate rounded-full pr-2 text-xl hover:text-loop-orange-deep transition"
                       >
                         {name}
                       </Link>

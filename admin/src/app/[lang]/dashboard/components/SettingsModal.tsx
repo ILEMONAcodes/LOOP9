@@ -44,7 +44,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
       variant="bare"
     >
       <div className="bg-loop-navy-deep rounded-t-[28px] sm:rounded-[32px] text-loop-cream sm:h-[85dvh] overflow-y-auto no-scrollbar sm:p-8 p-5 pb-[max(1.5rem,env(safe-area-inset-bottom))]">
-        <div className="relative overflow-hidden rounded-[28px] bg-loop-cream px-6 py-6 sm:px-8 mb-6 pr-16">
+        <div className="relative overflow-hidden rounded-[28px] bg-loop-cream px-6 py-6 sm:px-8 mb-6 pr-20">
           <span aria-hidden="true" className="pointer-events-none absolute -right-10 -top-16 h-44 w-44 rounded-full border-[18px] border-loop-sky/50" />
           <h2 className="relative loop-display text-4xl sm:text-5xl text-loop-navy">{dict.dashboard.settings.title}</h2>
           <p className="relative text-[15px] font-bold text-loop-navy/75 mt-2">{dict.dashboard.settings.subtitle}</p>
