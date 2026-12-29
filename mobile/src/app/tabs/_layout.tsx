@@ -22,8 +22,8 @@ function TabLayoutContent() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarActiveTintColor: '#2E4BA4',
-        tabBarInactiveTintColor: '#0C0C0C',
+        tabBarActiveTintColor: '#E85D26',
+        tabBarInactiveTintColor: '#93A7BA',
         tabBarStyle: [
           styles.tabBar,
           {
@@ -109,13 +109,14 @@ export default function TabsLayout() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: '#FFFFFF',
-    borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: '#E2E8F0',
+    backgroundColor: '#0D2438',
+    borderTopWidth: 0,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
     paddingTop: 8,
     ...Platform.select({
       ios: {
-        shadowColor: '#000000',
+        shadowColor: '#0D2438',
         shadowOffset: { width: 0, height: -2 },
         shadowOpacity: 0.05,
         shadowRadius: 6,
@@ -132,7 +133,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   tabBarLabel: {
-    fontFamily: 'Poppins_500Medium',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 11,
     marginTop: 2,
     letterSpacing: -0.2,

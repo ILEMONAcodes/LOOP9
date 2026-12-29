@@ -96,7 +96,7 @@ export default function CountryCodeSelector({ selected, onSelect, invalid }: Pro
             <TextInput
               style={styles.search}
               placeholder={t('auth.login.countrySelectorSearch')}
-              placeholderTextColor="#9AA4AE"
+              placeholderTextColor="#93A7BA"
               value={query}
               onChangeText={setQuery}
               autoCorrect={false}
@@ -128,7 +128,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     backgroundColor: 'rgba(255,255,255,0.14)',
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 14,
     height: 44,
     borderWidth: 2,
@@ -141,13 +141,13 @@ const styles = StyleSheet.create({
     flex: 1,
     marginRight: 8,
   },
-  pillText: { color: '#FFFFFF', fontFamily: 'Poppins_500Medium', fontSize: 14, flexShrink: 1 },
+  pillText: { color: '#FFF6E9', fontFamily: 'Poppins_500Medium', fontSize: 14, flexShrink: 1 },
   pillTextMuted: { opacity: 0.7 },
-  pillInvalid: { borderColor: '#FF6363' },
-  caret: { color: '#FFFFFF', marginLeft: 8 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,0.6)', justifyContent: 'flex-end' },
+  pillInvalid: { borderColor: '#FF8A7A' },
+  caret: { color: '#FFF6E9', marginLeft: 8 },
+  backdrop: { flex: 1, backgroundColor: 'rgba(8, 26, 42, 0.6)', justifyContent: 'flex-end' },
   sheet: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF6E9',
     borderTopLeftRadius: 24,
     borderTopRightRadius: 24,
     paddingHorizontal: 20,
@@ -156,18 +156,18 @@ const styles = StyleSheet.create({
     height: '75%',
   },
   title: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_900Black',
     fontSize: 17,
-    color: '#1E293B',
+    color: '#0D2438',
     marginBottom: 12,
   },
   search: {
-    backgroundColor: '#F1F5F9',
-    borderRadius: 12,
+    backgroundColor: '#FAF3E7',
+    borderRadius: 16,
     paddingHorizontal: 14,
     height: 44,
     marginBottom: 8,
-    color: '#1E293B',
+    color: '#0D2438',
   },
   listContainer: {
     flex: 1,
@@ -178,7 +178,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#E2E8F0',
+    borderBottomColor: '#EAD9C2',
   },
   leftCol: {
     flexDirection: 'row',
@@ -189,13 +189,13 @@ const styles = StyleSheet.create({
   rowName: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 15,
-    color: '#0F172A',
+    color: '#0D2438',
     flexShrink: 1,
   },
   rowCode: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#4269E1',
+    color: '#E85D26',
   },
   close: {
     alignItems: 'center',
@@ -203,7 +203,7 @@ const styles = StyleSheet.create({
   },
   closeText: {
     fontFamily: 'Poppins_600SemiBold',
-    color: '#4269E1',
+    color: '#E85D26',
     fontSize: 15,
   },
 });

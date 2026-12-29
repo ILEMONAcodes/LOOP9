@@ -31,23 +31,23 @@ export default function LanguageSelector() {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
-    backgroundColor: '#1E293B',
-    borderRadius: 20,
+    backgroundColor: '#0D2438',
+    borderRadius: 999,
     padding: 3,
     alignSelf: 'center',
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#16334D',
   },
   button: {
     paddingHorizontal: 12,
     paddingVertical: 5,
-    borderRadius: 16,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonActive: {
-    backgroundColor: '#4269E1',
-    shadowColor: '#4269E1',
+    backgroundColor: '#E85D26',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.35,
     shadowRadius: 4,
@@ -56,10 +56,10 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   textActive: {
-    fontFamily: 'Poppins_700Bold',
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_800ExtraBold',
+    color: '#0D2438',
   },
 });

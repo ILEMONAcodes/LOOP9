@@ -23,31 +23,32 @@ import { employeeStatusPill } from '../../lib/account-status';
 import { timeApi } from '../../lib/domain-api';
 import { errorTextFor, ERROR_ALERT_TITLE_KEY } from '../../lib/format-error';
 import { QRScannerModal } from '../../components/QRScannerModal';
+import { LoopMark } from '../../components/LoopMark';
 
 const COLORS = {
-  blue: '#3B66F5',
-  blueDark: '#1E293B',
-  blueSoft: '#EBF1FF',
-  purple: '#8B5CF6',
-  purpleSoft: '#F3E8FF',
-  amber: '#D97706',
-  amberSoft: '#FEF3C7',
-  green: '#059669',
-  greenSoft: '#D1FAE5',
-  slate: '#475569',
-  slateSoft: '#F1F5F9',
-  cyan: '#0891B2',
-  cyanSoft: '#CFFAFE',
-  indigo: '#4F46E5',
-  indigoSoft: '#E0E7FF',
-  background: '#283544',
-  surface: '#FFFFFF',
-  border: '#E2E8F0',
-  text: '#0F172A',
-  textSecondary: '#64748B',
-  muted: '#94A3B8',
-  danger: '#E11D48',
-  dangerSoft: '#FFE4E6',
+  blue: '#E85D26',
+  blueDark: '#0D2438',
+  blueSoft: '#FDE9DD',
+  purple: '#1D6F9F',
+  purpleSoft: '#E3F2F9',
+  amber: '#B97A14',
+  amberSoft: '#FDF0D3',
+  green: '#0E7C4A',
+  greenSoft: '#DCF0E4',
+  slate: '#43566A',
+  slateSoft: '#FAF3E7',
+  cyan: '#1D6F9F',
+  cyanSoft: '#E3F2F9',
+  indigo: '#1D6F9F',
+  indigoSoft: '#E3F2F9',
+  background: '#081A2A',
+  surface: '#FFF6E9',
+  border: '#EAD9C2',
+  text: '#0D2438',
+  textSecondary: '#4D6076',
+  muted: '#8296AB',
+  danger: '#C93B3B',
+  dangerSoft: '#FBE3E0',
 };
 
 export default function ProfileScreen() {
@@ -179,9 +180,9 @@ export default function ProfileScreen() {
                 ) : (
                   <Svg width={11} height={11} viewBox="0 0 24 24" fill="none">
                     <Rect x="3" y="6" width="18" height="14" rx="3" fill="#FFFFFF" />
-                    <Circle cx="12" cy="13" r="3.5" fill="#0E1726" />
+                    <Circle cx="12" cy="13" r="3.5" fill="#081A2A" />
                     <Path d="M8 6l1.2-2h5.6L16 6" fill="#FFFFFF" />
-                    <Line x1="18" y1="8.5" x2="18" y2="9" stroke="#0E1726" strokeWidth="1.6" strokeLinecap="round" />
+                    <Line x1="18" y1="8.5" x2="18" y2="9" stroke="#081A2A" strokeWidth="1.6" strokeLinecap="round" />
                   </Svg>
                 )}
               </View>
@@ -239,14 +240,14 @@ export default function ProfileScreen() {
         <View style={styles.quickGrid}>
           {/* Quick Card 1: Zeiterfassung */}
           <TouchableOpacity
-            style={styles.quickCard}
+            style={[styles.quickCard, { backgroundColor: '#E9B44C' }]}
             activeOpacity={0.85}
             onPress={() => router.push('/pages/history')}
           >
-            <View style={[styles.quickIconWrap, { backgroundColor: COLORS.blueSoft }]}>
+            <View style={[styles.quickIconWrap, { backgroundColor: '#0D2438' }]}>
               <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-                <Circle cx="12" cy="12" r="9" stroke={COLORS.blue} strokeWidth="2" />
-                <Path d="M12 7v5l3 3" stroke={COLORS.blue} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+                <Circle cx="12" cy="12" r="9" stroke="#FFF6E9" strokeWidth="2" />
+                <Path d="M12 7v5l3 3" stroke="#FFF6E9" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </Svg>
             </View>
             <View style={styles.quickContent}>
@@ -260,15 +261,15 @@ export default function ProfileScreen() {
 
           {/* Quick Card 2: Dokumente */}
           <TouchableOpacity
-            style={styles.quickCard}
+            style={[styles.quickCard, { backgroundColor: '#8ECFE8' }]}
             activeOpacity={0.85}
             onPress={() => router.push('/pages/documents')}
           >
-            <View style={[styles.quickIconWrap, { backgroundColor: COLORS.blueSoft }]}>
+            <View style={[styles.quickIconWrap, { backgroundColor: '#0D2438' }]}>
               <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
                 <Path
                   d="M4 4h6l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"
-                  stroke={COLORS.blue}
+                  stroke="#FFF6E9"
                   strokeWidth="2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
@@ -524,7 +525,8 @@ export default function ProfileScreen() {
 
         {/* Subtle App Version Footer */}
         <View style={styles.footer}>
-          <Text style={styles.footerText}>Counted-Tech • v1.0.0</Text>
+          <LoopMark size={34} reversed />
+          <Text style={styles.footerText}>LOOP9 • v1.0.0</Text>
         </View>
       </ScrollView>
       <QRScannerModal
@@ -549,13 +551,13 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
   },
   topBarTitle: {
-    color: '#FFFFFF',
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 22,
+    color: '#FFF6E9',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 27,
     letterSpacing: -0.3,
   },
   langWrapper: {
-    borderRadius: 12,
+    borderRadius: 16,
     overflow: 'hidden',
   },
   contentContainer: {
@@ -567,7 +569,7 @@ const styles = StyleSheet.create({
   /* Hero User Card */
   userCard: {
     backgroundColor: COLORS.blue,
-    borderRadius: 22,
+    borderRadius: 28,
     paddingVertical: 18,
     paddingHorizontal: 18,
     flexDirection: 'row',
@@ -596,9 +598,9 @@ const styles = StyleSheet.create({
   avatarBorderRing: {
     width: 68,
     height: 68,
-    borderRadius: 20,
+    borderRadius: 24,
     padding: 2,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF6E9',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -611,14 +613,14 @@ const styles = StyleSheet.create({
     borderRadius: 11,
     backgroundColor: COLORS.blueDark,
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: '#FFF6E9',
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarErrorText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     marginTop: -6,
     marginBottom: 12,
     textAlign: 'center',
@@ -628,9 +630,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   userNameText: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 18,
-    color: '#FFFFFF',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 20,
+    color: '#0D2438',
     letterSpacing: -0.3,
   },
   tagRow: {
@@ -641,15 +643,18 @@ const styles = StyleSheet.create({
     flexWrap: 'wrap',
   },
   badgePill: {
-    backgroundColor: 'rgba(255, 255, 255, 0.22)',
-    paddingHorizontal: 8,
-    paddingVertical: 2,
-    borderRadius: 8,
+    backgroundColor: 'rgba(13, 36, 56, 0.88)',
+    paddingHorizontal: 10,
+    paddingVertical: 3,
+    borderRadius: 999,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
   },
   badgePillText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 11,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   badgePillGreen: {
     backgroundColor: 'rgba(255, 255, 255, 0.9)',
@@ -661,21 +666,21 @@ const styles = StyleSheet.create({
     width: 6,
     height: 6,
     borderRadius: 3,
-    backgroundColor: '#10B981',
+    backgroundColor: '#0E7C4A',
   },
   badgePillGreenText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 11,
-    color: '#065F46',
+    color: '#0A5C37',
   },
   logoutButton: {
     width: 44,
     height: 44,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 14,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.12,
     shadowRadius: 5,
@@ -691,21 +696,21 @@ const styles = StyleSheet.create({
   quickCard: {
     flex: 1,
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 24,
     paddingVertical: 12,
     paddingHorizontal: 12,
     flexDirection: 'row',
     alignItems: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.06,
     shadowRadius: 6,
     elevation: 2,
   },
   quickIconWrap: {
-    width: 36,
-    height: 36,
-    borderRadius: 11,
+    width: 38,
+    height: 38,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 10,
@@ -715,14 +720,14 @@ const styles = StyleSheet.create({
     marginRight: 4,
   },
   quickTitle: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 13,
     color: COLORS.text,
   },
   quickSubtitle: {
-    fontFamily: 'Poppins_400Regular',
+    fontFamily: 'Poppins_500Medium',
     fontSize: 10,
-    color: COLORS.textSecondary,
+    color: '#43566A',
     marginTop: 1,
   },
 
@@ -731,33 +736,33 @@ const styles = StyleSheet.create({
     marginBottom: 20,
   },
   sectionHeader: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 12,
-    color: COLORS.muted,
-    marginBottom: 10,
+    color: '#FFF6E9',
+    marginBottom: 12,
     textTransform: 'uppercase',
-    letterSpacing: 0.8,
+    letterSpacing: 1.6,
   },
 
   /* Menu Item Cards */
   menuItemCard: {
     backgroundColor: COLORS.surface,
-    borderRadius: 18,
+    borderRadius: 24,
     paddingVertical: 14,
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     marginBottom: 10,
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.05,
     shadowRadius: 6,
     elevation: 2,
   },
   menuIconBox: {
-    width: 42,
-    height: 42,
-    borderRadius: 12,
+    width: 44,
+    height: 44,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 14,
@@ -767,7 +772,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   menuItemText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 14,
     color: COLORS.text,
     letterSpacing: -0.2,
@@ -785,8 +790,10 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   footerText: {
-    fontFamily: 'Poppins_400Regular',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 12,
+    letterSpacing: 1.2,
     color: COLORS.muted,
+    marginTop: 10,
   },
 });

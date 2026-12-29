@@ -50,7 +50,7 @@ const PlusIcon = ({ color = '#FFFFFF', size = 20 }: { color?: string; size?: num
   </Svg>
 );
 
-const TrashIcon = ({ color = '#EF4444', size = 18 }: { color?: string; size?: number }) => (
+const TrashIcon = ({ color = '#C93B3B', size = 18 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
     <Line x1="10" y1="11" x2="10" y2="17" stroke={color} strokeWidth="2" strokeLinecap="round" />
@@ -65,7 +65,7 @@ const EditIcon = ({ color = '#FFFFFF', size = 18 }: { color?: string; size?: num
   </Svg>
 );
 
-const MoreVerticalIcon = ({ color = '#94A3B8', size = 18 }: { color?: string; size?: number }) => (
+const MoreVerticalIcon = ({ color = '#8296AB', size = 18 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="12" cy="5" r="1.5" fill={color} />
     <Circle cx="12" cy="12" r="1.5" fill={color} />
@@ -94,17 +94,17 @@ const BackIcon = ({ color = '#FFFFFF', size = 24 }: { color?: string; size?: num
   </Svg>
 );
 
-const SearchIcon = ({ color = '#94A3B8', size = 18 }: { color?: string; size?: number }) => (
+const SearchIcon = ({ color = '#8296AB', size = 18 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="11" cy="11" r="7" stroke={color} strokeWidth="2" />
     <Path d="M16.5 16.5L21 21" stroke={color} strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
-const CloseCircleIcon = ({ color = '#94A3B8', size = 18 }: { color?: string; size?: number }) => (
+const CloseCircleIcon = ({ color = '#8296AB', size = 18 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="12" cy="12" r="9" fill={color} />
-    <Path d="M9 9l6 6M15 9l-6 6" stroke="#283544" strokeWidth="2" strokeLinecap="round" />
+    <Path d="M9 9l6 6M15 9l-6 6" stroke="#081A2A" strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
@@ -128,13 +128,13 @@ const SendIcon = ({ color = '#FFFFFF', size = 18 }: { color?: string; size?: num
   </Svg>
 );
 
-const ChevronRight = ({ color = '#94A3B8', size = 18 }: { color?: string; size?: number }) => (
+const ChevronRight = ({ color = '#8296AB', size = 18 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path d="M9 18l6-6-6-6" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
 );
 
-const CheckIcon = ({ color = '#10B981', size = 20 }: { color?: string; size?: number }) => (
+const CheckIcon = ({ color = '#0E7C4A', size = 20 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path d="M20 6L9 17L4 12" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
@@ -588,7 +588,7 @@ export default function DocumentsScreen() {
           accessibilityRole="button"
           accessibilityLabel={t('documents.add')}
         >
-          <PlusIcon size={18} color="#FFFFFF" />
+          <PlusIcon size={18} color="#0D2438" />
           <Text style={styles.headerAddBtnText}>{t('documents.add')}</Text>
         </TouchableOpacity>
       </View>
@@ -596,18 +596,18 @@ export default function DocumentsScreen() {
       {/* Search Input Bar */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBar}>
-          <SearchIcon size={18} color="#94A3B8" />
+          <SearchIcon size={18} color="#8296AB" />
           <TextInput
             style={styles.searchInput}
             placeholder={t('documents.searchPlaceholder')}
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#8296AB"
             value={searchQuery}
             onChangeText={setSearchQuery}
             clearButtonMode="while-editing"
           />
           {searchQuery ? (
             <TouchableOpacity onPress={() => setSearchQuery('')}>
-              <CloseCircleIcon size={18} color="#94A3B8" />
+              <CloseCircleIcon size={18} color="#8296AB" />
             </TouchableOpacity>
           ) : null}
         </View>
@@ -657,7 +657,7 @@ export default function DocumentsScreen() {
       >
         {loading && !refreshing ? (
           <View style={styles.loadingContainer}>
-            <ActivityIndicator size="large" color="#4361EE" />
+            <ActivityIndicator size="large" color="#E85D26" />
             <Text style={styles.loadingText}>{t('documents.downloading')}</Text>
           </View>
         ) : null}
@@ -683,7 +683,7 @@ export default function DocumentsScreen() {
                     onPress={() => setCurrentFolder(folder)}
                   >
                     <View style={styles.folderIconWrap}>
-                      <FolderGlyph size={28} color="#F59E0B" />
+                      <FolderGlyph size={28} color="#E9B44C" />
                     </View>
                     <View style={styles.folderTextWrap}>
                       <Text style={styles.folderName} numberOfLines={1}>
@@ -702,9 +702,9 @@ export default function DocumentsScreen() {
                         setIsFolderOptionsVisible(true);
                       }}
                     >
-                      <MoreVerticalIcon size={18} color="#94A3B8" />
+                      <MoreVerticalIcon size={18} color="#8296AB" />
                     </TouchableOpacity>
-                    <ChevronRight size={18} color="#64748B" />
+                    <ChevronRight size={18} color="#4D6076" />
                   </TouchableOpacity>
                 );
               })}
@@ -725,7 +725,7 @@ export default function DocumentsScreen() {
 
           {filteredDocuments.length === 0 && !loading ? (
             <View style={styles.emptyWrap}>
-              <FolderGlyph size={48} color="#64748B" />
+              <FolderGlyph size={48} color="#4D6076" />
               <Text style={styles.emptyTitle}>{t('documents.emptyFiles')}</Text>
             </View>
           ) : null}
@@ -756,7 +756,7 @@ export default function DocumentsScreen() {
                     onPress={() => handleOpenDocument(doc)}
                     hitSlop={8}
                   >
-                    <EyeIcon size={17} color="#94A3B8" />
+                    <EyeIcon size={17} color="#8296AB" />
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.docActionButton, styles.docActionSend]}
@@ -766,14 +766,14 @@ export default function DocumentsScreen() {
                     }}
                     hitSlop={8}
                   >
-                    <SendIcon size={16} color="#8FA8FF" />
+                    <SendIcon size={16} color="#8ECFE8" />
                   </TouchableOpacity>
                   <TouchableOpacity
                     style={[styles.docActionButton, styles.docActionDelete]}
                     onPress={() => handleDeleteDocument(doc)}
                     hitSlop={8}
                   >
-                    <TrashIcon size={16} color="#EF4444" />
+                    <TrashIcon size={16} color="#C93B3B" />
                   </TouchableOpacity>
                 </View>
               </Pressable>
@@ -797,7 +797,7 @@ export default function DocumentsScreen() {
             {/* Success message banner */}
             {actionSuccess ? (
               <View style={styles.successBanner}>
-                <CheckIcon size={22} color="#10B981" />
+                <CheckIcon size={22} color="#0E7C4A" />
                 <Text style={styles.successText}>{actionSuccess}</Text>
               </View>
             ) : null}
@@ -808,7 +808,7 @@ export default function DocumentsScreen() {
                 style={[styles.modalTab, actionTab === 'view' && styles.modalTabActive]}
                 onPress={() => setActionTab('view')}
               >
-                <EyeIcon size={16} color={actionTab === 'view' ? '#FFFFFF' : '#94A3B8'} />
+                <EyeIcon size={16} color={actionTab === 'view' ? '#FFFFFF' : '#8296AB'} />
                 <Text style={[styles.modalTabText, actionTab === 'view' && styles.modalTabTextActive]}>
                   {t('documents.openDoc')}
                 </Text>
@@ -818,7 +818,7 @@ export default function DocumentsScreen() {
                 style={[styles.modalTab, actionTab === 'sendColleague' && styles.modalTabActive]}
                 onPress={() => setActionTab('sendColleague')}
               >
-                <SendIcon size={15} color={actionTab === 'sendColleague' ? '#FFFFFF' : '#94A3B8'} />
+                <SendIcon size={15} color={actionTab === 'sendColleague' ? '#FFFFFF' : '#8296AB'} />
                 <Text
                   style={[styles.modalTabText, actionTab === 'sendColleague' && styles.modalTabTextActive]}
                 >
@@ -830,7 +830,7 @@ export default function DocumentsScreen() {
                 style={[styles.modalTab, actionTab === 'sendCustomer' && styles.modalTabActive]}
                 onPress={() => setActionTab('sendCustomer')}
               >
-                <BuildingIcon size={15} color={actionTab === 'sendCustomer' ? '#FFFFFF' : '#94A3B8'} />
+                <BuildingIcon size={15} color={actionTab === 'sendCustomer' ? '#FFFFFF' : '#8296AB'} />
                 <Text style={[styles.modalTabText, actionTab === 'sendCustomer' && styles.modalTabTextActive]}>
                   {t('documents.sendToCustomer')}
                 </Text>
@@ -868,7 +868,7 @@ export default function DocumentsScreen() {
                   disabled={submitting}
                   onPress={() => handleDeleteDocument(selectedDoc)}
                 >
-                  <TrashIcon size={18} color="#EF4444" />
+                  <TrashIcon size={18} color="#C93B3B" />
                   <Text style={styles.deleteButtonText}>{t('documents.deleteDoc')}</Text>
                 </TouchableOpacity>
               </View>
@@ -913,7 +913,7 @@ export default function DocumentsScreen() {
                                 : `${chat.memberCount} ${t('chat.members')}`}
                             </Text>
                           </View>
-                          {isSelected ? <CheckIcon size={18} color="#4361EE" /> : null}
+                          {isSelected ? <CheckIcon size={18} color="#E85D26" /> : null}
                         </TouchableOpacity>
                       );
                     })}
@@ -936,7 +936,7 @@ export default function DocumentsScreen() {
                               {emp.role}
                             </Text>
                           </View>
-                          {isSelected ? <CheckIcon size={18} color="#4361EE" /> : null}
+                          {isSelected ? <CheckIcon size={18} color="#E85D26" /> : null}
                         </TouchableOpacity>
                       );
                     })}
@@ -948,7 +948,7 @@ export default function DocumentsScreen() {
                 <TextInput
                   style={styles.messageInput}
                   placeholder={t('documents.optionalMessagePlaceholder')}
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#4D6076"
                   value={optionalMessage}
                   onChangeText={setOptionalMessage}
                   multiline
@@ -981,7 +981,7 @@ export default function DocumentsScreen() {
 
                 {customers.length === 0 ? (
                   <View style={styles.emptyWrap}>
-                    <BuildingIcon size={32} color="#64748B" />
+                    <BuildingIcon size={32} color="#4D6076" />
                     <Text style={styles.emptyTitle}>{t('documents.noCustomers')}</Text>
                   </View>
                 ) : (
@@ -1005,7 +1005,7 @@ export default function DocumentsScreen() {
                               {cust.projectName || cust.contactName || cust.email}
                             </Text>
                           </View>
-                          {isSelected ? <CheckIcon size={18} color="#4361EE" /> : null}
+                          {isSelected ? <CheckIcon size={18} color="#E85D26" /> : null}
                         </TouchableOpacity>
                       );
                     })}
@@ -1017,7 +1017,7 @@ export default function DocumentsScreen() {
                 <TextInput
                   style={styles.messageInput}
                   placeholder={t('documents.optionalMessagePlaceholder')}
-                  placeholderTextColor="#64748B"
+                  placeholderTextColor="#4D6076"
                   value={optionalMessage}
                   onChangeText={setOptionalMessage}
                   multiline
@@ -1057,7 +1057,7 @@ export default function DocumentsScreen() {
       >
         <View style={styles.addMenuContent}>
           <TouchableOpacity style={styles.addMenuItem} onPress={handlePickDocument}>
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#3B82F6' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#1D6F9F' }]}>
               <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
                 <Path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
                 <Path d="M14 2v6h6" stroke="#FFFFFF" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -1068,40 +1068,40 @@ export default function DocumentsScreen() {
               <Text style={styles.addMenuTitle}>{t('documents.uploadDoc')}</Text>
               <Text style={styles.addMenuSub}>{t('documents.chooseFile')}</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.addMenuItem} onPress={handleTakePhoto}>
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#10B981' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#0E7C4A' }]}>
               <CameraIcon size={20} color="#FFFFFF" />
             </View>
             <View style={styles.addMenuTextWrap}>
               <Text style={styles.addMenuTitle}>{t('documents.takePhoto')}</Text>
               <Text style={styles.addMenuSub}>Receipt, Invoice, Scan</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.addMenuItem} onPress={handlePickPhoto}>
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#8B5CF6' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#1D6F9F' }]}>
               <PhotoIcon size={20} color="#FFFFFF" />
             </View>
             <View style={styles.addMenuTextWrap}>
               <Text style={styles.addMenuTitle}>{t('documents.choosePhoto')}</Text>
               <Text style={styles.addMenuSub}>Camera Roll / Gallery</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
 
           <TouchableOpacity style={styles.addMenuItem} onPress={handleOpenNewFolderModal}>
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#F59E0B' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#E9B44C' }]}>
               <FolderGlyph size={22} color="#FFFFFF" />
             </View>
             <View style={styles.addMenuTextWrap}>
               <Text style={styles.addMenuTitle}>{t('documents.newFolder')}</Text>
               <Text style={styles.addMenuSub}>{t('documents.createFolder')}</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
         </View>
       </BottomSheet>
@@ -1123,26 +1123,26 @@ export default function DocumentsScreen() {
             style={styles.addMenuItem}
             onPress={() => folderActionTarget && handleOpenRenameFolderModal(folderActionTarget)}
           >
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#3B82F6' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#1D6F9F' }]}>
               <EditIcon size={18} color="#FFFFFF" />
             </View>
             <View style={styles.addMenuTextWrap}>
               <Text style={styles.addMenuTitle}>{t('documents.renameFolder')}</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
 
           <TouchableOpacity
             style={styles.addMenuItem}
             onPress={() => folderActionTarget && handleDeleteFolder(folderActionTarget)}
           >
-            <View style={[styles.addMenuIconWrap, { backgroundColor: '#EF4444' }]}>
+            <View style={[styles.addMenuIconWrap, { backgroundColor: '#C93B3B' }]}>
               <TrashIcon size={18} color="#FFFFFF" />
             </View>
             <View style={styles.addMenuTextWrap}>
-              <Text style={[styles.addMenuTitle, { color: '#EF4444' }]}>{t('documents.deleteFolder')}</Text>
+              <Text style={[styles.addMenuTitle, { color: '#C93B3B' }]}>{t('documents.deleteFolder')}</Text>
             </View>
-            <ChevronRight size={18} color="#64748B" />
+            <ChevronRight size={18} color="#4D6076" />
           </TouchableOpacity>
         </View>
       </BottomSheet>
@@ -1173,7 +1173,7 @@ export default function DocumentsScreen() {
             <TextInput
               style={styles.folderModalInput}
               placeholder={t('documents.folderName')}
-              placeholderTextColor="#94A3B8"
+              placeholderTextColor="#8296AB"
               value={folderNameInput}
               onChangeText={setFolderNameInput}
               autoFocus
@@ -1218,7 +1218,7 @@ export default function DocumentsScreen() {
       {uploading ? (
         <View style={styles.uploadingOverlay} pointerEvents="auto">
           <View style={styles.uploadingCard}>
-            <ActivityIndicator size="large" color="#3B82F6" />
+            <ActivityIndicator size="large" color="#1D6F9F" />
             <Text style={styles.uploadingText}>{t('documents.uploading')}</Text>
           </View>
         </View>
@@ -1230,7 +1230,7 @@ export default function DocumentsScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
   },
 
   /* Header */
@@ -1245,7 +1245,7 @@ const styles = StyleSheet.create({
   backButton: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: 24,
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1254,15 +1254,15 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerTitle: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_900Black',
     fontSize: 22,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.3,
   },
   headerSubtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
 
   /* Search Bar */
@@ -1274,7 +1274,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.07)',
-    borderRadius: 14,
+    borderRadius: 18,
     paddingHorizontal: 14,
     height: 44,
     gap: 10,
@@ -1285,7 +1285,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 
   /* Filter Chips */
@@ -1303,22 +1303,22 @@ const styles = StyleSheet.create({
     height: 32,
     justifyContent: 'center',
     paddingHorizontal: 14,
-    borderRadius: 16,
+    borderRadius: 20,
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255, 255, 255, 0.12)',
   },
   filterChipActive: {
-    backgroundColor: '#4361EE',
-    borderColor: '#4361EE',
+    backgroundColor: '#E85D26',
+    borderColor: '#E85D26',
   },
   filterChipText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12.5,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   filterChipTextActive: {
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
 
   contentContainer: {
@@ -1339,13 +1339,13 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 11.5,
-    color: '#8FA8FF',
+    color: '#8ECFE8',
     letterSpacing: 0.6,
   },
   sectionCount: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 11.5,
-    color: '#64748B',
+    color: '#4D6076',
   },
 
   /* Folders */
@@ -1357,7 +1357,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 14,
+    borderRadius: 18,
     padding: 12,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255, 255, 255, 0.08)',
@@ -1366,8 +1366,8 @@ const styles = StyleSheet.create({
   folderIconWrap: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: 'rgba(245, 158, 11, 0.16)',
+    borderRadius: 16,
+    backgroundColor: 'rgba(233, 180, 76, 0.16)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1377,13 +1377,13 @@ const styles = StyleSheet.create({
   folderName: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.2,
   },
   folderCount: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 1,
   },
 
@@ -1406,13 +1406,13 @@ const styles = StyleSheet.create({
   docName: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.2,
   },
   docMeta: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 2,
   },
   docActions: {
@@ -1429,9 +1429,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   docActionSend: {
-    backgroundColor: 'rgba(67, 97, 238, 0.20)',
+    backgroundColor: 'rgba(232, 93, 38, 0.20)',
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(143, 168, 255, 0.4)',
+    borderColor: 'rgba(142, 207, 232, 0.4)',
   },
 
   /* Empty & Loading */
@@ -1444,7 +1444,7 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   loadingContainer: {
     alignItems: 'center',
@@ -1455,7 +1455,7 @@ const styles = StyleSheet.create({
   loadingText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
 
   /* ==================== Modal Styles ==================== */
@@ -1468,24 +1468,24 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: 'rgba(16, 185, 129, 0.15)',
+    backgroundColor: 'rgba(14, 124, 74, 0.15)',
     borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.35)',
+    borderColor: 'rgba(14, 124, 74, 0.35)',
     paddingHorizontal: 14,
     paddingVertical: 10,
-    borderRadius: 12,
+    borderRadius: 16,
     marginBottom: 14,
   },
   successText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
-    color: '#34D399',
+    color: '#2FAE6B',
     flex: 1,
   },
   modalTabs: {
     flexDirection: 'row',
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 3,
     marginBottom: 16,
   },
@@ -1495,20 +1495,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 8,
-    borderRadius: 10,
+    borderRadius: 14,
     gap: 6,
   },
   modalTabActive: {
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
   },
   modalTabText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   modalTabTextActive: {
-    color: '#FFFFFF',
-    fontFamily: 'Poppins_600SemiBold',
+    color: '#0D2438',
+    fontFamily: 'Poppins_800ExtraBold',
   },
   tabBody: {
     gap: 14,
@@ -1517,7 +1517,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.04)',
-    borderRadius: 16,
+    borderRadius: 20,
     padding: 24,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255, 255, 255, 0.08)',
@@ -1526,24 +1526,24 @@ const styles = StyleSheet.create({
   previewName: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
   },
   previewMeta: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12.5,
-    color: '#94A3B8',
+    color: '#8296AB',
     textAlign: 'center',
   },
   fieldLabel: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12.5,
-    color: '#CBD5E1',
+    color: '#D9C9AE',
     marginTop: 4,
   },
   recipientList: {
     maxHeight: 180,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255, 255, 255, 0.08)',
     backgroundColor: 'rgba(255, 255, 255, 0.03)',
@@ -1558,7 +1558,7 @@ const styles = StyleSheet.create({
     gap: 10,
   },
   recipientItemSelected: {
-    backgroundColor: 'rgba(67, 97, 238, 0.18)',
+    backgroundColor: 'rgba(232, 93, 38, 0.18)',
   },
   recipientInfo: {
     flex: 1,
@@ -1566,29 +1566,29 @@ const styles = StyleSheet.create({
   recipientName: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   recipientSub: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 11.5,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   customerAvatar: {
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: '#0EA5A4',
+    backgroundColor: '#0E7C4A',
     alignItems: 'center',
     justifyContent: 'center',
   },
   messageInput: {
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     minHeight: 64,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255, 255, 255, 0.1)',
@@ -1597,8 +1597,8 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#4361EE',
-    borderRadius: 14,
+    backgroundColor: '#E85D26',
+    borderRadius: 18,
     paddingVertical: 13,
     gap: 8,
     marginTop: 6,
@@ -1609,12 +1609,12 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   headerFolderMenuBtn: {
     width: 38,
     height: 38,
-    borderRadius: 12,
+    borderRadius: 16,
     backgroundColor: 'rgba(255, 255, 255, 0.08)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -1622,50 +1622,50 @@ const styles = StyleSheet.create({
   headerAddBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#3B66F5',
-    paddingHorizontal: 12,
-    paddingVertical: 7,
-    borderRadius: 12,
+    backgroundColor: '#E85D26',
+    paddingHorizontal: 14,
+    paddingVertical: 8,
+    borderRadius: 999,
     gap: 4,
-    shadowColor: '#3B66F5',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.3,
     shadowRadius: 4,
     elevation: 3,
   },
   headerAddBtnText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
   folderOptionBtn: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 20,
     alignItems: 'center',
     justifyContent: 'center',
   },
   docActionDelete: {
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    backgroundColor: 'rgba(201, 59, 59, 0.15)',
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(239, 68, 68, 0.35)',
+    borderColor: 'rgba(201, 59, 59, 0.35)',
   },
   deleteActionButton: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: 'rgba(239, 68, 68, 0.12)',
-    borderRadius: 14,
+    backgroundColor: 'rgba(201, 59, 59, 0.12)',
+    borderRadius: 18,
     paddingVertical: 12,
     gap: 8,
     marginTop: 10,
     borderWidth: 1,
-    borderColor: 'rgba(239, 68, 68, 0.3)',
+    borderColor: 'rgba(201, 59, 59, 0.3)',
   },
   deleteButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#EF4444',
+    color: '#C93B3B',
   },
   addMenuContent: {
     paddingHorizontal: 16,
@@ -1676,7 +1676,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderRadius: 14,
+    borderRadius: 18,
     padding: 14,
     gap: 14,
     borderWidth: StyleSheet.hairlineWidth,
@@ -1685,7 +1685,7 @@ const styles = StyleSheet.create({
   addMenuIconWrap: {
     width: 42,
     height: 42,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -1695,12 +1695,12 @@ const styles = StyleSheet.create({
   addMenuTitle: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   addMenuSub: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 1,
   },
   modalOverlay: {
@@ -1712,37 +1712,37 @@ const styles = StyleSheet.create({
   },
   folderModalCard: {
     width: '100%',
-    backgroundColor: '#1E293B',
-    borderRadius: 20,
+    backgroundColor: '#0D2438',
+    borderRadius: 24,
     padding: 20,
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.1)',
-    shadowColor: '#000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 10 },
     shadowOpacity: 0.4,
     shadowRadius: 20,
     elevation: 10,
   },
   folderModalTitle: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 18,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   folderModalSub: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12.5,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 2,
     marginBottom: 16,
   },
   folderModalInput: {
     backgroundColor: 'rgba(255, 255, 255, 0.06)',
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     borderWidth: 1,
     borderColor: 'rgba(255, 255, 255, 0.15)',
     marginBottom: 18,
@@ -1756,25 +1756,25 @@ const styles = StyleSheet.create({
   folderModalCancelBtn: {
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 14,
   },
   folderModalCancelText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   folderModalSaveBtn: {
-    backgroundColor: '#3B66F5',
+    backgroundColor: '#E85D26',
     paddingHorizontal: 20,
     paddingVertical: 10,
-    borderRadius: 10,
+    borderRadius: 14,
     minWidth: 80,
     alignItems: 'center',
   },
   folderModalSaveText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   uploadingOverlay: {
     position: 'absolute',
@@ -1788,8 +1788,8 @@ const styles = StyleSheet.create({
     zIndex: 999,
   },
   uploadingCard: {
-    backgroundColor: '#1E293B',
-    borderRadius: 16,
+    backgroundColor: '#0D2438',
+    borderRadius: 20,
     paddingHorizontal: 28,
     paddingVertical: 22,
     alignItems: 'center',
@@ -1800,6 +1800,6 @@ const styles = StyleSheet.create({
   uploadingText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 });

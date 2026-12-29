@@ -24,10 +24,10 @@ import { extractErrorCode } from '../../lib/api';
 import { EmptyState } from '../../components/EmptyState';
 
 const STATUS_COLORS: Record<LeaveRequest['status'], string> = {
-  approved: '#10B981',
-  pending: '#F59E0B',
-  rejected: '#B91C1C',
-  cancelled: '#94A3B8',
+  approved: '#0E7C4A',
+  pending: '#E9B44C',
+  rejected: '#A82F2F',
+  cancelled: '#8296AB',
 };
 
 const ddmmYYYY = (iso: string) => {
@@ -150,7 +150,7 @@ export default function SickDaysPage() {
           accessibilityLabel={t('sickDays.newSickLeave')}
         >
           <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
-            <Path d="M12 5V19M5 12H19" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <Path d="M12 5V19M5 12H19" stroke="#0D2438" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
           </Svg>
         </TouchableOpacity>
       </View>
@@ -164,7 +164,7 @@ export default function SickDaysPage() {
             refreshing={refreshing}
             onRefresh={onRefresh}
             tintColor="#FFFFFF"
-            progressBackgroundColor="#283544"
+            progressBackgroundColor="#081A2A"
             colors={["#FFFFFF"]}
           />
         }
@@ -266,7 +266,7 @@ export default function SickDaysPage() {
                         <Text style={styles.modalDateText}>{ddmmYYYY(toYmd(startDate))}</Text>
                       </View>
                       <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-                        <Path d="M6 9L12 15L18 9" stroke="#33363F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <Path d="M6 9L12 15L18 9" stroke="#0D2438" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </Svg>
                     </TouchableOpacity>
                   </View>
@@ -283,7 +283,7 @@ export default function SickDaysPage() {
                         <Text style={styles.modalDateText}>{ddmmYYYY(toYmd(endDate))}</Text>
                       </View>
                       <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-                        <Path d="M6 9L12 15L18 9" stroke="#33363F" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <Path d="M6 9L12 15L18 9" stroke="#0D2438" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </Svg>
                     </TouchableOpacity>
                   </View>
@@ -298,7 +298,7 @@ export default function SickDaysPage() {
                       multiline
                       maxLength={500}
                       placeholder={t('sickDays.reason')}
-                      placeholderTextColor="#94A3B8"
+                      placeholderTextColor="#8296AB"
                     />
                   </View>
 
@@ -313,7 +313,7 @@ export default function SickDaysPage() {
                       <ActivityIndicator size="small" color="#FFFFFF" />
                     ) : (
                       <Svg width={24} height={24} viewBox="0 0 24 24" fill="none">
-                        <Path d="M5 13L9 17L19 7" stroke="#FFFFFF" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                        <Path d="M5 13L9 17L19 7" stroke="#0D2438" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                       </Svg>
                     )}
                   </TouchableOpacity>
@@ -354,19 +354,19 @@ export default function SickDaysPage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
   },
   loadError: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
     marginTop: 12,
   },
   emptyText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
-    color: '#9AA4AE',
+    color: '#93A7BA',
     textAlign: 'center',
     marginTop: 24,
   },
@@ -380,19 +380,19 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#000000',
+    borderRadius: 16,
+    backgroundColor: '#0D2438',
     alignItems: 'center',
     justifyContent: 'center',
   },
   addButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#4A6DE8',
+    borderRadius: 16,
+    backgroundColor: '#E85D26',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.25,
     shadowRadius: 5,
@@ -411,7 +411,7 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 10,
     paddingVertical: 4,
-    borderRadius: 20,
+    borderRadius: 24,
   },
   statusDot: {
     width: 7,
@@ -426,20 +426,20 @@ const styles = StyleSheet.create({
   daysRequestedText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 12,
-    color: '#64748B',
+    color: '#4D6076',
   },
   contentContainer: {
     paddingHorizontal: 16,
     paddingBottom: 32,
   },
   whiteCard: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 20,
     paddingVertical: 14,
     paddingHorizontal: 14,
     flexDirection: 'row',
     gap: 12,
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 6,
@@ -449,8 +449,8 @@ const styles = StyleSheet.create({
   datePill: {
     flex: 1,
     height: 48,
-    borderRadius: 12,
-    backgroundColor: '#E8ECF9', // Soft light lavender-blue pill
+    borderRadius: 16,
+    backgroundColor: '#FDE9DD', // Soft light lavender-blue pill
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: 12,
@@ -459,14 +459,14 @@ const styles = StyleSheet.create({
   datePillText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#000000',
+    color: '#0D2438',
     letterSpacing: -0.2,
   },
 
   /* Modal Styling */
   modalOverlay: {
     flex: 1,
-    backgroundColor: 'rgba(20, 26, 35, 0.72)',
+    backgroundColor: 'rgba(8, 26, 42, 0.72)',
     justifyContent: 'center',
     alignItems: 'center',
     paddingHorizontal: 20,
@@ -474,10 +474,10 @@ const styles = StyleSheet.create({
   modalCard: {
     width: '100%',
     maxWidth: 340,
-    backgroundColor: '#F1F4F9',
-    borderRadius: 24,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 28,
     padding: 20,
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 6 },
     shadowOpacity: 0.3,
     shadowRadius: 16,
@@ -487,8 +487,8 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-end',
     width: 38,
     height: 38,
-    backgroundColor: '#000000',
-    borderRadius: 10,
+    backgroundColor: '#0D2438',
+    borderRadius: 14,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 12,
@@ -502,11 +502,11 @@ const styles = StyleSheet.create({
   modalFieldLabel: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#000000',
+    color: '#0D2438',
   },
   modalDateSelector: {
-    backgroundColor: '#E8ECF9',
-    borderRadius: 14,
+    backgroundColor: '#FDE9DD',
+    borderRadius: 18,
     height: 52,
     paddingHorizontal: 14,
     flexDirection: 'row',
@@ -521,7 +521,7 @@ const styles = StyleSheet.create({
   modalDateText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#000000',
+    color: '#0D2438',
   },
   dayPartRow: {
     flexDirection: 'row',
@@ -529,42 +529,42 @@ const styles = StyleSheet.create({
   },
   dayPartBtn: {
     flex: 1,
-    borderRadius: 12,
-    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    backgroundColor: '#FFF6E9',
     alignItems: 'center',
     justifyContent: 'center',
     height: 44,
   },
   dayPartBtnActive: {
-    backgroundColor: '#4269E1',
+    backgroundColor: '#E85D26',
   },
   dayPartText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
-    color: '#1E293B',
+    color: '#0D2438',
   },
   dayPartTextActive: {
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
   modalTextInput: {
-    backgroundColor: '#FFFFFF',
-    borderRadius: 12,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 16,
     minHeight: 44,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
-    color: '#0F172A',
+    color: '#0D2438',
     textAlignVertical: 'top',
   },
   modalSubmitButton: {
-    backgroundColor: '#4361EE',
-    borderRadius: 14,
+    backgroundColor: '#E85D26',
+    borderRadius: 999,
     height: 52,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 6,
-    shadowColor: '#4361EE',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.35,
     shadowRadius: 6,

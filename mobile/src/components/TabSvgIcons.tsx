@@ -9,7 +9,7 @@ export interface TabIconProps extends Omit<SvgProps, 'color'> {
 }
 
 // 1. Clock (Start) Icon
-export function ClockIcon({ color = '#2E4BA4', size = 26, ...props }: TabIconProps) {
+export function ClockIcon({ color = '#E85D26', size = 26, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 26 26" fill="none" {...props}>
       <Circle cx="13" cy="12.9998" r="7.58333" stroke={color} strokeWidth="2" />
@@ -36,7 +36,7 @@ export function ClockIcon({ color = '#2E4BA4', size = 26, ...props }: TabIconPro
 }
 
 // 2. File (To-Do) Icon
-export function FileIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconProps) {
+export function FileIcon({ color = '#E85D26', size = 24, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
       <Path
@@ -56,7 +56,7 @@ export function FileIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconProp
 }
 
 // 3. Flask (Material) Icon
-export function FlaskIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconProps) {
+export function FlaskIcon({ color = '#E85D26', size = 24, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
       <Path
@@ -81,7 +81,7 @@ export function FlaskIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconPro
 }
 
 // 4. Chat Icon
-export function ChatIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconProps) {
+export function ChatIcon({ color = '#E85D26', size = 24, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
       <Path
@@ -108,7 +108,7 @@ export function ChatIcon({ color = '#2E4BA4', size = 24, ...props }: TabIconProp
 }
 
 // 5. Profile Icon
-export function ProfileIcon({ color = '#2E4BA4', size = 21, ...props }: TabIconProps) {
+export function ProfileIcon({ color = '#E85D26', size = 21, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 21 21" fill="none" {...props}>
       <Path
@@ -122,7 +122,7 @@ export function ProfileIcon({ color = '#2E4BA4', size = 21, ...props }: TabIconP
 }
 
 // 6. Road Icon
-export function RoadIcon({ color = '#33363F', size = 24, ...props }: TabIconProps) {
+export function RoadIcon({ color = '#0D2438', size = 24, ...props }: TabIconProps) {
   return (
     <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" {...props}>
       <Path

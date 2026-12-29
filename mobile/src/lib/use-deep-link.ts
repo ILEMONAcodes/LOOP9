@@ -9,8 +9,9 @@ import { useLocalization } from '../localization';
 import { errorTextFor } from './format-error';
 
 /**
- * Global deep link listener for Counted-Tech project links.
- * Handles URLs like `counted-tech://project/<uuid>`.
+ * Global deep link listener for LOOP9 project links.
+ * Handles URLs like `loop9://project/<uuid>` and the legacy
+ * `counted-tech://project/<uuid>` scheme (kept working for printed QR codes).
  * If the user is authenticated, automatically resolves the project group room,
  * auto-joins membership, and navigates to the project chat page.
  * If unauthenticated, per confirmed product decision, discards the link.

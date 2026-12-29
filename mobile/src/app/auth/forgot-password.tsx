@@ -17,6 +17,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { useLocalization } from '../../localization';
 import LanguageSelector from '../../components/LanguageSelector';
+import { LoopMark } from '../../components/LoopMark';
 import { authApi } from '../../lib/api';
 import { errorTextFor } from '../../lib/format-error';
 
@@ -72,6 +73,7 @@ export default function ForgotPasswordPage() {
             </View>
 
             <View style={styles.headerContainer}>
+              <View style={{ alignItems: 'center', marginBottom: 18 }}><LoopMark size={56} reversed /></View>
               <Text style={styles.title}>{t('auth.forgotPassword.title')}</Text>
               <Text style={styles.subtitle}>{t('auth.forgotPassword.subtitle')}</Text>
             </View>
@@ -81,7 +83,7 @@ export default function ForgotPasswordPage() {
                 <TextInput
                   style={styles.input}
                   placeholder={t('auth.forgotPassword.emailPlaceholder')}
-                  placeholderTextColor="#9AA4AE"
+                  placeholderTextColor="#93A7BA"
                   value={email}
                   onChangeText={setEmail}
                   keyboardType="email-address"
@@ -96,7 +98,7 @@ export default function ForgotPasswordPage() {
             {errorMessage || submitting ? (
               <View style={styles.errorContainer}>
                 {submitting ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#FFF6E9" />
                 ) : (
                   <Text style={styles.errorText}>{errorMessage}</Text>
                 )}
@@ -131,7 +133,7 @@ export default function ForgotPasswordPage() {
                   disabled={submitting}
                 >
                   {submitting ? (
-                    <ActivityIndicator size="small" color="#FFFFFF" />
+                    <ActivityIndicator size="small" color="#0D2438" />
                   ) : (
                     <Text style={styles.submitText}>{t('auth.forgotPassword.submitButton')}</Text>
                   )}
@@ -152,7 +154,7 @@ export default function ForgotPasswordPage() {
 }
 
 const styles = StyleSheet.create({
-  safeArea: { flex: 1, backgroundColor: '#273444' },
+  safeArea: { flex: 1, backgroundColor: '#081A2A' },
   container: { flex: 1 },
   scrollContent: {
     flexGrow: 1,
@@ -169,9 +171,9 @@ const styles = StyleSheet.create({
   },
   headerContainer: { alignItems: 'center', marginTop: 10, marginBottom: 36 },
   title: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 27,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
     letterSpacing: -0.3,
     marginBottom: 16,
@@ -179,7 +181,7 @@ const styles = StyleSheet.create({
   subtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
     lineHeight: 22,
     opacity: 0.95,
@@ -188,22 +190,22 @@ const styles = StyleSheet.create({
   inputWrapper: {
     width: '100%',
     height: 58,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 16,
+    backgroundColor: '#FFF6E9',
+    borderRadius: 20,
     justifyContent: 'center',
     paddingHorizontal: 20,
   },
   input: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 15.5,
-    color: '#1E293B',
+    color: '#0D2438',
     height: '100%',
     padding: 0,
   },
   errorContainer: {
     alignItems: 'center',
-    backgroundColor: 'rgba(255, 99, 99, 0.18)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(255, 138, 122, 0.18)',
+    borderRadius: 16,
     paddingVertical: 10,
     paddingHorizontal: 14,
     marginTop: 16,
@@ -211,54 +213,54 @@ const styles = StyleSheet.create({
   errorText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13.5,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
   },
   successContainer: {
     marginTop: 24,
-    backgroundColor: 'rgba(16, 185, 129, 0.18)',
-    borderRadius: 12,
+    backgroundColor: 'rgba(14, 124, 74, 0.18)',
+    borderRadius: 16,
     padding: 14,
     gap: 8,
   },
   successText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#D1FAE5',
+    color: '#DCF0E4',
     textAlign: 'center',
   },
   successHint: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#A7F3D0',
+    color: '#BFE3CE',
     textAlign: 'center',
   },
   devLink: { marginTop: 8, alignItems: 'center' },
   devLinkText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textDecorationLine: 'underline',
   },
   actionContainer: { width: '100%', alignItems: 'center', marginTop: 40, marginBottom: 24 },
   submitButton: {
     width: '100%',
     height: 56,
-    backgroundColor: '#4269E1',
-    borderRadius: 16,
+    backgroundColor: '#E85D26',
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
   },
   submitText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
   bottomContainer: { alignItems: 'center', marginTop: 'auto', paddingVertical: 12 },
   bottomText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 14.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
   },
 });

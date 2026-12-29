@@ -18,7 +18,7 @@ import { authApi, session, extractErrorCode } from '../../lib/api';
 import { errorMessageForCode } from '../../lib/format-error';
 
 // Eye Icon (password visible)
-const EyeIcon = ({ color = '#9AA4AE', size = 20 }: { color?: string; size?: number }) => (
+const EyeIcon = ({ color = '#93A7BA', size = 20 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
       d="M1 12C1 12 5 4 12 4C19 4 23 12 23 12C23 12 19 20 12 20C5 20 1 12 1 12Z"
@@ -38,7 +38,7 @@ const EyeIcon = ({ color = '#9AA4AE', size = 20 }: { color?: string; size?: numb
 );
 
 // Eye Off Icon (password hidden)
-const EyeOffIcon = ({ color = '#9AA4AE', size = 20 }: { color?: string; size?: number }) => (
+const EyeOffIcon = ({ color = '#93A7BA', size = 20 }: { color?: string; size?: number }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
       d="M17.94 17.94A10.07 10.07 0 0112 20C5 20 1 12 1 12A21.75 21.75 0 016.06 6.06L17.94 17.94Z"
@@ -200,7 +200,7 @@ export default function ChangePasswordPage() {
             <TextInput
               style={styles.passwordInput}
               placeholder={t('profile.changePasswordFlow.currentPasswordPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#4D6076"
               value={currentPassword}
               onChangeText={setCurrentPassword}
               secureTextEntry={!showCurrentPassword}
@@ -226,7 +226,7 @@ export default function ChangePasswordPage() {
             <TextInput
               style={styles.passwordInput}
               placeholder={t('profile.changePasswordFlow.newPasswordPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#4D6076"
               value={newPassword}
               onChangeText={setNewPassword}
               secureTextEntry={!showNewPassword}
@@ -252,7 +252,7 @@ export default function ChangePasswordPage() {
             <TextInput
               style={styles.passwordInput}
               placeholder={t('profile.changePasswordFlow.confirmPasswordPlaceholder')}
-              placeholderTextColor="#64748B"
+              placeholderTextColor="#4D6076"
               value={confirmPassword}
               onChangeText={setConfirmPassword}
               secureTextEntry={!showConfirmPassword}
@@ -277,7 +277,7 @@ export default function ChangePasswordPage() {
           onPress={handleSubmit}
         >
           {submitting ? (
-            <ActivityIndicator size="small" color="#FFFFFF" />
+            <ActivityIndicator size="small" color="#0D2438" />
           ) : (
             <Text style={styles.submitButtonText}>
               {t('profile.changePasswordFlow.submitButton')}
@@ -292,7 +292,7 @@ export default function ChangePasswordPage() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#0D2438',
   },
   headerRow: {
     paddingHorizontal: 20,
@@ -304,8 +304,8 @@ const styles = StyleSheet.create({
   backButton: {
     width: 44,
     height: 44,
-    borderRadius: 12,
-    backgroundColor: '#000000',
+    borderRadius: 16,
+    backgroundColor: '#0D2438',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -318,23 +318,23 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   titleText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 26,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.5,
   },
   subtitleText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 14,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 6,
     lineHeight: 20,
   },
   errorBanner: {
-    backgroundColor: 'rgba(239, 68, 68, 0.15)',
+    backgroundColor: 'rgba(201, 59, 59, 0.15)',
     borderWidth: 1,
-    borderColor: '#EF4444',
-    borderRadius: 12,
+    borderColor: '#C93B3B',
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
     marginBottom: 20,
@@ -342,7 +342,7 @@ const styles = StyleSheet.create({
   errorBannerText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 13,
-    color: '#FCA5A5',
+    color: '#F2A49B',
   },
   inputGroup: {
     marginBottom: 20,
@@ -350,16 +350,16 @@ const styles = StyleSheet.create({
   inputLabel: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 14,
-    color: '#F8FAFC',
+    color: '#FFFAF1',
     marginBottom: 8,
   },
   passwordInputWrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#1E293B',
-    borderRadius: 14,
+    backgroundColor: '#0D2438',
+    borderRadius: 18,
     borderWidth: 1,
-    borderColor: '#334155',
+    borderColor: '#16334D',
     paddingHorizontal: 14,
     height: 52,
   },
@@ -368,20 +368,20 @@ const styles = StyleSheet.create({
     height: '100%',
     fontFamily: 'Poppins_400Regular',
     fontSize: 15,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   eyeButton: {
     padding: 6,
     marginLeft: 6,
   },
   submitButton: {
-    backgroundColor: '#3B82F6',
+    backgroundColor: '#1D6F9F',
     height: 52,
-    borderRadius: 14,
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 12,
-    shadowColor: '#3B82F6',
+    shadowColor: '#1D6F9F',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -393,6 +393,6 @@ const styles = StyleSheet.create({
   submitButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
 });

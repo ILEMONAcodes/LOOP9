@@ -13,6 +13,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useRouter } from 'expo-router';
 import { useLocalization } from '../../localization';
 import LanguageSelector from '../../components/LanguageSelector';
+import { LoopMark } from '../../components/LoopMark';
 
 // Close Cross Icon (✕)
 const CloseIcon = ({ color = '#FFFFFF', size = 18 }: { color?: string; size?: number }) => (
@@ -99,6 +100,7 @@ export default function TermsPage() {
           </View>
 
           {/* Title */}
+          <View style={{ alignItems: 'center', marginTop: 6 }}><LoopMark size={46} /></View>
           <Text style={styles.title}>{t('legal.terms.title')}</Text>
 
           {/* Scrollable Terms Content */}
@@ -122,7 +124,7 @@ export default function TermsPage() {
             accessibilityRole="button"
             accessibilityLabel={t('legal.accept') || 'Accept'}
           >
-            <CheckIcon color="#FFFFFF" size={24} />
+            <CheckIcon color="#0D2438" size={24} />
           </TouchableOpacity>
         </View>
       </SafeAreaView>
@@ -133,7 +135,7 @@ export default function TermsPage() {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(39, 43, 51, 0.88)',
+    backgroundColor: 'rgba(8, 26, 42, 0.88)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -146,12 +148,12 @@ const styles = StyleSheet.create({
   cardContainer: {
     width: '100%',
     maxHeight: '92%',
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF6E9',
     borderRadius: 32,
     paddingTop: 18,
     paddingBottom: 22,
     paddingHorizontal: 22,
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 12 },
     shadowOpacity: 0.28,
     shadowRadius: 24,
@@ -171,11 +173,11 @@ const styles = StyleSheet.create({
   closeButton: {
     width: 44,
     height: 44,
-    borderRadius: 14,
-    backgroundColor: '#1F232B',
+    borderRadius: 999,
+    backgroundColor: '#0D2438',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#000000',
+    shadowColor: '#0D2438',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.15,
     shadowRadius: 4,
@@ -201,9 +203,9 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 1.5,
   },
   title: {
-    fontFamily: 'Poppins_700Bold',
-    fontSize: 22,
-    color: '#000000',
+    fontFamily: 'Poppins_900Black',
+    fontSize: 24,
+    color: '#0D2438',
     textAlign: 'center',
     marginTop: 8,
     marginBottom: 16,
@@ -220,20 +222,20 @@ const styles = StyleSheet.create({
   paragraph: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13.5,
-    color: '#555E6D',
+    color: '#4D6076',
     lineHeight: 22,
     textAlign: 'center',
     marginBottom: 16,
   },
   actionButton: {
     width: '100%',
-    height: 56,
-    backgroundColor: '#4269E1',
-    borderRadius: 16,
+    height: 58,
+    backgroundColor: '#E85D26',
+    borderRadius: 999,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 14,
-    shadowColor: '#4269E1',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.35,
     shadowRadius: 8,

@@ -36,29 +36,29 @@ const { width: SCREEN_WIDTH, height: SCREEN_HEIGHT } = Dimensions.get('window');
 
 /* ---------------- Palette ---------------- */
 const COLORS = {
-  bg: '#1E2833',
-  card: '#283544',
-  cardElevated: '#334354',
-  cardSubtle: '#222D3A',
-  border: '#3A4B5C',
+  bg: '#081A2A',
+  card: '#081A2A',
+  cardElevated: '#16334D',
+  cardSubtle: '#0D2438',
+  border: '#24425E',
   borderLight: 'rgba(255, 255, 255, 0.08)',
-  primary: '#3B66F5',
-  primarySoft: 'rgba(59, 102, 245, 0.15)',
-  text: '#FFFFFF',
-  textSecondary: '#94A3B8',
-  muted: '#64748B',
-  success: '#10B981',
-  successSoft: 'rgba(16, 185, 129, 0.15)',
-  warning: '#F59E0B',
-  warningSoft: 'rgba(245, 158, 11, 0.15)',
-  danger: '#EF4444',
-  dangerSoft: 'rgba(239, 68, 68, 0.15)',
-  cyan: '#06B6D4',
-  cyanSoft: 'rgba(6, 182, 212, 0.15)',
-  purple: '#8B5CF6',
-  purpleSoft: 'rgba(139, 92, 246, 0.15)',
-  pink: '#EC4899',
-  pinkSoft: 'rgba(236, 72, 153, 0.15)',
+  primary: '#E85D26',
+  primarySoft: 'rgba(232, 93, 38, 0.15)',
+  text: '#FFF6E9',
+  textSecondary: '#8296AB',
+  muted: '#4D6076',
+  success: '#0E7C4A',
+  successSoft: 'rgba(14, 124, 74, 0.15)',
+  warning: '#E9B44C',
+  warningSoft: 'rgba(233, 180, 76, 0.15)',
+  danger: '#C93B3B',
+  dangerSoft: 'rgba(201, 59, 59, 0.15)',
+  cyan: '#1D6F9F',
+  cyanSoft: 'rgba(142, 207, 232, 0.15)',
+  purple: '#1D6F9F',
+  purpleSoft: 'rgba(29, 111, 159, 0.15)',
+  pink: '#C93B3B',
+  pinkSoft: 'rgba(201, 59, 59, 0.15)',
 };
 
 /* ---------------- Icons ---------------- */
@@ -74,17 +74,17 @@ const PlusIcon = ({ size = 18, color = '#FFFFFF' }: { size?: number; color?: str
   </Svg>
 );
 
-const SearchIcon = ({ size = 18, color = '#94A3B8' }: { size?: number; color?: string }) => (
+const SearchIcon = ({ size = 18, color = '#8296AB' }: { size?: number; color?: string }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="11" cy="11" r="7" stroke={color} strokeWidth="2" />
     <Path d="M16.5 16.5L21 21" stroke={color} strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
-const CloseCircleIcon = ({ size = 18, color = '#94A3B8' }: { size?: number; color?: string }) => (
+const CloseCircleIcon = ({ size = 18, color = '#8296AB' }: { size?: number; color?: string }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="12" cy="12" r="9" fill={color} />
-    <Path d="M9 9l6 6M15 9l-6 6" stroke="#283544" strokeWidth="2" strokeLinecap="round" />
+    <Path d="M9 9l6 6M15 9l-6 6" stroke="#081A2A" strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
@@ -150,7 +150,7 @@ const EditIcon = ({ size = 18, color = '#FFFFFF' }: { size?: number; color?: str
   </Svg>
 );
 
-const TrashIcon = ({ size = 18, color = '#EF4444' }: { size?: number; color?: string }) => (
+const TrashIcon = ({ size = 18, color = '#C93B3B' }: { size?: number; color?: string }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path
       d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"
@@ -600,7 +600,7 @@ export default function ReceiptsScreen() {
           </View>
 
           <View style={styles.kpiRow}>
-            <View style={[styles.kpiCardSmall, { borderColor: 'rgba(245, 158, 11, 0.25)' }]}>
+            <View style={[styles.kpiCardSmall, { borderColor: 'rgba(233, 180, 76, 0.25)' }]}>
               <Text style={styles.kpiSmallLabel} numberOfLines={1} ellipsizeMode="tail">
                 {t('receipts.pendingCount')}
               </Text>
@@ -610,7 +610,7 @@ export default function ReceiptsScreen() {
               </View>
             </View>
 
-            <View style={[styles.kpiCardSmall, { borderColor: 'rgba(16, 185, 129, 0.25)' }]}>
+            <View style={[styles.kpiCardSmall, { borderColor: 'rgba(14, 124, 74, 0.25)' }]}>
               <Text style={styles.kpiSmallLabel} numberOfLines={1} ellipsizeMode="tail">
                 {t('receipts.approvedCount')}
               </Text>
@@ -1181,7 +1181,7 @@ export default function ReceiptsScreen() {
                       }}
                     >
                       <EditIcon size={18} color="#FFFFFF" />
-                      <Text style={[styles.detailActionBtnText, { color: '#FFFFFF' }]}>
+                      <Text style={[styles.detailActionBtnText, { color: '#FFF6E9' }]}>
                         {t('receipts.editReceipt')}
                       </Text>
                     </TouchableOpacity>
@@ -1453,7 +1453,7 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   headerTitle: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 17,
     color: COLORS.text,
     letterSpacing: -0.3,
@@ -1470,14 +1470,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingHorizontal: 11,
     paddingVertical: 7,
-    borderRadius: 10,
+    borderRadius: 14,
     gap: 5,
     flexShrink: 0,
   },
   addButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 12,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 
   /* KPI Summary */
@@ -1488,7 +1488,7 @@ const styles = StyleSheet.create({
   },
   kpiCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 20,
     padding: 16,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -1518,7 +1518,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   kpiValueMain: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 26,
     color: COLORS.text,
     marginTop: 6,
@@ -1537,7 +1537,7 @@ const styles = StyleSheet.create({
   kpiCardSmall: {
     flex: 1,
     backgroundColor: COLORS.card,
-    borderRadius: 14,
+    borderRadius: 18,
     padding: 12,
     borderWidth: 1,
     minWidth: 0,
@@ -1554,7 +1554,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   kpiSmallValue: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 20,
     letterSpacing: -0.5,
   },
@@ -1573,7 +1573,7 @@ const styles = StyleSheet.create({
     marginTop: 14,
     paddingHorizontal: 14,
     height: 44,
-    borderRadius: 12,
+    borderRadius: 16,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
     gap: 10,
@@ -1599,7 +1599,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     backgroundColor: COLORS.card,
-    borderRadius: 10,
+    borderRadius: 14,
     borderWidth: 1,
     borderColor: 'transparent',
     gap: 6,
@@ -1633,7 +1633,7 @@ const styles = StyleSheet.create({
     color: COLORS.muted,
   },
   statusTabBadgeTextActive: {
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
 
   /* Category Scroll */
@@ -1647,7 +1647,7 @@ const styles = StyleSheet.create({
   categoryChip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
-    borderRadius: 20,
+    borderRadius: 24,
     backgroundColor: COLORS.card,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -1663,7 +1663,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   categoryChipTextActive: {
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     fontFamily: 'Poppins_600SemiBold',
   },
 
@@ -1683,7 +1683,7 @@ const styles = StyleSheet.create({
   receiptCard: {
     flexDirection: 'row',
     backgroundColor: COLORS.card,
-    borderRadius: 14,
+    borderRadius: 18,
     padding: 12,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -1692,7 +1692,7 @@ const styles = StyleSheet.create({
   thumbnailWrap: {
     width: 60,
     height: 60,
-    borderRadius: 10,
+    borderRadius: 14,
     overflow: 'hidden',
     backgroundColor: COLORS.cardElevated,
     marginRight: 10,
@@ -1709,7 +1709,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pdfThumbText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 9,
     marginTop: 2,
   },
@@ -1777,7 +1777,7 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   amountText: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 15,
     color: COLORS.text,
     textAlign: 'right',
@@ -1805,7 +1805,7 @@ const styles = StyleSheet.create({
   /* Empty state */
   emptyCard: {
     backgroundColor: COLORS.card,
-    borderRadius: 16,
+    borderRadius: 20,
     padding: 32,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1842,14 +1842,14 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingHorizontal: 16,
     paddingVertical: 10,
-    borderRadius: 12,
+    borderRadius: 16,
     gap: 6,
     marginTop: 14,
   },
   emptyButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 
   /* Modal Backdrop & Card */
@@ -1874,7 +1874,7 @@ const styles = StyleSheet.create({
     borderBottomColor: COLORS.borderLight,
   },
   modalTitle: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 17,
     color: COLORS.text,
     letterSpacing: -0.3,
@@ -1888,7 +1888,7 @@ const styles = StyleSheet.create({
   modalCloseButton: {
     width: 32,
     height: 32,
-    borderRadius: 16,
+    borderRadius: 20,
     backgroundColor: COLORS.cardElevated,
     alignItems: 'center',
     justifyContent: 'center',
@@ -1908,7 +1908,7 @@ const styles = StyleSheet.create({
   },
   textInput: {
     backgroundColor: COLORS.cardElevated,
-    borderRadius: 12,
+    borderRadius: 16,
     paddingHorizontal: 14,
     paddingVertical: 10,
     fontFamily: 'Poppins_400Regular',
@@ -1938,7 +1938,7 @@ const styles = StyleSheet.create({
   captureMethodBtn: {
     flex: 1,
     backgroundColor: COLORS.cardElevated,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 10,
     alignItems: 'center',
     borderWidth: 1,
@@ -1947,7 +1947,7 @@ const styles = StyleSheet.create({
   captureIconCircle: {
     width: 36,
     height: 36,
-    borderRadius: 18,
+    borderRadius: 22,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 6,
@@ -1961,7 +1961,7 @@ const styles = StyleSheet.create({
   attachedPreviewContainer: {
     position: 'relative',
     height: 150,
-    borderRadius: 14,
+    borderRadius: 18,
     overflow: 'hidden',
     backgroundColor: COLORS.cardElevated,
     marginBottom: 6,
@@ -1980,7 +1980,7 @@ const styles = StyleSheet.create({
   retakeBtn: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(40, 53, 68, 0.9)',
+    backgroundColor: 'rgba(13, 36, 56, 0.9)',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: 8,
@@ -1989,7 +1989,7 @@ const styles = StyleSheet.create({
   retakeBtnText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 11,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   removePhotoBtn: {
     backgroundColor: COLORS.danger,
@@ -2011,7 +2011,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingHorizontal: 10,
     paddingVertical: 7,
-    borderRadius: 10,
+    borderRadius: 14,
     backgroundColor: COLORS.cardElevated,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -2034,7 +2034,7 @@ const styles = StyleSheet.create({
   projectChip: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    borderRadius: 10,
+    borderRadius: 14,
     backgroundColor: COLORS.cardElevated,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -2050,7 +2050,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   projectChipTextActive: {
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     fontFamily: 'Poppins_600SemiBold',
   },
 
@@ -2062,7 +2062,7 @@ const styles = StyleSheet.create({
   paymentMethodOption: {
     flex: 1,
     backgroundColor: COLORS.cardElevated,
-    borderRadius: 10,
+    borderRadius: 14,
     paddingVertical: 10,
     paddingHorizontal: 8,
     borderWidth: 1,
@@ -2080,7 +2080,7 @@ const styles = StyleSheet.create({
     textAlign: 'center',
   },
   paymentMethodOptionTextActive: {
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     fontFamily: 'Poppins_600SemiBold',
   },
 
@@ -2095,7 +2095,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.cardElevated,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
     borderWidth: 1,
     borderColor: COLORS.borderLight,
@@ -2109,7 +2109,7 @@ const styles = StyleSheet.create({
     flex: 2,
     backgroundColor: COLORS.primary,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     alignItems: 'center',
   },
   submitBtnDisabled: {
@@ -2118,13 +2118,13 @@ const styles = StyleSheet.create({
   submitBtnText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 
   /* Detail Modal */
   detailImageContainer: {
     height: 190,
-    borderRadius: 14,
+    borderRadius: 18,
     overflow: 'hidden',
     backgroundColor: COLORS.cardElevated,
     position: 'relative',
@@ -2146,7 +2146,7 @@ const styles = StyleSheet.create({
   zoomHintText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 10,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   detailGrid: {
     flexDirection: 'row',
@@ -2157,7 +2157,7 @@ const styles = StyleSheet.create({
     width: '48%',
     flexGrow: 1,
     backgroundColor: COLORS.cardElevated,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
   },
   detailGridLabel: {
@@ -2166,7 +2166,7 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   detailGridAmount: {
-    fontFamily: 'Poppins_700Bold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 18,
     color: COLORS.text,
     marginTop: 4,
@@ -2179,7 +2179,7 @@ const styles = StyleSheet.create({
   },
   detailRowSection: {
     backgroundColor: COLORS.cardElevated,
-    borderRadius: 12,
+    borderRadius: 16,
     padding: 12,
     marginTop: 10,
   },
@@ -2209,13 +2209,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     backgroundColor: COLORS.cardElevated,
     paddingVertical: 12,
-    borderRadius: 12,
+    borderRadius: 16,
     gap: 6,
     borderWidth: 1,
     borderColor: COLORS.borderLight,
   },
   detailDeleteBtn: {
-    borderColor: 'rgba(239, 68, 68, 0.3)',
+    borderColor: 'rgba(201, 59, 59, 0.3)',
     backgroundColor: COLORS.dangerSoft,
   },
   detailActionBtnText: {
@@ -2226,7 +2226,7 @@ const styles = StyleSheet.create({
   /* Lightbox */
   lightboxBackdrop: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#0D2438',
   },
   lightboxSafeArea: {
     flex: 1,
@@ -2243,12 +2243,12 @@ const styles = StyleSheet.create({
   lightboxTitle: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 16,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   lightboxSubtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   lightboxCloseBtn: {
     padding: 6,
@@ -2273,12 +2273,12 @@ const styles = StyleSheet.create({
     backgroundColor: COLORS.primary,
     paddingHorizontal: 20,
     paddingVertical: 10,
-    borderRadius: 12,
+    borderRadius: 16,
     gap: 8,
   },
   lightboxShareText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 13,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 });

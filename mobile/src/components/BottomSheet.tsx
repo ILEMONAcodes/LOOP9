@@ -97,7 +97,7 @@ export function BottomSheet({ visible, onClose, title, subtitle, children, foote
               hitSlop={8}
             >
               <Svg width={18} height={18} viewBox="0 0 24 24" fill="none">
-                <Path d="M6 6l12 12M18 6L6 18" stroke="#CBD5E1" strokeWidth="2.4" strokeLinecap="round" />
+                <Path d="M6 6l12 12M18 6L6 18" stroke="#D9C9AE" strokeWidth="2.4" strokeLinecap="round" />
               </Svg>
             </TouchableOpacity>
           </View>
@@ -116,26 +116,26 @@ export function BottomSheet({ visible, onClose, title, subtitle, children, foote
 const styles = StyleSheet.create({
   backdrop: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(5,10,20,0.62)',
+    backgroundColor: 'rgba(8, 26, 42, 0.62)',
   },
   avoider: {
     flex: 1,
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#1F2A37',
-    borderTopLeftRadius: 26,
-    borderTopRightRadius: 26,
+    backgroundColor: '#0D2438',
+    borderTopLeftRadius: 32,
+    borderTopRightRadius: 32,
     borderWidth: StyleSheet.hairlineWidth,
     borderColor: 'rgba(255,255,255,0.10)',
     overflow: 'hidden',
   },
   grabber: {
     alignSelf: 'center',
-    width: 40,
-    height: 4.5,
-    borderRadius: 3,
-    backgroundColor: 'rgba(255,255,255,0.22)',
+    width: 44,
+    height: 5,
+    borderRadius: 999,
+    backgroundColor: '#E85D26',
     marginTop: 9,
   },
   header: {
@@ -150,21 +150,21 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   title: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_900Black',
     fontSize: 18,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.3,
   },
   subtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12.5,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 1,
   },
   closeButton: {
     width: 34,
     height: 34,
-    borderRadius: 17,
+    borderRadius: 999,
     backgroundColor: 'rgba(255,255,255,0.08)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -177,6 +177,6 @@ const styles = StyleSheet.create({
     paddingTop: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
     borderTopColor: 'rgba(255,255,255,0.10)',
-    backgroundColor: '#1F2A37',
+    backgroundColor: '#0D2438',
   },
 });

@@ -259,7 +259,7 @@ export default {
     openSettings: 'Open Settings',
     noProjectChatTitle: 'No Group Chat',
     noProjectChatMsg: 'No active group chat for this project yet.',
-    invalidQrCode: 'Invalid project QR code. Please scan a valid Counted-Tech code.',
+    invalidQrCode: 'Invalid project QR code. Please scan a valid LOOP9 code.',
     joiningProject: 'Opening project chat...',
   },
   documents: {

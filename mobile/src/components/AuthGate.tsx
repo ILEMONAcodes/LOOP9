@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
 import { Redirect, usePathname } from 'expo-router';
 import { useAuth } from '../context/AuthContext';
+import { LoopMark } from './LoopMark';
 
 const AUTH_ROUTES = ['/auth/login', '/auth/register', '/auth/forgot-password', '/auth/reset-password'];
 const LEGAL_ROUTES = ['/legal/terms', '/legal/privacy'];
@@ -27,7 +28,8 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   if (loading) {
     return (
       <View style={styles.center}>
-        <ActivityIndicator size="large" color="#4269E1" />
+        <LoopMark size={72} reversed />
+        <ActivityIndicator size="large" color="#E85D26" style={{ marginTop: 28 }} />
       </View>
     );
   }
@@ -57,5 +59,5 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
 }
 
 const styles = StyleSheet.create({
-  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F6F7FB' },
+  center: { flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#081A2A' },
 });

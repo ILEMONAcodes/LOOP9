@@ -29,8 +29,8 @@ export function parseProjectIdFromScannedData(raw: string): string | null {
   if (!raw || typeof raw !== 'string') return null;
   const trimmed = raw.trim();
 
-  // Pattern 1: counted-tech://project/<id_or_code>
-  const schemeMatch = trimmed.match(/counted-tech:\/\/project\/([0-9a-fA-F-]{36}|[A-Za-z0-9_-]{2,30})/i);
+  // Pattern 1: loop9://project/<id_or_code> (legacy counted-tech:// kept working)
+  const schemeMatch = trimmed.match(/(?:loop9|counted-tech):\/\/project\/([0-9a-fA-F-]{36}|[A-Za-z0-9_-]{2,30})/i);
   if (schemeMatch) return schemeMatch[1];
 
   // Pattern 2: URL containing /project/<id_or_code> or /projects/<id_or_code>
@@ -178,13 +178,13 @@ export function QRScannerModal({ visible, onClose, onSuccess, onCodeScanned }: Q
 
         {!permission ? (
           <View style={styles.centerContainer}>
-            <ActivityIndicator size="large" color="#4269E1" />
+            <ActivityIndicator size="large" color="#E85D26" />
           </View>
         ) : !permission.granted ? (
           <SafeAreaView style={styles.permissionContainer} edges={['top', 'bottom', 'left', 'right']}>
             <View style={styles.permissionCard}>
               <View style={styles.permissionIconCircle}>
-                <CameraIcon size={36} color="#4269E1" />
+                <CameraIcon size={36} color="#E85D26" />
               </View>
               <Text style={styles.permissionTitle}>{t('chat.cameraPermissionTitle')}</Text>
               <Text style={styles.permissionDesc}>{t('chat.cameraPermissionDesc')}</Text>
@@ -272,7 +272,7 @@ export function QRScannerModal({ visible, onClose, onSuccess, onCodeScanned }: Q
                   activeOpacity={0.8}
                   onPress={() => setTorch((prev) => !prev)}
                 >
-                  <FlashIcon size={22} color={torch ? '#0F172A' : '#FFFFFF'} />
+                  <FlashIcon size={22} color={torch ? '#0D2438' : '#FFFFFF'} />
                   <Text style={[styles.torchText, torch && styles.torchTextActive]}>
                     {torch ? 'Flash On' : 'Flash Off'}
                   </Text>
@@ -328,17 +328,17 @@ function CloseIcon({ size = 20, color = '#FFFFFF' }: { size?: number; color?: st
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#000000',
+    backgroundColor: '#0D2438',
   },
   centerContainer: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#0F172A',
+    backgroundColor: '#0D2438',
   },
   permissionContainer: {
     flex: 1,
-    backgroundColor: '#0F172A',
+    backgroundColor: '#0D2438',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 24,
@@ -346,8 +346,8 @@ const styles = StyleSheet.create({
   permissionCard: {
     width: '100%',
     maxWidth: 360,
-    backgroundColor: '#1E293B',
-    borderRadius: 24,
+    backgroundColor: '#0D2438',
+    borderRadius: 28,
     padding: 28,
     alignItems: 'center',
     borderWidth: 1,
@@ -357,7 +357,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: 'rgba(66, 105, 225, 0.15)',
+    backgroundColor: 'rgba(232, 93, 38, 0.15)',
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: 20,
@@ -365,35 +365,35 @@ const styles = StyleSheet.create({
   permissionTitle: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 20,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     textAlign: 'center',
     marginBottom: 8,
   },
   permissionDesc: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#94A3B8',
+    color: '#8296AB',
     textAlign: 'center',
     lineHeight: 20,
     marginBottom: 24,
   },
   grantBtn: {
     width: '100%',
-    backgroundColor: '#4269E1',
-    borderRadius: 14,
+    backgroundColor: '#E85D26',
+    borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
     marginBottom: 10,
   },
   grantBtnText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 15,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
   settingsBtn: {
     width: '100%',
     backgroundColor: 'rgba(255,255,255,0.08)',
-    borderRadius: 14,
+    borderRadius: 999,
     paddingVertical: 13,
     alignItems: 'center',
     marginBottom: 10,
@@ -401,7 +401,7 @@ const styles = StyleSheet.create({
   settingsBtnText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#E2E8F0',
+    color: '#EAD9C2',
   },
   closeBtnSecondary: {
     paddingVertical: 10,
@@ -410,7 +410,7 @@ const styles = StyleSheet.create({
   closeBtnText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#64748B',
+    color: '#4D6076',
   },
 
   /* Camera Overlay */
@@ -433,7 +433,7 @@ const styles = StyleSheet.create({
   topBarTitle: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 20,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   topBarSubtitle: {
     fontFamily: 'Poppins_400Regular',
@@ -444,7 +444,7 @@ const styles = StyleSheet.create({
   circleButton: {
     width: 40,
     height: 40,
-    borderRadius: 20,
+    borderRadius: 24,
     backgroundColor: 'rgba(0,0,0,0.5)',
     alignItems: 'center',
     justifyContent: 'center',
@@ -458,7 +458,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   viewFinder: {
-    borderRadius: 24,
+    borderRadius: 28,
     position: 'relative',
     overflow: 'hidden',
     backgroundColor: 'transparent',
@@ -467,7 +467,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     width: 32,
     height: 32,
-    borderColor: '#4269E1',
+    borderColor: '#E85D26',
   },
   cornerTL: {
     top: 0,
@@ -500,8 +500,8 @@ const styles = StyleSheet.create({
   laserLine: {
     height: 3,
     width: '100%',
-    backgroundColor: '#4269E1',
-    shadowColor: '#4269E1',
+    backgroundColor: '#E85D26',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 0 },
     shadowOpacity: 1,
     shadowRadius: 8,
@@ -509,7 +509,7 @@ const styles = StyleSheet.create({
   },
   scanningOverlay: {
     ...StyleSheet.absoluteFill,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
+    backgroundColor: 'rgba(8, 26, 42, 0.85)',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 12,
@@ -517,7 +517,7 @@ const styles = StyleSheet.create({
   joiningText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
 
   /* Bottom Bar */
@@ -531,20 +531,20 @@ const styles = StyleSheet.create({
     gap: 8,
     paddingHorizontal: 20,
     paddingVertical: 12,
-    borderRadius: 24,
+    borderRadius: 28,
     backgroundColor: 'rgba(255,255,255,0.18)',
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.25)',
   },
   torchButtonActive: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: '#FFF6E9',
   },
   torchText: {
     fontFamily: 'Poppins_500Medium',
     fontSize: 14,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   torchTextActive: {
-    color: '#0F172A',
+    color: '#0D2438',
   },
 });

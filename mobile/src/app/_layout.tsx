@@ -6,7 +6,9 @@ import {
   Poppins_400Regular, 
   Poppins_500Medium,
   Poppins_600SemiBold,
-  Poppins_700Bold 
+  Poppins_700Bold,
+  Poppins_800ExtraBold,
+  Poppins_900Black
 } from '@expo-google-fonts/poppins';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { KeyboardProvider } from 'react-native-keyboard-controller';
@@ -28,6 +30,8 @@ export default function RootLayout() {
     Poppins_500Medium,
     Poppins_600SemiBold,
     Poppins_700Bold,
+    Poppins_800ExtraBold,
+    Poppins_900Black,
   });
 
   useEffect(() => {
@@ -47,7 +51,7 @@ export default function RootLayout() {
           <AuthProvider>
             <AuthGate>
               <DeepLinkListener>
-                <Stack screenOptions={{ headerShown: false }}>
+                <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#081A2A' } }}>
                   <Stack.Screen name="index" />
                   <Stack.Screen name="tabs" />
                   <Stack.Screen name="pages/chat-detail" />

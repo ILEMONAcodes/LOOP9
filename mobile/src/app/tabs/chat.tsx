@@ -91,14 +91,14 @@ const ComposeIcon = ({ size = 19, color = '#FFFFFF' }: { size?: number; color?: 
   </Svg>
 );
 
-const SearchIcon = ({ size = 18, color = '#94A3B8' }: { size?: number; color?: string }) => (
+const SearchIcon = ({ size = 18, color = '#8296AB' }: { size?: number; color?: string }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Circle cx="11" cy="11" r="8" stroke={color} strokeWidth="2" />
     <Path d="M21 21l-4.35-4.35" stroke={color} strokeWidth="2" strokeLinecap="round" />
   </Svg>
 );
 
-const CloseIcon = ({ size = 20, color = '#94A3B8' }: { size?: number; color?: string }) => (
+const CloseIcon = ({ size = 20, color = '#8296AB' }: { size?: number; color?: string }) => (
   <Svg width={size} height={size} viewBox="0 0 24 24" fill="none">
     <Path d="M18 6L6 18M6 6l12 12" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </Svg>
@@ -435,11 +435,11 @@ export default function ChatScreen() {
       {/* Search Bar */}
       <View style={styles.searchContainer}>
         <View style={styles.searchBox}>
-          <SearchIcon size={17} color="#94A3B8" />
+          <SearchIcon size={17} color="#8296AB" />
           <TextInput
             style={styles.searchInput}
             placeholder={t('chat.searchPlaceholder')}
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#8296AB"
             value={searchQuery}
             onChangeText={setSearchQuery}
             clearButtonMode="while-editing"
@@ -447,7 +447,7 @@ export default function ChatScreen() {
           />
           {searchQuery.length > 0 && (
             <TouchableOpacity onPress={() => setSearchQuery('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-              <CloseIcon size={16} color="#94A3B8" />
+              <CloseIcon size={16} color="#8296AB" />
             </TouchableOpacity>
           )}
         </View>
@@ -461,7 +461,7 @@ export default function ChatScreen() {
             refreshing={refreshing}
             onRefresh={onRefresh}
             tintColor="#FFFFFF"
-            progressBackgroundColor="#283544"
+            progressBackgroundColor="#081A2A"
             colors={['#FFFFFF']}
           />
         }
@@ -583,7 +583,7 @@ export default function ChatScreen() {
                   {employee.role || 'Colleague'}
                 </Text>
               </View>
-              {isStarting && <ActivityIndicator size="small" color="#4361EE" style={{ marginRight: 16 }} />}
+              {isStarting && <ActivityIndicator size="small" color="#E85D26" style={{ marginRight: 16 }} />}
             </Pressable>
           );
         })}
@@ -614,11 +614,11 @@ export default function ChatScreen() {
 
           <View style={styles.modalSearchContainer}>
             <View style={styles.searchBox}>
-              <SearchIcon size={17} color="#94A3B8" />
+              <SearchIcon size={17} color="#8296AB" />
               <TextInput
                 style={styles.searchInput}
                 placeholder={t('chat.searchPlaceholder')}
-                placeholderTextColor="#94A3B8"
+                placeholderTextColor="#8296AB"
                 value={composeSearchQuery}
                 onChangeText={setComposeSearchQuery}
                 clearButtonMode="while-editing"
@@ -627,7 +627,7 @@ export default function ChatScreen() {
               />
               {composeSearchQuery.length > 0 && (
                 <TouchableOpacity onPress={() => setComposeSearchQuery('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                  <CloseIcon size={16} color="#94A3B8" />
+                  <CloseIcon size={16} color="#8296AB" />
                 </TouchableOpacity>
               )}
             </View>
@@ -664,7 +664,7 @@ export default function ChatScreen() {
                       {employee.role || 'Colleague'}
                     </Text>
                   </View>
-                  {isStarting && <ActivityIndicator size="small" color="#4361EE" />}
+                  {isStarting && <ActivityIndicator size="small" color="#E85D26" />}
                 </Pressable>
               );
             })}
@@ -685,7 +685,7 @@ const AVATAR = 50;
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
   },
 
   /* Header */
@@ -702,16 +702,16 @@ const styles = StyleSheet.create({
     marginRight: 8,
   },
   title: {
-    fontFamily: 'Poppins_600SemiBold',
-    fontSize: 26,
+    fontFamily: 'Poppins_900Black',
+    fontSize: 30,
     lineHeight: 32,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.4,
   },
   headerSubtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 1,
   },
   headerActions: {
@@ -722,11 +722,11 @@ const styles = StyleSheet.create({
   composeHeaderButton: {
     width: 36,
     height: 36,
-    borderRadius: 18,
-    backgroundColor: '#4361EE',
+    borderRadius: 22,
+    backgroundColor: '#E85D26',
     alignItems: 'center',
     justifyContent: 'center',
-    shadowColor: '#4361EE',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.35,
     shadowRadius: 4,
@@ -736,9 +736,9 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 19,
-    backgroundColor: 'rgba(67, 97, 238, 0.22)',
+    backgroundColor: 'rgba(232, 93, 38, 0.22)',
     borderWidth: 1,
-    borderColor: 'rgba(143, 168, 255, 0.35)',
+    borderColor: 'rgba(142, 207, 232, 0.35)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -746,17 +746,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: 'rgba(67, 97, 238, 0.22)',
+    backgroundColor: 'rgba(232, 93, 38, 0.22)',
     borderWidth: 1,
-    borderColor: 'rgba(143, 168, 255, 0.35)',
+    borderColor: 'rgba(142, 207, 232, 0.35)',
     paddingHorizontal: 12,
     paddingVertical: 7,
-    borderRadius: 20,
+    borderRadius: 24,
   },
   documentsButtonText: {
     fontFamily: 'Poppins_600SemiBold',
     fontSize: 12,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.1,
   },
 
@@ -769,7 +769,7 @@ const styles = StyleSheet.create({
   },
   progressSegment: {
     height: 2,
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
     borderRadius: 1,
   },
 
@@ -782,19 +782,18 @@ const styles = StyleSheet.create({
   searchBox: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: 'rgba(15, 23, 42, 0.45)',
-    borderRadius: 12,
+    backgroundColor: '#16334D',
+    borderRadius: 999,
     paddingHorizontal: 12,
-    paddingVertical: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
+    paddingVertical: 10,
+    borderWidth: 0,
     gap: 8,
   },
   searchInput: {
     flex: 1,
     fontFamily: 'Poppins_400Regular',
     fontSize: 13.5,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     padding: 0,
   },
 
@@ -835,39 +834,37 @@ const styles = StyleSheet.create({
   },
   nameText: {
     flexShrink: 1,
-    fontFamily: 'Poppins_500Medium',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 15.5,
     lineHeight: 21,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
     letterSpacing: -0.2,
   },
   nameTextUnread: {
     fontFamily: 'Poppins_600SemiBold',
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   groupBadge: {
-    backgroundColor: 'rgba(67, 97, 238, 0.22)',
-    paddingHorizontal: 6,
-    paddingVertical: 1.5,
-    borderRadius: 6,
-    borderWidth: StyleSheet.hairlineWidth,
-    borderColor: 'rgba(143, 168, 255, 0.4)',
+    backgroundColor: '#8ECFE8',
+    paddingHorizontal: 8,
+    paddingVertical: 2.5,
+    borderRadius: 999,
   },
   groupBadgeText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 9.5,
-    color: '#A9BBFF',
+    color: '#0D2438',
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   timeText: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 11.5,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   timeTextUnread: {
     fontFamily: 'Poppins_500Medium',
-    color: '#8FA8FF',
+    color: '#8ECFE8',
   },
   rowBottom: {
     flexDirection: 'row',
@@ -880,15 +877,15 @@ const styles = StyleSheet.create({
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
     lineHeight: 18,
-    color: '#94A3B8',
+    color: '#8296AB',
   },
   previewTextUnread: {
-    color: '#E2E8F0',
+    color: '#EAD9C2',
     fontFamily: 'Poppins_500Medium',
   },
   previewMuted: {
     fontStyle: 'italic',
-    color: '#64748B',
+    color: '#4D6076',
   },
   roleText: {
     textTransform: 'capitalize',
@@ -896,23 +893,23 @@ const styles = StyleSheet.create({
   unreadBadge: {
     minWidth: 20,
     height: 20,
-    borderRadius: 10,
-    backgroundColor: '#4361EE',
+    borderRadius: 14,
+    backgroundColor: '#E85D26',
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 6,
   },
   unreadBadgeText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 11,
     lineHeight: 15,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
 
   loadError: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 13,
-    color: '#FFD9D9',
+    color: '#FFD9D2',
     textAlign: 'center',
     marginVertical: 10,
     paddingHorizontal: 20,
@@ -926,21 +923,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
-    backgroundColor: '#4361EE',
+    backgroundColor: '#E85D26',
     paddingHorizontal: 18,
     paddingVertical: 11,
-    borderRadius: 22,
+    borderRadius: 999,
     marginTop: 20,
-    shadowColor: '#4361EE',
+    shadowColor: '#E85D26',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.35,
     shadowRadius: 5,
     elevation: 4,
   },
   startChatButtonText: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_800ExtraBold',
     fontSize: 13.5,
-    color: '#FFFFFF',
+    color: '#0D2438',
   },
 
   /* Skeleton */
@@ -966,7 +963,7 @@ const styles = StyleSheet.create({
   /* Modal New Chat */
   modalContainer: {
     flex: 1,
-    backgroundColor: '#283544',
+    backgroundColor: '#081A2A',
   },
   modalHeader: {
     flexDirection: 'row',
@@ -979,14 +976,14 @@ const styles = StyleSheet.create({
     borderBottomColor: 'rgba(255, 255, 255, 0.1)',
   },
   modalTitle: {
-    fontFamily: 'Poppins_600SemiBold',
+    fontFamily: 'Poppins_900Black',
     fontSize: 20,
-    color: '#FFFFFF',
+    color: '#FFF6E9',
   },
   modalSubtitle: {
     fontFamily: 'Poppins_400Regular',
     fontSize: 12,
-    color: '#94A3B8',
+    color: '#8296AB',
     marginTop: 1,
   },
   modalCloseButton: {
